@@ -1,0 +1,1630 @@
+
+<document>
+  <title>Functions and Function Notation</title>
+
+  <section>
+    <title>Learning Target</title>
+
+    <p>By the end of this lesson, you will be able to interpret, evaluate, and classify functions using multiple representations and explain the relationships among function notation, expressions, and equations.</p>
+  </section>
+<cascade>
+  <section>
+    <title>Part 1: Discovering Functional Relationships</title>
+
+    <setup>
+      <selectFromSequence name="price" from="2" to="8" />
+    </setup>
+
+    <p>A college bookstore sells notebooks for $price dollars each. Assume there are no additional charges.</p>
+
+    <p>The total cost depends on the number of notebooks purchased.</p>
+
+    <p>Suppose you purchase three notebooks. Determine the total cost.</p>
+
+    <p><answer><label>Total cost in dollars:</label><math simplify>$price*3</math></answer></p>
+
+    <p>What would happen to the total cost if you purchased a different number of notebooks?</p>
+
+    <p>Enter a nonnegative whole number representing the number of notebooks.</p>
+
+    <p><mathInput name="quantity" prefill="2">
+      <label>Number of notebooks</label>
+    </mathInput></p>
+
+    <conditionalContent>
+      <case condition="$quantity >= 0 and $quantity = floor($quantity)">
+        <p>Number of notebooks: $quantity</p>
+
+        <p>Total cost in dollars:
+          <number>$price*$quantity</number>
+        </p>
+      </case>
+
+      <else>
+        <p>Enter a nonnegative whole number. In this situation, fractional or negative quantities of notebooks are not meaningful.</p>
+      </else>
+    </conditionalContent>
+
+    <p>Try entering 0, 1, 4, and 6. Observe how the total cost changes.</p>
+
+    <p>Think and discuss: Which quantity determines the other quantity? Explain your reasoning to your partner before answering.</p>
+
+    <answer name="q1" shuffleOrder>
+      <label>Which statement correctly describes this relationship?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. The number of notebooks is the input, and the pricing rule determines the total cost.">
+        The total cost depends on the number of notebooks purchased.
+      </choice>
+
+      <choice feedbackText="The total cost is calculated from the number of notebooks under the given pricing rule.">
+        The number of notebooks determines the price per notebook.
+      </choice>
+
+      <choice feedbackText="The quantities are connected through a mathematical relationship.">
+        The two quantities are unrelated.
+      </choice>
+
+      <choice feedbackText="The price per notebook remains fixed. The total cost changes.">
+        The price per notebook increases whenever more notebooks are purchased.
+      </choice>
+    </answer>
+
+    <p>$q1.feedbacks</p>
+
+    <p>The independent variable represents the input quantity. The dependent variable represents the output quantity determined by the input.</p>
+
+    <p>In this situation, the number of notebooks is the independent variable, and the total cost is the dependent variable.</p>
+
+    <p>Let n represent the number of notebooks and C represent the total cost.</p>
+
+    <me>C(n)=$price n</me>
+
+    <p>This notation represents a function.</p>
+    <p>For each function, identify the independent variable and the dependent variable. Enter only the corresponding variable letter.</p>
+
+  <sideBySide widths="48% 48%">
+    <stack>
+      <me>y=3x+5</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        x
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        y
+      </answer></p>
+    </stack>
+
+    <stack>
+      <me>h=-16t^2+64t+5</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        t
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        h
+      </answer></p>
+    </stack>
+  </sideBySide>
+
+  <sideBySide widths="48% 48%">
+    <stack>
+      <me>25n+10=C</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        n
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        C
+      </answer></p>
+    </stack>
+
+    <stack>
+      <me>P=500(1.05)^t</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        t
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        P
+      </answer></p>
+    </stack>
+  </sideBySide>
+
+  <sideBySide widths="48% 48%">
+    <stack>
+      <me>A=\pi r^2</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        r
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        A
+      </answer></p>
+    </stack>
+
+    <stack>
+      <me>\frac{120}{s}=t</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        s
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        t
+      </answer></p>
+    </stack>
+  </sideBySide>
+
+  <sideBySide widths="48% 48%">
+    <stack>
+      <me>d=|x-5|</me>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        x
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        d
+      </answer></p>
+    </stack>
+
+    <stack>
+      <me>v=\sqrt{2gh}</me>
+
+      <p>Assume g is a fixed constant.</p>
+
+      <p><answer type="text">
+        <label>Independent variable:</label>
+        h
+      </answer></p>
+
+      <p><answer type="text">
+        <label>Dependent variable:</label>
+        v
+      </answer></p>
+    </stack>
+  </sideBySide>
+
+  <p>Think and discuss: How did you determine which variable was independent and which was dependent? Does the position of a variable in an equation determine its role?</p>
+
+  </section>
+
+ 
+<section>
+  <title>Part 2: Understanding Function Notation</title>
+
+  <p>Recall the mathematical relationship between the number of notebooks purchased and the total cost  <m>C=$price n</m>.</p>
+
+  <p>We can represent the same relationship using function notation.</p>
+      <p>Equation: <m>C=$price n</m></p>
+      <p>Function notation: <m>C(n)=$price n</m></p>
+  <p>Function notation allows us to communicate which input is associated with a particular output.</p>
+
+  <p>Examine the following mathematical statement: <m>C(4)=<number>$price*4</number></m></p>
+
+  <answer name="notationMeaning" shuffleOrder>
+    <label>What does this statement communicate?</label>
+
+    <choice credit="1"
+      feedbackText="Correct. The input is 4 notebooks, and the output is their total cost.">
+      The total cost of purchasing four notebooks.
+    </choice>
+
+    <choice
+      feedbackText="The number inside the parentheses represents the input.">
+      The number of notebooks that can be purchased for four dollars.
+    </choice>
+
+    <choice
+      feedbackText="The parentheses in function notation identify the input. They do not indicate multiplication by the function name.">
+      The function C multiplied by four.
+    </choice>
+
+    <choice
+      feedbackText="The cost of one notebook is the coefficient in the mathematical rule.">
+      The price of one notebook.
+    </choice>
+
+  </answer>
+
+  <p>$notationMeaning.feedbacks</p>
+
+  <subsection>
+    <title>Interpreting the Structure of Function Notation</title>
+
+    <p>Identify the different components of the mathematical statement <m>C(n)=$price n</m>.</p>
+
+    <sideBySide widths="48% 48%">
+      <stack>
+        <p><answer type="text">
+          <label>Function name:</label>
+          C
+        </answer></p>
+
+        <p><answer type="text">
+          <label>Input variable:</label>
+          n
+        </answer></p>
+      </stack>
+
+      <stack>
+        <p><answer>
+          <label>Output in function notation:</label>
+          C(n)
+        </answer></p>
+
+        <p><answer>
+          <label>Mathematical rule:</label>
+          <math>$price n</math>
+        </answer></p>
+      </stack>
+    </sideBySide>
+  </subsection>
+  <subsection>
+    <title>Communicating Mathematical Information</title>
+
+    <p>Use the notebook pricing function to represent each situation using function notation.</p>
+
+    <answer name="verbalNotation1" shuffleOrder>
+      <label>Which expression represents the total cost of purchasing seven notebooks?</label>
+
+      <choice credit="1"><m>C(7)</m></choice>
+      <choice><m>7C</m></choice>
+      <choice><m>C(n)=7</m></choice>
+      <choice><m>C(7n)</m></choice>
+    </answer>
+
+    <answer name="verbalNotation2" shuffleOrder>
+      <label>Which equation represents the situation in which a customer purchases an unknown number of notebooks and pays 30 dollars?</label>
+
+      <choice credit="1"><m>C(n)=30</m></choice>
+      <choice><m>C(30)=n</m></choice>
+      <choice><m>C(30)</m></choice>
+      <choice><m>n=30</m></choice>
+
+    </answer>
+
+    <p>Compare the following mathematical statements <m>C(6)</m> and  <m>C(n)=<number>$price*6</number></m> .</p>
+    <answer name="knownUnknown" shuffleOrder>
+      <label>What is the difference between the two mathematical statements?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. The first expression specifies an input. The second equation specifies an output and can be used to determine an input.">
+        In the first, the input is given. In the second, the output is given.
+      </choice>
+
+      <choice
+        feedbackText="Examine the quantity inside the parentheses and the quantity on the right side of the equation.">
+        In the first, the output is given. In the second, the input is given.
+      </choice>
+
+      <choice
+        feedbackText="The two statements provide different information about the relationship.">
+        Both statements give only the input.
+      </choice>
+
+      <choice
+        feedbackText="The first expression does not explicitly provide the output.">
+        Both statements give only the output.
+      </choice>
+
+    </answer>
+
+    <p>$knownUnknown.feedbacks</p>
+
+  </subsection>
+
+  <subsection>
+    <title>Evaluating a Function or Determining an Input?</title>
+
+    <p>Consider the function: <m>C(n)=$price n</m></p>
+   <sideBySide widths="46% 46%" valign="top">
+
+  <problem boxed>
+    <title>Situation A</title>
+
+    <me>C(5)</me>
+
+    <p>
+      <answer>
+        <label>Determine the output:</label>
+        <math simplify>$price*5</math>
+      </answer>
+    </p>
+
+  </problem>
+
+  <problem boxed>
+    <title>Situation B</title>
+
+    <me>C(n)=<number>$price*8</number></me>
+
+    <p>
+      <answer>
+        <label>Determine the input:</label>
+        8
+      </answer>
+    </p>
+
+  </problem>
+
+</sideBySide>
+
+    <answer name="evaluateSolve" shuffleOrder>
+      <label>Why do the two situations require different mathematical processes?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. Evaluating a function determines an output from a given input. Solving a function equation determines an input associated with a given output.">
+        Situation A provides the input, while Situation B provides the output.
+      </choice>
+
+      <choice
+        feedbackText="Both situations use the same mathematical rule.">
+        The two situations represent different functions.
+      </choice>
+
+      <choice
+        feedbackText="The given information determines the mathematical process needed.">
+        Function notation always requires multiplication.
+      </choice>
+
+    </answer>
+
+    <p>$evaluateSolve.feedbacks</p>
+
+  </subsection>
+
+  <subsection>
+    <title>Applying Function Notation in Different Contexts</title>
+
+    <p>A function can communicate a relationship without explicitly providing its mathematical rule.</p>
+
+    <p>Consider the following statements.</p>
+
+    <p>A function T gives the temperature in degrees Fahrenheit at different times of the day.</p>
+
+    <me>T(3)=82</me>
+
+    <answer name="temperatureMeaning" shuffleOrder>
+      <label>Assume time is measured in hours after noon. What does this statement mean?</label>
+
+      <choice credit="1">
+        At 3 PM, the temperature is 82 degrees Fahrenheit.
+      </choice>
+
+      <choice>
+        At 82 hours after noon, the temperature is 3 degrees Fahrenheit.
+      </choice>
+
+      <choice>
+        The temperature increases by 82 degrees every three hours.
+      </choice>
+
+      <choice>
+        The temperature remains 82 degrees throughout the day.
+      </choice>
+
+    </answer>
+
+    <p>A function P gives the number of points scored by a basketball player in each game.</p>
+
+    <me>P(5)=24</me>
+
+    <answer name="sportsMeaning" shuffleOrder>
+      <label>Which statement correctly interprets this function value?</label>
+
+      <choice credit="1">
+        The player scored 24 points in game 5.
+      </choice>
+
+      <choice>
+        The player scored 5 points in game 24.
+      </choice>
+
+      <choice>
+        The player scored 24 points in every game.
+      </choice>
+
+      <choice>
+        The player scored 120 points in game 5.
+      </choice>
+
+    </answer>
+
+    <answer name="unknownRule" shuffleOrder>
+      <label>Based only on the statement above, can you determine how many points the player scored in game 6?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. Knowing one function value does not necessarily provide enough information to determine another function value.">
+        No, additional information is needed.
+      </choice>
+
+      <choice
+        feedbackText="There is no information indicating that the player scores the same number of points in every game.">
+        Yes, the player scored 24 points.
+      </choice>
+
+      <choice
+        feedbackText="There is no information indicating that the score increases by one point per game.">
+        Yes, the player scored 25 points.
+      </choice>
+
+    </answer>
+
+    <p>$unknownRule.feedbacks</p>
+
+  </subsection>
+
+  <subsection>
+    <title>Mathematical Reasoning: Analyzing an Error</title>
+
+    <p>Consider the function: <m>f(x)=x^2+3</m></p>
+
+    <p>A student writes:  <m>f(2)=2f</m></p>
+
+    <answer name="notationError" shuffleOrder>
+      <label>What misunderstanding does the student's work demonstrate?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. The student interprets function notation as multiplication rather than as an input-output relationship.">
+        The student interprets function notation as multiplication.
+      </choice>
+
+      <choice>
+        The student correctly evaluates the function.
+      </choice>
+
+      <choice>
+        The student incorrectly identifies the exponent.
+      </choice>
+
+      <choice>
+        The student incorrectly identifies the constant term.
+      </choice>
+
+    </answer>
+
+    <p>$notationError.feedbacks</p>
+
+    <p><answer>
+      <label>Determine the correct value of <m>f(2)</m>:</label>
+      7
+    </answer></p>
+
+    <p>Discuss with your partner: What is the difference between <m>f(2)</m>, <m>2f(x)</m>, and <m>f(x)=2</m>?</p>
+
+  </subsection>
+
+  <p>Function notation communicates the relationship between an input and its corresponding output. A function may be represented using an equation, a table, a mapping diagram, a graph, or a verbal description.</p>
+
+  <p>Next, we will examine what makes a relationship a function.</p>
+
+</section>
+   
+<section>
+  <title>Part 3: What Makes a Relation a Function?</title>
+
+  <p>A relation describes a correspondence between elements of two sets.</p>
+
+  <subsection>
+    <title>Mapping Diagrams</title>
+
+    <p>Examine the following three mapping diagrams. The numbers on the left represent inputs, and the numbers on the right represent possible outputs. Each arrow represents a correspondence between an input and an output.</p>
+
+    
+<sideBySide widths="32% 32% 32%">
+
+  <stack>
+    <p>Relation A</p>
+
+    <graph size="small"
+      xmin="-2" xmax="8"
+      ymin="-1.5" ymax="6.5"
+      displayXAxis="false"
+      displayYAxis="false"
+      showNavigation="false"
+      fixAxes="true">
+
+      <shortDescription>
+        Relation A. The domain contains 1, 2, and 3.
+        The codomain contains 4, 5, and 6.
+        Input 1 maps to 4, input 2 maps to 5,
+        and input 3 maps to 6.
+      </shortDescription>
+
+      <text anchor="(0,5.5)">Domain</text>
+      <text anchor="(6,5.5)">Codomain</text>
+
+      <rectangle center="(0,2)"
+        width="2" height="5.4"
+        filled="false"
+        draggable="false"
+        verticesDraggable="false" />
+
+      <rectangle center="(6,2)"
+        width="2" height="5.4"
+        filled="false"
+        draggable="false"
+        verticesDraggable="false" />
+
+      <point draggable="false">(0,4)
+        <label>1</label>
+      </point>
+
+      <point draggable="false">(0,2)
+        <label>2</label>
+      </point>
+
+      <point draggable="false">(0,0)
+        <label>3</label>
+      </point>
+
+      <point draggable="false">(6,4)
+        <label>4</label>
+      </point>
+
+      <point draggable="false">(6,2)
+        <label>5</label>
+      </point>
+
+      <point draggable="false">(6,0)
+        <label>6</label>
+      </point>
+
+      <vector tail="(0,4)" draggable="false">(6,0)</vector>
+      <vector tail="(0,2)" draggable="false">(6,0)</vector>
+      <vector tail="(0,0)" draggable="false">(6,0)</vector>
+
+    </graph>
+  </stack>
+
+  <stack>
+    <p>Relation B</p>
+
+    <graph size="small"
+      xmin="-2" xmax="8"
+      ymin="-1.5" ymax="6.5"
+      displayXAxis="false"
+      displayYAxis="false"
+      showNavigation="false"
+      fixAxes="true">
+
+      <shortDescription>
+        Relation B. The domain contains 1, 2, and 3.
+        The codomain contains 4, 5, and 6.
+        Input 1 maps to 4, input 2 maps to 4,
+        and input 3 maps to 5.
+        No input maps to 6.
+      </shortDescription>
+
+      <text anchor="(0,5.5)">Domain</text>
+      <text anchor="(6,5.5)">Codomain</text>
+
+      <rectangle center="(0,2)"
+        width="2" height="5.4"
+        filled="false"
+        draggable="false"
+        verticesDraggable="false" />
+
+      <rectangle center="(6,2)"
+        width="2" height="5.4"
+        filled="false"
+        draggable="false"
+        verticesDraggable="false" />
+
+      <point draggable="false">(0,4)
+        <label>1</label>
+      </point>
+
+      <point draggable="false">(0,2)
+        <label>2</label>
+      </point>
+
+      <point draggable="false">(0,0)
+        <label>3</label>
+      </point>
+
+      <point draggable="false">(6,4)
+        <label>4</label>
+      </point>
+
+      <point draggable="false">(6,2)
+        <label>5</label>
+      </point>
+
+      <point draggable="false">(6,0)
+        <label>6</label>
+      </point>
+
+      <vector tail="(0,4)" draggable="false">(6,0)</vector>
+      <vector tail="(0,2)" draggable="false">(6,2)</vector>
+      <vector tail="(0,0)" draggable="false">(6,2)</vector>
+
+    </graph>
+  </stack>
+
+  <stack>
+    <p>Relation C</p>
+
+    <graph size="small"
+      xmin="-2" xmax="8"
+      ymin="-1.5" ymax="6.5"
+      displayXAxis="false"
+      displayYAxis="false"
+      showNavigation="false"
+      fixAxes="true">
+
+      <shortDescription>
+        Relation C. The domain contains 1, 2, and 3.
+        The target set contains 4, 5, and 6.
+        Input 1 maps to both 4 and 5.
+        Input 2 maps to 5, and input 3 maps to 6.
+      </shortDescription>
+
+      <text anchor="(0,5.5)">Domain</text>
+      <text anchor="(6,5.5)">Codomain</text>
+
+      <rectangle center="(0,2)"
+        width="2" height="5.4"
+        filled="false"
+        draggable="false"
+        verticesDraggable="false" />
+
+      <rectangle center="(6,2)"
+        width="2" height="5.4"
+        filled="false"
+        draggable="false"
+        verticesDraggable="false" />
+
+      <point draggable="false">(0,4)
+        <label>1</label>
+      </point>
+
+      <point draggable="false">(0,2)
+        <label>2</label>
+      </point>
+
+      <point draggable="false">(0,0)
+        <label>3</label>
+      </point>
+
+      <point draggable="false">(6,4)
+        <label>4</label>
+      </point>
+
+      <point draggable="false">(6,2)
+        <label>5</label>
+      </point>
+
+      <point draggable="false">(6,0)
+        <label>6</label>
+      </point>
+
+      <vector tail="(0,4)" draggable="false">(6,0)</vector>
+      <vector tail="(0,4)" draggable="false">(6,-2)</vector>
+      <vector tail="(0,2)" draggable="false">(6,0)</vector>
+      <vector tail="(0,0)" draggable="false">(6,0)</vector>
+
+    </graph>
+  </stack>
+
+</sideBySide>
+    <p>Think and discuss: Compare the three mapping diagrams. Which relations assign exactly one output to every input? Explain your reasoning to your partner before answering.</p>
+
+    <answer name="q3" shuffleOrder>
+
+      <label>Which relations assign exactly one output to every input?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. Every input in Relations A and B has exactly one output. Input 1 in Relation C has two different outputs.">
+        Relations A and B
+      </choice>
+
+      <choice
+        feedbackText="Different inputs may share the same output. Examine Relation B again.">
+        Relation A only
+      </choice>
+
+      <choice
+        feedbackText="Input 1 in Relation C has more than one output.">
+        Relations A and C
+      </choice>
+
+      <choice
+        feedbackText="Examine the two arrows originating from input 1 in Relation C.">
+        All three relations
+      </choice>
+
+    </answer>
+
+    <p>$q3.feedbacks</p>
+    <conditionalContent condition="$q3.creditAchieved = 1">
+    <aside boxed>
+      <title>Definition of a Function</title>
+
+      <p>A function is a relation that assigns exactly one output to every input in its domain.</p>
+
+      <p>Different inputs may have the same output. However, a single input cannot have two or more distinct outputs.</p>
+
+    </aside>
+
+    <p>A relation can be represented in different ways. Apply the definition of a function to each of the following representations.</p>
+
+    <p>Discuss your mathematical reasoning with your partner before submitting your answers.</p>
+
+    <sideBySide widths="46% 46%">
+
+      <problem boxed>
+        <title>Relation D: Ordered Pairs</title>
+
+        <me>\{(-2,4),(0,0),(2,4),(3,9)\}</me>
+
+        <answer name="relationD">
+          <label>Does this relation represent a function?</label>
+
+          <choice credit="1"
+            feedbackText="Correct. Each input is associated with exactly one output. Different inputs may have the same output.">
+            Yes
+          </choice>
+
+          <choice
+            feedbackText="Examine the first coordinate of each ordered pair. Does any input have two different outputs?">
+            No
+          </choice>
+
+        </answer>
+
+        <p>$relationD.feedbacks</p>
+
+      </problem>
+
+      <problem boxed>
+        <title>Relation E: Ordered Pairs</title>
+
+        <me>\{(-3,2),(1,5),(-3,7),(4,9)\}</me>
+
+        <answer name="relationE">
+          <label>Does this relation represent a function?</label>
+
+          <choice
+            feedbackText="Examine the ordered pairs containing the input -3.">
+            Yes
+          </choice>
+
+          <choice credit="1"
+            feedbackText="Correct. The input -3 is associated with two distinct outputs, 2 and 7.">
+            No
+          </choice>
+
+        </answer>
+
+        <p>$relationE.feedbacks</p>
+
+      </problem>
+
+    </sideBySide>
+
+   <sideBySide widths="46% 46%">
+
+  <problem boxed>
+    <title>Relation F: Table</title>
+
+    <tabular width="80%" halign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+        <cell endBorder="minor"><m>x</m></cell>
+        <cell><m>y</m></cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">-4</cell>
+        <cell>8</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">2</cell>
+        <cell>5</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">-4</cell>
+        <cell>3</cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor">6</cell>
+        <cell>9</cell>
+      </row>
+
+    </tabular>
+
+    <answer name="relationF">
+      <label>Does this relation represent a function?</label>
+
+      <choice
+        feedbackText="Compare the outputs associated with the repeated input.">
+        Yes
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Correct. The input -4 is associated with two distinct outputs.">
+        No
+      </choice>
+
+    </answer>
+
+    <p>$relationF.feedbacks</p>
+
+  </problem>
+
+  <problem boxed>
+    <title>Relation G: Table</title>
+
+    <tabular width="80%" halign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+        <cell endBorder="minor"><m>x</m></cell>
+        <cell><m>y</m></cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">-3</cell>
+        <cell>7</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">0</cell>
+        <cell>7</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">2</cell>
+        <cell>7</cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor">5</cell>
+        <cell>7</cell>
+      </row>
+
+    </tabular>
+
+    <answer name="relationG">
+      <label>Does this relation represent a function?</label>
+
+      <choice credit="1"
+        feedbackText="Correct. Every input has exactly one output.">
+        Yes
+      </choice>
+
+      <choice
+        feedbackText="Does the definition of a function prohibit repeated outputs?">
+        No
+      </choice>
+
+    </answer>
+
+    <p>$relationG.feedbacks</p>
+
+  </problem>
+
+</sideBySide>
+</conditionalContent>
+    
+  <setup>
+    <selectFromSequence name="a" from="2" to="5" />
+    <selectFromSequence name="b" from="6" to="10" />
+    <selectFromSequence name="c" from="11" to="15" />
+  </setup>
+
+  <p>Consider the following relation:  <m>\{(1,$a),(2,$b),(3,$c),(2,k)\}</m></p>
+
+  <answer name="missingOutput">
+    <label>Determine the value of k so that the relation represents a function.</label>
+    <math>$b</math>
+  </answer>
+
+  <conditionalContent condition="$missingOutput.creditAchieved = 1">
+
+  <p>Now consider adding another ordered pair to the relation  <m>(4,m)</m>.</p>
+
+  <answer name="newOutput" shuffleOrder>
+
+    <label>Which statement about the value of m is correct if the resulting relation must remain a function?</label>
+
+    <choice credit="1"
+      feedbackText="Correct. Since 4 is a new input, any single real number can be assigned as its output.">
+      m can be any real number.
+    </choice>
+
+    <choice
+      feedbackText="A new input does not have to share an output with an existing input.">
+      m must equal k.
+    </choice>
+
+    <choice
+      feedbackText="Different inputs may share the same output.">
+      m must be different from all existing outputs.
+    </choice>
+
+    <choice
+      feedbackText="The definition of a function does not require the input and output to be equal.">
+      m must equal 4.
+    </choice>
+
+  </answer>
+
+  <p>$newOutput.feedbacks</p>
+
+</conditionalContent>
+
+</subsection>
+
+</section>
+
+  
+
+<section>
+  <title>Part 4: Functions and Their Graphs</title>
+
+  <p>A relation can be represented graphically using ordered pairs in the coordinate plane. For a function f, each point on its graph represents an input and its corresponding output <m>(x,f(x))</m>.</p>
+
+  <p>Explore the following graphs by changing the x-coordinate. Observe how the vertical line intersects each graph.</p>
+
+  <p>
+    <mathInput name="testX" prefill="1">
+      <label>Enter an x-coordinate between -3 and 3:</label>
+    </mathInput>
+  </p>
+
+ <sideBySide widths="46% 46%">
+
+  <problem boxed>
+    <title>Graph A</title>
+
+    <me>y=x^2</me>
+
+    <graph size="small"
+      xmin="-3" xmax="3"
+      ymin="-3" ymax="3"
+      aspectRatio="1"
+      identicalAxisScales="true"
+      grid="1 1"
+      displayXAxisTicks="false"
+      displayYAxisTicks="false"
+      displayXAxisTickLabels="false"
+      displayYAxisTickLabels="false"
+      showNavigation="false"
+      fixAxes="true">
+
+      <shortDescription>
+        An upward-opening parabola with a movable vertical line.
+      </shortDescription>
+
+      <xLabel>x</xLabel>
+      <yLabel>y</yLabel>
+
+      <function>x^2</function>
+
+      <line equation="x=$testX"
+        draggable="false"
+        styleNumber="2" />
+
+    </graph>
+
+  </problem>
+
+  <problem boxed>
+    <title>Graph B</title>
+
+    <me>x^2+y^2=4</me>
+
+    <graph size="small"
+      xmin="-3" xmax="3"
+      ymin="-3" ymax="3"
+      aspectRatio="1"
+      identicalAxisScales="true"
+      grid="1 1"
+      displayXAxisTicks="false"
+      displayYAxisTicks="false"
+      displayXAxisTickLabels="false"
+      displayYAxisTickLabels="false"
+      showNavigation="false"
+      fixAxes="true">
+
+      <shortDescription>
+        A circle centered at the origin with radius 2 and a movable vertical line.
+      </shortDescription>
+
+      <xLabel>x</xLabel>
+      <yLabel>y</yLabel>
+
+      <circle center="(0,0)"
+        radius="2"
+        draggable="false" />
+
+      <line equation="x=$testX"
+        draggable="false"
+        styleNumber="2" />
+
+    </graph>
+
+  </problem>
+
+</sideBySide>
+
+<p>Change the x-coordinate and observe both graphs. Connect your observations to the definition of a function.</p>
+
+<answer name="q4" shuffleOrder>
+
+  <label>Why can a vertical line be used to determine whether a graph represents y as a function of x?</label>
+
+  <choice credit="1"
+    feedbackText="Correct. A vertical line fixes an input and reveals whether that input is associated with more than one output.">
+    A vertical line fixes an input and allows us to determine whether that input has multiple outputs.
+  </choice>
+
+  <choice
+    feedbackText="A vertical line fixes the x-coordinate, not the y-coordinate.">
+    A vertical line fixes an output and determines how many inputs produce it.
+  </choice>
+
+  <choice
+    feedbackText="A function may have multiple x-intercepts.">
+    A vertical line determines whether the graph has more than one x-intercept.
+  </choice>
+
+  <choice
+    feedbackText="Both symmetric and nonsymmetric graphs can represent functions.">
+    A vertical line determines whether the graph is symmetric.
+  </choice>
+
+</answer>
+
+<p>$q4.feedbacks</p>
+
+<conditionalContent condition="$q4.creditAchieved = 1">
+
+  <aside boxed>
+    <title>Vertical Line Test</title>
+
+    <p>A graph represents y as a function of x if and only if every vertical line intersects the graph at most once.</p>
+
+    <p>Multiple intersections indicate that the same input is associated with different outputs. No intersection indicates that the input is outside the domain.</p>
+
+  </aside>
+
+  <p>Apply the Vertical Line Test to determine whether each graph represents y as a function of x.</p>
+
+  <sideBySide widths="31% 31% 31%">
+
+    <problem boxed>
+      <title>Graph C</title>
+
+      <graph size="small"
+        xmin="-3" xmax="3"
+        ymin="-3" ymax="3"
+        aspectRatio="1"
+        grid="1 1"
+        displayXAxisTicks="false"
+        displayYAxisTicks="false"
+        showNavigation="false"
+        fixAxes="true">
+
+        <shortDescription>
+          A V-shaped graph opening upward with its vertex at the origin.
+        </shortDescription>
+
+        <function>abs(x)</function>
+
+      </graph>
+
+      <answer name="graphC">
+        <label>Does Graph C represent a function?</label>
+        <choice credit="1">Function</choice>
+        <choice>Not a function</choice>
+      </answer>
+
+    </problem>
+
+    <problem boxed>
+      <title>Graph D</title>
+
+      <graph size="small"
+        xmin="-3" xmax="3"
+        ymin="-3" ymax="3"
+        aspectRatio="1"
+        grid="1 1"
+        displayXAxisTicks="false"
+        displayYAxisTicks="false"
+        showNavigation="false"
+        fixAxes="true">
+
+        <shortDescription>
+          A vertical line passing through x equals 1.
+        </shortDescription>
+
+        <line equation="x=1" draggable="false" />
+
+      </graph>
+
+      <answer name="graphD">
+        <label>Does Graph D represent a function?</label>
+        <choice>Function</choice>
+        <choice credit="1">Not a function</choice>
+      </answer>
+
+    </problem>
+
+    <problem boxed>
+      <title>Graph E</title>
+
+      <graph size="small"
+        xmin="-3" xmax="3"
+        ymin="-3" ymax="3"
+        aspectRatio="1"
+        grid="1 1"
+        displayXAxisTicks="false"
+        displayYAxisTicks="false"
+        showNavigation="false"
+        fixAxes="true">
+
+        <shortDescription>
+          A horizontal line passing through y equals 1.
+        </shortDescription>
+
+        <line equation="y=1" draggable="false" />
+
+      </graph>
+
+      <answer name="graphE">
+        <label>Does Graph E represent a function?</label>
+        <choice credit="1">Function</choice>
+        <choice>Not a function</choice>
+      </answer>
+
+    </problem>
+
+  </sideBySide>
+
+  <sideBySide widths="31% 31% 31%">
+
+   
+<problem boxed>
+  <title>Graph F</title>
+
+  <graph size="small"
+    xmin="-3" xmax="3"
+    ymin="-3" ymax="3"
+    aspectRatio="1"
+    grid="1 1"
+    displayXAxisTicks="false"
+    displayYAxisTicks="false"
+    showNavigation="false"
+    fixAxes="true">
+
+    <shortDescription>
+      A sideways parabola opening to the right
+      with its vertex at the origin.
+    </shortDescription>
+
+    <function styleNumber="1">sqrt(x)</function>
+
+    <function styleNumber="1">-sqrt(x)</function>
+
+  </graph>
+
+  <answer name="graphF">
+    <label>Does Graph F represent a function?</label>
+
+    <choice>Function</choice>
+
+    <choice credit="1">Not a function</choice>
+
+  </answer>
+
+</problem>
+
+
+    <problem boxed>
+      <title>Graph G</title>
+
+      <graph size="small"
+        xmin="-3" xmax="3"
+        ymin="-3" ymax="3"
+        aspectRatio="1"
+        grid="1 1"
+        displayXAxisTicks="false"
+        displayYAxisTicks="false"
+        showNavigation="false"
+        fixAxes="true">
+
+        <shortDescription>
+          A continuous wave-shaped curve rising and falling from left to right.
+        </shortDescription>
+
+        <function>2sin(x)</function>
+
+      </graph>
+
+      <answer name="graphG">
+        <label>Does Graph G represent a function?</label>
+        <choice credit="1">Function</choice>
+        <choice>Not a function</choice>
+      </answer>
+
+    </problem>
+
+    <problem boxed>
+      <title>Graph H</title>
+
+      <graph size="small"
+        xmin="-3" xmax="3"
+        ymin="-3" ymax="3"
+        aspectRatio="1"
+        grid="1 1"
+        displayXAxisTicks="false"
+        displayYAxisTicks="false"
+        showNavigation="false"
+        fixAxes="true">
+
+        <shortDescription>
+          A closed diamond-shaped graph centered at the origin.
+        </shortDescription>
+
+        <polygon
+          vertices="(0,2) (2,0) (0,-2) (-2,0)"
+          filled="false"
+          draggable="false"
+          verticesDraggable="false" />
+
+      </graph>
+
+      <answer name="graphH">
+        <label>Does Graph H represent a function?</label>
+        <choice>Function</choice>
+        <choice credit="1">Not a function</choice>
+      </answer>
+
+    </problem>
+
+  </sideBySide>
+
+</conditionalContent>
+
+</section>
+ 
+<section>
+  <title>Part 5: Domain, Codomain, and Range</title>
+
+  <setup>
+
+    <selectFromSequence name="coefficient" from="2" to="6" />
+
+    <selectFromSequence name="firstInput" from="1" to="5" />
+
+    <number name="secondInput">$firstInput+1</number>
+
+    <number name="thirdInput">$firstInput+2</number>
+
+    <number name="firstOutput">$coefficient*$firstInput</number>
+
+    <number name="secondOutput">$coefficient*$secondInput</number>
+
+    <number name="thirdOutput">$coefficient*$thirdInput</number>
+
+    <selectFromSequence name="extraInput" from="3" to="6" />
+
+    <number name="extraOutput">
+      $coefficient*($firstInput+$extraInput)
+    </number>
+
+  </setup>
+
+  <p>Consider the function: <m>f(x)=$coefficient x</m></p>
+
+  <sideBySide widths="46% 46%">
+
+    <problem boxed>
+      <title>Permitted Inputs</title>
+
+      <me>$firstInput,\quad $secondInput,\quad $thirdInput</me>
+
+    </problem>
+
+    <problem boxed>
+      <title>Designated Target Outputs</title>
+
+      <me>$firstOutput,\quad $secondOutput,\quad $thirdOutput,\quad $extraOutput</me>
+
+    </problem>
+
+  </sideBySide>
+
+  <p>Determine the actual outputs of the function.</p>
+
+  <sideBySide widths="30% 30% 30%">
+
+    <stack>
+      <answer name="output1">
+        <label><m>f($firstInput)=</m></label>
+        $firstOutput
+      </answer>
+    </stack>
+
+    <stack>
+      <answer name="output2">
+        <label><m>f($secondInput)=</m></label>
+        $secondOutput
+      </answer>
+    </stack>
+
+    <stack>
+      <answer name="output3">
+        <label><m>f($thirdInput)=</m></label>
+        $thirdOutput
+      </answer>
+    </stack>
+
+  </sideBySide>
+
+  <answer name="unusedOutput">
+
+    <label>Which designated target output is not produced by any permitted input?</label>
+
+    $extraOutput
+
+  </answer>
+
+  <answer name="q5" shuffleOrder>
+
+    <label>What is the relationship between the actual outputs and the designated target outputs?</label>
+
+    <choice credit="1">
+      Every actual output belongs to the designated target outputs.
+    </choice>
+
+    <choice>
+      Every designated target output must be produced.
+    </choice>
+
+    <choice>
+      There must be the same number of actual outputs and designated target outputs.
+    </choice>
+
+    <choice>
+      The actual outputs and designated target outputs cannot have any values in common.
+    </choice>
+
+  </answer>
+
+  <conditionalContent condition="$q5.creditAchieved = 1">
+
+    <aside boxed>
+      <title>Domain, Codomain, and Range</title>
+
+      <tabular halign="center"
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor">
+
+        <row bottomBorder="medium">
+          <cell endBorder="minor">Term</cell>
+          <cell endBorder="minor">Meaning</cell>
+          <cell>Example</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor">Domain</cell>
+
+          <cell endBorder="minor">
+            All permitted inputs
+          </cell>
+
+          <cell>
+            <m>$firstInput,\; $secondInput,\; $thirdInput</m>
+          </cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor">Codomain</cell>
+
+          <cell endBorder="minor">
+            All designated target outputs
+          </cell>
+
+          <cell>
+            <m>$firstOutput,\; $secondOutput,\; $thirdOutput,\; $extraOutput</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell endBorder="minor">Range</cell>
+
+          <cell endBorder="minor">
+            All actual outputs produced by the function
+          </cell>
+
+          <cell>
+            <m>$firstOutput,\; $secondOutput,\; $thirdOutput</m>
+          </cell>
+        </row>
+
+      </tabular>
+
+      <p>Every value in the range belongs to the codomain. However, not every value in the codomain needs to be produced by the function.</p>
+
+    </aside>
+
+  </conditionalContent>
+
+</section>
+
+<section>
+  <title>Part 6: Evaluating Functions and Solving Function Equations</title>
+
+  <setup>
+
+    <selectFromSequence name="r" from="2" to="6" />
+
+    <selectFromSequence name="k" from="1" to="9" />
+
+    <number name="target">$r^2-$k</number>
+
+    <selectFromSequence name="linearCoefficient" from="2" to="6" />
+
+    <selectFromSequence name="linearConstant" from="1" to="8" />
+
+    <selectFromSequence name="shift" from="1" to="5" />
+
+    <number name="inputShiftConstant">
+      $linearCoefficient*$shift+$linearConstant
+    </number>
+
+    <number name="outputShiftConstant">
+      $linearConstant+$shift
+    </number>
+
+  </setup>
+
+  <p>Consider the function:  <m>h(x)=x^2-$k</m></p>
+
+  <subsection>
+    <title>Finding an Output</title>
+
+    <p>Evaluate the function at the specified input.</p>
+
+    <p>
+      <answer name="findingOutput">
+        <label><m>h($r)=</m></label>
+        $target
+      </answer>
+    </p>
+
+    <p>When the input is given, we evaluate the function to determine its output.</p>
+
+  </subsection>
+
+  <subsection>
+    <title>Finding Inputs</title>
+
+    <p>Determine all real inputs for which  <m>h(x)=$target</m></p>
+
+    <sideBySide widths="46% 46%">
+
+      <stack>
+        <answer name="smallerSolution">
+          <label>Enter the smaller solution:</label>
+          <math simplify>-$r</math>
+        </answer>
+      </stack>
+
+      <stack>
+        <answer name="largerSolution">
+          <label>Enter the larger solution:</label>
+          $r
+        </answer>
+      </stack>
+
+    </sideBySide>
+
+    <p>When the output is given, we solve an equation to determine the possible inputs.</p>
+
+    <p>Notice that two different inputs produce the same output. This does not violate the definition of a function.</p>
+
+  </subsection>
+
+  <subsection>
+    <title>Evaluating Algebraic Inputs</title>
+
+    <p>Consider the function:   <m>p(x)=$linearCoefficient x+$linearConstant</m></p>
+
+
+    <p>Evaluate the function at input a.</p>
+
+    <p>
+      <answer name="algebraicInput">
+        <label><m>p(a)=</m></label>
+
+        <math simplify>
+          $linearCoefficient a+$linearConstant
+        </math>
+
+      </answer>
+    </p>
+
+    <p>Evaluate the following expressions.</p>
+
+    <sideBySide widths="46% 46%">
+
+      <problem boxed>
+
+        <answer name="changingInput">
+
+          <label><m>p(x+$shift)=</m></label>
+
+          <math simplify>
+            $linearCoefficient x+$inputShiftConstant
+          </math>
+
+        </answer>
+
+      </problem>
+
+      <problem boxed>
+
+        <answer name="changingOutput">
+
+          <label><m>p(x)+$shift=</m></label>
+
+          <math simplify>
+            $linearCoefficient x+$outputShiftConstant
+          </math>
+
+        </answer>
+
+      </problem>
+
+    </sideBySide>
+
+    <p>Compare your last two answers.</p>
+
+    <p>Changing the input of a function is different from changing its output.</p>
+
+    <p>This relationship will become important when we study transformations and composition of functions.</p>
+
+  </subsection>
+
+</section>
+
+</cascade>
+</document>
