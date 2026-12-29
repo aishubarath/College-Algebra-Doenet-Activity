@@ -1599,7 +1599,7 @@
        <answer name="absEquationOnePositiveBranch">
 
 
-          <label><m>x-$eqOneH=</m></label>
+          <label>Positive case: <m>x-$eqOneH=</m></label>
 
           $eqOneC
 
@@ -1610,7 +1610,7 @@
         <answer name="absEquationOneNegativeBranch">
 
 
-          <label><m>x-$eqOneH=</m></label>
+          <label>Negative case: <m>x-$eqOneH=</m></label>
 
           $eqOneNegativeC
 
