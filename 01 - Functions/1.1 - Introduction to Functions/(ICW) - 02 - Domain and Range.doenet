@@ -1,0 +1,3775 @@
+
+<document>
+
+  <title>Domain and Range</title>
+ <setup>
+    <selectFromSequence name="a" from="2" to="6"/>
+    <selectFromSequence name="b" from="2" to="8"/>
+    <selectFromSequence name="n" from="6" to="12"/>
+    <selectFromSequence name="c" from="1" to="4"/>
+    <selectFromSequence name="d" from="2" to="5"/>
+    <selectFromSequence name="e" from="2" to="7"/>
+    
+    <math name="negativeA" simplify="full">-$a</math>
+    <math name="belowA" simplify="full">$a-1</math>
+    <math name="aboveA" simplify="full">$a+1</math>
+    <math name="squareA" simplify="full">$a^2</math>
+    
+    <math name="poly" simplify="full">x^2+$b*x+$a</math>
+    <math name="rational"> $n/(x-$a)</math>
+    <math name="radical">sqrt(x-$b)</math>
+    <math name="radicalDenominator">1/sqrt(x-$c)</math>
+    
+    <math name="leftInput" simplify="full">$c-1</math>
+    <math name="rightInput" simplify="full">$c+1</math>
+    <math name="leftOutput" simplify="full">$leftInput+2</math>
+    <math name="leftEndpoint" simplify="full">$c+2</math>
+    <math name="rightEndpoint" simplify="full">$c^2</math>
+    <math name="rightOutput" simplify="full">$rightInput^2</math>
+  </setup>
+  
+<section boxed>
+  <title>Learning Target</title>
+
+  <p>I can identify mathematical restrictions, represent permissible values using inequalities and interval notation, and determine the domain and range of relations.</p>
+
+</section>
+
+
+<section boxed>
+  <title>Part 1: Understanding Mathematical Restrictions</title>
+
+  <setup>
+    <selectFromSequence name="divisor" from="2" to="6"/>
+    <selectFromSequence name="quotient" from="2" to="8"/>
+    <number name="dividend">$divisor*$quotient</number>
+
+    <selectFromSequence name="rootValue" from="2" to="6"/>
+    <number name="perfectSquare">$rootValue^2</number>
+    <number name="perfectCube">$rootValue^3</number>
+
+    <selectFromSequence name="boundary" from="2" to="7"/>
+    <selectFromSequence name="numerator" from="3" to="9"/>
+  </setup>
+
+  <p>Can every real number replace a variable in every mathematical expression? Before identifying restrictions, investigate what each mathematical operation means.</p>
+
+  <subsection>
+    <title>Exploration 1: Understanding Division</title>
+
+    <p>Division and multiplication are related operations. Consider the following mathematical statements.</p>
+
+    <sideBySide widths="48% 48%">
+
+      <problem boxed>
+        <title>Situation A</title>
+
+        <me>\frac{$dividend}{$divisor}=q</me>
+
+        <me>$divisor q=$dividend</me>
+
+        <answer name="divisionA">
+          <label>Determine the value of q.</label>
+          $quotient
+        </answer>
+
+      </problem>
+
+      <problem boxed>
+        <title>Situation B</title>
+
+        <me>\frac{0}{$divisor}=q</me>
+
+        <me>$divisor q=0</me>
+
+        <answer name="divisionB">
+          <label>Determine the value of q.</label>
+          0
+        </answer>
+
+      </problem>
+
+    </sideBySide>
+
+    <sideBySide widths="48% 48%">
+
+      <problem boxed>
+        <title>Situation C</title>
+
+        <me>\frac{$dividend}{0}=q</me>
+
+        <me>0q=$dividend</me>
+
+        <answer name="divisionC" shuffleOrder>
+
+          <label>How many real values of q satisfy the multiplication equation?</label>
+
+          <choice credit="1">
+            No real values
+          </choice>
+
+          <choice>
+            Exactly one real value
+          </choice>
+
+          <choice>
+            Infinitely many real values
+          </choice>
+
+        </answer>
+
+        <conditionalContent condition="$divisionC.creditAchieved = 1">
+
+          <p>Multiplying any real number by zero produces zero. Therefore, no real number multiplied by zero can produce $dividend.</p>
+
+          <p>The division is undefined.</p>
+
+        </conditionalContent>
+
+      </problem>
+
+      <problem boxed>
+        <title>Situation D</title>
+
+        <me>\frac{0}{0}=q</me>
+
+        <me>0q=0</me>
+
+        <answer name="divisionD" shuffleOrder>
+
+          <label>How many real values of q satisfy the multiplication equation?</label>
+
+          <choice>
+            No real values
+          </choice>
+
+          <choice>
+            Exactly one real value
+          </choice>
+
+          <choice credit="1">
+            Infinitely many real values
+          </choice>
+
+        </answer>
+
+        <conditionalContent condition="$divisionD.creditAchieved = 1">
+
+          <p>Every real number multiplied by zero produces zero.</p>
+
+          <p>Because there is no unique quotient, division is undefined.</p>
+
+        </conditionalContent>
+
+      </problem>
+
+    </sideBySide>
+
+    <answer name="divisionReasoning" shuffleOrder>
+
+      <label>Why is a zero numerator permitted when the denominator is nonzero, but a zero denominator is not permitted?</label>
+
+      <choice credit="1"
+        feedbackText="A zero numerator with a nonzero denominator produces the unique quotient zero. A zero denominator does not determine a unique quotient.">
+        A zero numerator can produce a unique quotient, but a zero denominator cannot.
+      </choice>
+
+      <choice>
+        Zero is not a real number.
+      </choice>
+
+      <choice>
+        Division always produces a positive number.
+      </choice>
+
+      <choice>
+        Every expression containing zero is undefined.
+      </choice>
+
+    </answer>
+
+    <p>$divisionReasoning.feedbacks</p>
+
+    <conditionalContent condition="$divisionReasoning.creditAchieved = 1">
+
+      <aside boxed>
+        <title>Understanding the Restriction</title>
+
+        <me>\frac{a}{b}=q
+        \quad\Longleftrightarrow\quad
+        bq=a,\qquad b\ne0</me>
+
+        <p>A division expression must have a unique quotient.</p>
+
+        <p>When the numerator is zero and the denominator is nonzero, the quotient is zero.</p>
+
+        <p>When the denominator is zero, division is undefined.</p>
+
+      </aside>
+
+    </conditionalContent>
+
+  </subsection>
+
+  <subsection>
+    <title>Exploration 2: Understanding Powers</title>
+
+    <p>Investigate what happens when positive, negative, and zero values are raised to even and odd powers.</p>
+
+    <sideBySide widths="48% 48%">
+
+      <problem boxed>
+        <title>Even Powers</title>
+
+        <p><answer name="evenPositive">
+          <label><m>($rootValue)^2=</m></label>
+          $perfectSquare
+        </answer></p>
+
+       <p> <answer name="evenNegative">
+          <label><m>(-$rootValue)^2=</m></label>
+          $perfectSquare
+        </answer></p>
+
+       <p> <answer name="evenZero">
+          <label><m>0^2=</m></label>
+          0
+        </answer></p>
+
+      </problem>
+
+      <problem boxed>
+        <title>Odd Powers</title>
+
+        <p><answer name="oddPositive">
+          <label><m>($rootValue)^3=</m></label>
+          $perfectCube
+        </answer></p>
+
+       <p> <answer name="oddNegative">
+          <label><m>(-$rootValue)^3=</m></label>
+          <math simplify="full">-$perfectCube</math>
+        </answer></p>
+
+      <p>  <answer name="oddZero">
+          <label><m>0^3=</m></label>
+          0
+        </answer></p>
+
+      </problem>
+
+    </sideBySide>
+
+    <answer name="powerReasoning" shuffleOrder>
+
+      <label>What mathematical difference do you observe between even and odd positive integer powers?</label>
+
+      <choice credit="1">
+        Even powers produce nonnegative results, while odd powers can produce negative, zero, or positive results.
+      </choice>
+
+      <choice>
+        Both even and odd powers always produce positive results.
+      </choice>
+
+      <choice>
+        Negative numbers cannot be raised to powers.
+      </choice>
+
+      <choice>
+        Even powers always produce negative results.
+      </choice>
+
+    </answer>
+
+    <conditionalContent condition="$powerReasoning.creditAchieved = 1">
+
+      <aside boxed>
+        <title>Understanding Powers</title>
+
+        <p>When a negative number is raised to an even positive integer power, the negative factors occur in pairs, producing a positive result.</p>
+
+        <p>When a negative number is raised to an odd positive integer power, one negative factor remains unpaired, producing a negative result.</p>
+
+        <p>Zero raised to any positive integer power equals zero.</p>
+
+      </aside>
+
+    </conditionalContent>
+
+  </subsection>
+
+  <subsection>
+    <title>Exploration 3: Understanding Radicals</title>
+
+    <p>Use your observations about powers to investigate the following radical expressions.</p>
+
+    <sideBySide widths="48% 48%">
+
+      <problem boxed>
+        <title>Even-Index Radicals</title>
+
+       <p> <answer name="squareRootPositive">
+          <label><m>\sqrt{$perfectSquare}=</m></label>
+          $rootValue
+        </answer></p>
+
+       <p> <answer name="squareRootZero">
+          <label><m>\sqrt{0}=</m></label>
+          0
+        </answer></p>
+
+      <p>  <answer name="squareRootNegative" shuffleOrder>
+          <label>Does this expression   <m>\sqrt{-$perfectSquare}</m> have a real-number value?</label>
+          <choice>Yes</choice>
+          <choice credit="1">No</choice>
+        </answer></p>
+
+      </problem>
+
+      <problem boxed>
+        <title>Odd-Index Radicals</title>
+
+      <p>  <answer name="cubeRootPositive">
+          <label><m>\sqrt[3]{$perfectCube}=</m></label>
+          $rootValue
+        </answer></p>
+
+        <answer name="cubeRootZero">
+          <label><m>\sqrt[3]{0}=</m></label>
+          0
+        </answer>
+<p>
+        <answer name="cubeRootNegative">
+          <label><m>\sqrt[3]{-$perfectCube}=</m></label>
+          <math simplify="full">-$rootValue</math>
+        </answer>
+</p>
+      </problem>
+
+    </sideBySide>
+
+    <answer name="radicalReasoning" shuffleOrder>
+
+      <label>Why does a negative radicand have a real cube root but not a real square root?</label>
+
+      <choice credit="1"
+        feedbackText="The square of a real number is never negative, but the cube of a negative real number is negative.">
+        A real number squared cannot produce a negative result, but a real number cubed can.
+      </choice>
+
+      <choice>
+        Negative numbers cannot appear inside any radical.
+      </choice>
+
+      <choice>
+        Every radical expression produces a positive result.
+      </choice>
+
+      <choice>
+        Square roots and cube roots have identical restrictions.
+      </choice>
+
+    </answer>
+
+    <p>$radicalReasoning.feedbacks</p>
+
+    <conditionalContent condition="$radicalReasoning.creditAchieved = 1">
+
+      <aside boxed>
+        <title>Understanding Radical Restrictions</title>
+
+        <p>The expression inside a radical symbol is called the radicand.</p>
+
+        <p>An even-index radical requires a nonnegative radicand to produce a real-number result.</p>
+
+        <me>\sqrt{x},\qquad x\geq0</me>
+
+        <p>An odd-index radical permits every real radicand.</p>
+
+        <me>\sqrt[3]{x}</me>
+
+        <p>Both even-index and odd-index radicals produce zero when their radicand equals zero.</p>
+
+      </aside>
+
+    </conditionalContent>
+
+  </subsection>
+
+  <subsection>
+    <title>Exploration 4: Zero or Undefined?</title>
+
+    <p>Consider the following expressions. In each expression, substitute <m>x=$boundary</m>.</p>
+
+    <sideBySide widths="48% 48%">
+
+      <problem boxed>
+        <title>Expression A</title>
+
+        <me>\frac{x-$boundary}{$numerator}</me>
+
+        <answer name="zeroExpressionA" shuffleOrder>
+
+          <label>What is the result?</label>
+
+          <choice credit="1">Zero</choice>
+          <choice>Undefined</choice>
+          <choice>A nonzero real number</choice>
+
+        </answer>
+
+      </problem>
+
+      <problem boxed>
+        <title>Expression B</title>
+
+        <me>\frac{$numerator}{x-$boundary}</me>
+
+        <answer name="zeroExpressionB" shuffleOrder>
+
+          <label>What is the result?</label>
+
+          <choice>Zero</choice>
+          <choice credit="1">Undefined</choice>
+          <choice>A nonzero real number</choice>
+
+        </answer>
+
+      </problem>
+
+    </sideBySide>
+
+    <sideBySide widths="48% 48%">
+
+      <problem boxed>
+        <title>Expression C</title>
+
+        <me>\sqrt{x-$boundary}</me>
+
+        <answer name="zeroExpressionC" shuffleOrder>
+
+          <label>What is the result?</label>
+
+          <choice credit="1">Zero</choice>
+          <choice>Undefined</choice>
+          <choice>A nonzero real number</choice>
+
+        </answer>
+
+      </problem>
+
+      <problem boxed>
+        <title>Expression D</title>
+
+        <me>\frac{1}{\sqrt{x-$boundary}}</me>
+
+        <answer name="zeroExpressionD" shuffleOrder>
+
+          <label>What is the result?</label>
+
+          <choice>Zero</choice>
+          <choice credit="1">Undefined</choice>
+          <choice>A nonzero real number</choice>
+
+        </answer>
+
+      </problem>
+
+    </sideBySide>
+
+    <answer name="structuralReasoning" shuffleOrder>
+
+      <label>All four expressions contain the same variable expression. Why do they not produce the same result when that expression equals zero?</label>
+
+      <choice credit="1"
+        feedbackText="The mathematical operation and the position of the expression determine whether zero is permitted.">
+        The mathematical structure determines whether zero is permitted.
+      </choice>
+
+      <choice>
+        Zero is permitted only when it appears inside a radical.
+      </choice>
+
+      <choice>
+        Every expression containing zero is undefined.
+      </choice>
+
+      <choice>
+        Expressions containing the same variable must produce identical results.
+      </choice>
+
+    </answer>
+
+    <p>$structuralReasoning.feedbacks</p>
+
+    <conditionalContent condition="$structuralReasoning.creditAchieved = 1">
+
+      <aside boxed>
+        <title>Zero and Undefined Are Different</title>
+
+        <p>Zero is a real number and can be a valid mathematical result.</p>
+
+        <p>Undefined means that the mathematical operation does not assign a value under the specified conditions.</p>
+
+        <p>Whether zero is permitted depends on the mathematical structure of the expression.</p>
+
+      </aside>
+
+    </conditionalContent>
+
+  </subsection>
+
+</section>
+
+<section>
+  <title>Part 2: Representing Permissible Values</title>
+
+  <styleDefinition styleNumber="10"
+    lineColor="black"
+    lineColorDarkMode="white"
+    lineWidth="1.5"
+    lineOpacity="1"/>
+
+  <styleDefinition styleNumber="11"
+    lineColor="blue"
+    lineWidth="4"
+    lineOpacity="1"
+    markerColor="blue"
+    markerSize="5"
+    markerOpacity="1"/>
+
+  <setup>
+
+    <selectFromSequence name="p2Positive"
+      from="2" to="5"/>
+
+    <selectFromSequence name="p2NegativeValue"
+      from="2" to="5"/>
+
+    <number name="p2Negative">-$p2NegativeValue</number>
+
+    <selectFromSequence name="p2PracticePositive"
+      from="1" to="5"/>
+
+    <selectFromSequence name="p2PracticeNegativeValue"
+      from="1" to="5"/>
+
+    <number name="p2PracticeNegative">
+      -$p2PracticeNegativeValue
+    </number>
+
+    <selectFromSequence name="p2RestrictionBoundary"
+      from="1" to="5"/>
+
+    <selectFromSequence name="p2Numerator"
+      from="2" to="9"/>
+
+  </setup>
+
+  <p>Mathematical operations and conditions determine
+    which real values are permissible. We can represent
+    these values using inequalities, number lines,
+    and interval notation.</p>
+  <p>
+  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+
+  <definition>
+    <title>Interval Notation</title>
+
+    <p>Interval notation represents intervals of real
+      numbers using their left and right boundaries
+      and symbols indicating whether those boundaries
+      are included.</p>
+
+  </definition>
+  <p>    
+  <mathInput name="ineq1" prefill="x > 0">
+    <label>
+      Type an inequality involving <m>x</m> to see alternate representations.
+    </label>
+  </mathInput>
+</p>
+<p>
+  Representation of <math>$ineq1</math> as an interval: <subsetOfReals displayMode="intervals">$ineq1</subsetOfReals>
+</p>
+
+<p>
+  Representation of <math>$ineq1</math> on the number line:
+</p>
+<subsetOfRealsInput fixed prefill="$ineq1"/>
+  <activity>
+    <title>Comparing Representations</title>
+
+    <p>Compare the following two collections of real
+      numbers. Pay attention to the highlighted values,
+      the boundary, and the symbols used in each
+      representation.</p>
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p>Inequality</p>
+      </stack>
+
+      <stack>
+        <p>Number Line</p>
+      </stack>
+
+      <stack>
+        <p>Interval Notation</p>
+      </stack>
+
+    </sideBySide>
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x\geq $p2Positive</m></p>
+      </stack>
+
+      <stack>
+
+        <graph name="p2ExampleOne"
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            Number line with a closed circle at the
+            positive boundary and highlighted values
+            extending to the right.
+          </shortDescription>
+
+          <!-- Underlying number line -->
+
+          <lineSegment name="p2Axis"
+            endpoints="(-6.5,0) (6.5,0)"
+            styleNumber="10" fixed/>
+
+          <!-- Arrowheads -->
+
+          <lineSegment name="p2LeftArrowTop"
+            endpoints="(-6.5,0) (-6.15,0.12)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2LeftArrowBottom"
+            endpoints="(-6.5,0) (-6.15,-0.12)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2RightArrowTop"
+            endpoints="(6.5,0) (6.15,0.12)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2RightArrowBottom"
+            endpoints="(6.5,0) (6.15,-0.12)"
+            styleNumber="10" fixed/>
+
+          <!-- Integer tick marks -->
+
+          <lineSegment name="p2TickN5"
+            endpoints="(-5,-0.08) (-5,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickN4"
+            endpoints="(-4,-0.08) (-4,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickN3"
+            endpoints="(-3,-0.08) (-3,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickN2"
+            endpoints="(-2,-0.08) (-2,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickN1"
+            endpoints="(-1,-0.08) (-1,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickZero"
+            endpoints="(0,-0.08) (0,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickP1"
+            endpoints="(1,-0.08) (1,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickP2"
+            endpoints="(2,-0.08) (2,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickP3"
+            endpoints="(3,-0.08) (3,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickP4"
+            endpoints="(4,-0.08) (4,0.08)"
+            styleNumber="10" fixed/>
+
+          <lineSegment name="p2TickP5"
+            endpoints="(5,-0.08) (5,0.08)"
+            styleNumber="10" fixed/>
+
+          <!-- Integer labels -->
+
+          <m name="p2LabelN5" anchor="(-5,-0.3)" fixed>-5</m>
+          <m name="p2LabelN4" anchor="(-4,-0.3)" fixed>-4</m>
+          <m name="p2LabelN3" anchor="(-3,-0.3)" fixed>-3</m>
+          <m name="p2LabelN2" anchor="(-2,-0.3)" fixed>-2</m>
+          <m name="p2LabelN1" anchor="(-1,-0.3)" fixed>-1</m>
+          <m name="p2LabelZero" anchor="(0,-0.3)" fixed>0</m>
+          <m name="p2LabelP1" anchor="(1,-0.3)" fixed>1</m>
+          <m name="p2LabelP2" anchor="(2,-0.3)" fixed>2</m>
+          <m name="p2LabelP3" anchor="(3,-0.3)" fixed>3</m>
+          <m name="p2LabelP4" anchor="(4,-0.3)" fixed>4</m>
+          <m name="p2LabelP5" anchor="(5,-0.3)" fixed>5</m>
+
+          <!-- Highlighted interval -->
+
+          <lineSegment
+            endpoints="($p2Positive,0) (6.5,0)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <endpoint styleNumber="11" fixed>
+            ($p2Positive,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p><m>[$p2Positive,\infty)</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x>$p2Positive</m></p>
+      </stack>
+
+      <stack>
+
+        <graph
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            Number line with an open circle at the
+            positive boundary and highlighted values
+            extending to the right.
+          </shortDescription>
+
+          <lineSegment extend="$p2Axis"/>
+          <lineSegment extend="$p2LeftArrowTop"/>
+          <lineSegment extend="$p2LeftArrowBottom"/>
+          <lineSegment extend="$p2RightArrowTop"/>
+          <lineSegment extend="$p2RightArrowBottom"/>
+
+          <lineSegment extend="$p2TickN5"/>
+          <lineSegment extend="$p2TickN4"/>
+          <lineSegment extend="$p2TickN3"/>
+          <lineSegment extend="$p2TickN2"/>
+          <lineSegment extend="$p2TickN1"/>
+          <lineSegment extend="$p2TickZero"/>
+          <lineSegment extend="$p2TickP1"/>
+          <lineSegment extend="$p2TickP2"/>
+          <lineSegment extend="$p2TickP3"/>
+          <lineSegment extend="$p2TickP4"/>
+          <lineSegment extend="$p2TickP5"/>
+
+          <m extend="$p2LabelN5"/>
+          <m extend="$p2LabelN4"/>
+          <m extend="$p2LabelN3"/>
+          <m extend="$p2LabelN2"/>
+          <m extend="$p2LabelN1"/>
+          <m extend="$p2LabelZero"/>
+          <m extend="$p2LabelP1"/>
+          <m extend="$p2LabelP2"/>
+          <m extend="$p2LabelP3"/>
+          <m extend="$p2LabelP4"/>
+          <m extend="$p2LabelP5"/>
+
+          <lineSegment
+            endpoints="($p2Positive,0) (6.5,0)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <endpoint open styleNumber="11" fixed>
+            ($p2Positive,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p><m>($p2Positive,\infty)</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <answer name="p2BoundaryReason" shuffleOrder>
+
+      <label>What is the mathematical difference
+        between the two collections of real numbers?</label>
+
+      <choice credit="1">
+        The first includes $p2Positive, while
+        the second excludes $p2Positive.
+      </choice>
+
+      <choice>
+        Both include $p2Positive.
+      </choice>
+
+      <choice>
+        The first extends left and the
+        second extends right.
+      </choice>
+
+      <choice>
+        Both exclude $p2Positive.
+      </choice>
+
+    </answer>
+
+    <conditionalContent
+      condition="$p2BoundaryReason.creditAchieved = 1">
+
+      <note>
+        <title>Connecting the Representations</title>
+
+        <p>A closed circle and a square bracket
+          indicate that a finite boundary is included.
+          An open circle and a parenthesis indicate
+          that a finite boundary is excluded.</p>
+
+        <p>Read intervals from left to right.
+          Use <m>-\infty</m> when values extend
+          indefinitely to the left and <m>\infty</m>
+          when values extend indefinitely to the right.</p>
+
+        <p>Infinity always requires a parenthesis
+          because it is not a real-number endpoint.</p>
+
+        <p>Type \union to insert the union symbol when necessary to
+          combine separate intervals.</p>
+
+      </note>
+
+    </conditionalContent>
+
+  </activity>
+
+  <aside startOpen="false">
+
+    <title>Inequalities,
+      Number Lines, and Interval Notation</title>
+
+    <p>The following representations describe
+      collections of permissible real values.
+      These conventions can be used for expressions,
+      equations, inequalities, domains, and ranges.</p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row bottomBorder="medium">
+        <cell endBorder="minor">Inequality</cell>
+        <cell endBorder="minor">Endpoint</cell>
+        <cell endBorder="minor">Interval Symbol</cell>
+        <cell>Meaning</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">
+          <m>\leq,\geq</m>
+        </cell>
+        <cell endBorder="minor">
+          <m>\bullet</m>
+        </cell>
+        <cell endBorder="minor">[ or ]</cell>
+        <cell>Boundary included</cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor">
+          <m>&lt;,></m>
+        </cell>
+        <cell endBorder="minor">
+          <m>\circ</m>
+        </cell>
+        <cell endBorder="minor">( or )</cell>
+        <cell>Boundary excluded</cell>
+      </row>
+
+    </tabular>
+
+    <p>When writing interval notation:</p>
+
+    <ol>
+
+      <li>Read the highlighted values from left to right.</li>
+
+      <li>Write the smaller boundary first and
+        the larger boundary second.</li>
+
+      <li>Separate the boundaries with a comma.</li>
+
+      <li>Use brackets for included finite boundaries
+        and parentheses for excluded finite boundaries.</li>
+
+      <li>Always use parentheses with infinity.</li>
+
+      <li>Use the union symbol when combining
+        separate intervals.</li>
+
+    </ol>
+    <p>
+  To enter the infinity symbol, type <c>infinity</c>.
+  To enter the union symbol, type <c>\union</c>.
+</p>
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p>Inequality</p>
+      </stack>
+
+      <stack>
+        <p>Number Line</p>
+      </stack>
+
+      <stack>
+        <p>Interval Notation</p>
+      </stack>
+
+    </sideBySide>
+
+    <!-- Reference Example 1 -->
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x\geq $p2Positive</m></p>
+      </stack>
+
+      <stack>
+        <graph extend="$p2ExampleOne"/>
+      </stack>
+
+      <stack>
+        <p><m>[$p2Positive,\infty)</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <!-- Reference Example 2 -->
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x>$p2Positive</m></p>
+      </stack>
+
+      <stack>
+
+        <graph
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            Open positive boundary with values
+            extending to the right.
+          </shortDescription>
+
+          <lineSegment extend="$p2Axis"/>
+          <lineSegment extend="$p2LeftArrowTop"/>
+          <lineSegment extend="$p2LeftArrowBottom"/>
+          <lineSegment extend="$p2RightArrowTop"/>
+          <lineSegment extend="$p2RightArrowBottom"/>
+
+          <lineSegment extend="$p2TickN5"/>
+          <lineSegment extend="$p2TickN4"/>
+          <lineSegment extend="$p2TickN3"/>
+          <lineSegment extend="$p2TickN2"/>
+          <lineSegment extend="$p2TickN1"/>
+          <lineSegment extend="$p2TickZero"/>
+          <lineSegment extend="$p2TickP1"/>
+          <lineSegment extend="$p2TickP2"/>
+          <lineSegment extend="$p2TickP3"/>
+          <lineSegment extend="$p2TickP4"/>
+          <lineSegment extend="$p2TickP5"/>
+
+          <m extend="$p2LabelN5"/>
+          <m extend="$p2LabelN4"/>
+          <m extend="$p2LabelN3"/>
+          <m extend="$p2LabelN2"/>
+          <m extend="$p2LabelN1"/>
+          <m extend="$p2LabelZero"/>
+          <m extend="$p2LabelP1"/>
+          <m extend="$p2LabelP2"/>
+          <m extend="$p2LabelP3"/>
+          <m extend="$p2LabelP4"/>
+          <m extend="$p2LabelP5"/>
+
+          <lineSegment
+            endpoints="($p2Positive,0) (6.5,0)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <endpoint open styleNumber="11" fixed>
+            ($p2Positive,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p><m>($p2Positive,\infty)</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <!-- Reference Example 3 -->
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x\leq $p2Negative</m></p>
+      </stack>
+
+      <stack>
+
+        <graph
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            Closed negative boundary with values
+            extending to the left.
+          </shortDescription>
+
+          <lineSegment extend="$p2Axis"/>
+          <lineSegment extend="$p2LeftArrowTop"/>
+          <lineSegment extend="$p2LeftArrowBottom"/>
+          <lineSegment extend="$p2RightArrowTop"/>
+          <lineSegment extend="$p2RightArrowBottom"/>
+
+          <lineSegment extend="$p2TickN5"/>
+          <lineSegment extend="$p2TickN4"/>
+          <lineSegment extend="$p2TickN3"/>
+          <lineSegment extend="$p2TickN2"/>
+          <lineSegment extend="$p2TickN1"/>
+          <lineSegment extend="$p2TickZero"/>
+          <lineSegment extend="$p2TickP1"/>
+          <lineSegment extend="$p2TickP2"/>
+          <lineSegment extend="$p2TickP3"/>
+          <lineSegment extend="$p2TickP4"/>
+          <lineSegment extend="$p2TickP5"/>
+
+          <m extend="$p2LabelN5"/>
+          <m extend="$p2LabelN4"/>
+          <m extend="$p2LabelN3"/>
+          <m extend="$p2LabelN2"/>
+          <m extend="$p2LabelN1"/>
+          <m extend="$p2LabelZero"/>
+          <m extend="$p2LabelP1"/>
+          <m extend="$p2LabelP2"/>
+          <m extend="$p2LabelP3"/>
+          <m extend="$p2LabelP4"/>
+          <m extend="$p2LabelP5"/>
+
+          <lineSegment
+            endpoints="(-6.5,0) ($p2Negative,0)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (-6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (-6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <endpoint styleNumber="11" fixed>
+            ($p2Negative,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p><m>(-\infty,$p2Negative]</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <!-- Reference Example 4 -->
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x&lt;$p2Negative</m></p>
+      </stack>
+
+      <stack>
+
+        <graph
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            Open negative boundary with values
+            extending to the left.
+          </shortDescription>
+
+          <lineSegment extend="$p2Axis"/>
+          <lineSegment extend="$p2LeftArrowTop"/>
+          <lineSegment extend="$p2LeftArrowBottom"/>
+          <lineSegment extend="$p2RightArrowTop"/>
+          <lineSegment extend="$p2RightArrowBottom"/>
+
+          <lineSegment extend="$p2TickN5"/>
+          <lineSegment extend="$p2TickN4"/>
+          <lineSegment extend="$p2TickN3"/>
+          <lineSegment extend="$p2TickN2"/>
+          <lineSegment extend="$p2TickN1"/>
+          <lineSegment extend="$p2TickZero"/>
+          <lineSegment extend="$p2TickP1"/>
+          <lineSegment extend="$p2TickP2"/>
+          <lineSegment extend="$p2TickP3"/>
+          <lineSegment extend="$p2TickP4"/>
+          <lineSegment extend="$p2TickP5"/>
+
+          <m extend="$p2LabelN5"/>
+          <m extend="$p2LabelN4"/>
+          <m extend="$p2LabelN3"/>
+          <m extend="$p2LabelN2"/>
+          <m extend="$p2LabelN1"/>
+          <m extend="$p2LabelZero"/>
+          <m extend="$p2LabelP1"/>
+          <m extend="$p2LabelP2"/>
+          <m extend="$p2LabelP3"/>
+          <m extend="$p2LabelP4"/>
+          <m extend="$p2LabelP5"/>
+
+          <lineSegment
+            endpoints="(-6.5,0) ($p2Negative,0)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (-6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (-6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <endpoint open styleNumber="11" fixed>
+            ($p2Negative,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p><m>(-\infty,$p2Negative)</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <!-- Reference Example 5 -->
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>$p2Negative\leq x&lt;$p2Positive</m></p>
+      </stack>
+
+      <stack>
+
+        <graph
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            Bounded interval with a closed left
+            endpoint and an open right endpoint.
+          </shortDescription>
+
+          <lineSegment extend="$p2Axis"/>
+          <lineSegment extend="$p2LeftArrowTop"/>
+          <lineSegment extend="$p2LeftArrowBottom"/>
+          <lineSegment extend="$p2RightArrowTop"/>
+          <lineSegment extend="$p2RightArrowBottom"/>
+
+          <lineSegment extend="$p2TickN5"/>
+          <lineSegment extend="$p2TickN4"/>
+          <lineSegment extend="$p2TickN3"/>
+          <lineSegment extend="$p2TickN2"/>
+          <lineSegment extend="$p2TickN1"/>
+          <lineSegment extend="$p2TickZero"/>
+          <lineSegment extend="$p2TickP1"/>
+          <lineSegment extend="$p2TickP2"/>
+          <lineSegment extend="$p2TickP3"/>
+          <lineSegment extend="$p2TickP4"/>
+          <lineSegment extend="$p2TickP5"/>
+
+          <m extend="$p2LabelN5"/>
+          <m extend="$p2LabelN4"/>
+          <m extend="$p2LabelN3"/>
+          <m extend="$p2LabelN2"/>
+          <m extend="$p2LabelN1"/>
+          <m extend="$p2LabelZero"/>
+          <m extend="$p2LabelP1"/>
+          <m extend="$p2LabelP2"/>
+          <m extend="$p2LabelP3"/>
+          <m extend="$p2LabelP4"/>
+          <m extend="$p2LabelP5"/>
+
+          <lineSegment
+            endpoints="($p2Negative,0) ($p2Positive,0)"
+            styleNumber="11" fixed/>
+
+          <endpoint styleNumber="11" fixed>
+            ($p2Negative,0)
+          </endpoint>
+
+          <endpoint open styleNumber="11" fixed>
+            ($p2Positive,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p><m>[$p2Negative,$p2Positive)</m></p>
+      </stack>
+
+    </sideBySide>
+
+    <!-- Reference Example 6 -->
+
+    <sideBySide widths="20% 50% 26%">
+
+      <stack>
+        <p><m>x\ne $p2Positive</m></p>
+      </stack>
+
+      <stack>
+
+        <graph
+          xMin="-7" xMax="7"
+          yMin="-0.7" yMax="0.7"
+          aspectRatio="7"
+          size="large"
+          displayXAxis="false"
+          displayYAxis="false"
+          showNavigation="false"
+          showBorder="false"
+          fixAxes="true">
+
+          <shortDescription>
+            All real values are highlighted except
+            one excluded positive boundary.
+          </shortDescription>
+
+          <lineSegment extend="$p2Axis"/>
+          <lineSegment extend="$p2LeftArrowTop"/>
+          <lineSegment extend="$p2LeftArrowBottom"/>
+          <lineSegment extend="$p2RightArrowTop"/>
+          <lineSegment extend="$p2RightArrowBottom"/>
+
+          <lineSegment extend="$p2TickN5"/>
+          <lineSegment extend="$p2TickN4"/>
+          <lineSegment extend="$p2TickN3"/>
+          <lineSegment extend="$p2TickN2"/>
+          <lineSegment extend="$p2TickN1"/>
+          <lineSegment extend="$p2TickZero"/>
+          <lineSegment extend="$p2TickP1"/>
+          <lineSegment extend="$p2TickP2"/>
+          <lineSegment extend="$p2TickP3"/>
+          <lineSegment extend="$p2TickP4"/>
+          <lineSegment extend="$p2TickP5"/>
+
+          <m extend="$p2LabelN5"/>
+          <m extend="$p2LabelN4"/>
+          <m extend="$p2LabelN3"/>
+          <m extend="$p2LabelN2"/>
+          <m extend="$p2LabelN1"/>
+          <m extend="$p2LabelZero"/>
+          <m extend="$p2LabelP1"/>
+          <m extend="$p2LabelP2"/>
+          <m extend="$p2LabelP3"/>
+          <m extend="$p2LabelP4"/>
+          <m extend="$p2LabelP5"/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (6.5,0)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (-6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(-6.5,0) (-6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,0.12)"
+            styleNumber="11" fixed/>
+
+          <lineSegment
+            endpoints="(6.5,0) (6.15,-0.12)"
+            styleNumber="11" fixed/>
+
+          <endpoint open styleNumber="11" fixed>
+            ($p2Positive,0)
+          </endpoint>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+        <p>
+          <m>(-\infty,$p2Positive)
+            \cup($p2Positive,\infty)</m>
+        </p>
+      </stack>
+
+    </sideBySide>
+
+    <p>When every real number is permissible,
+      the interval notation is
+      <m>(-\infty,\infty)</m>.</p>
+
+    <p>When no real numbers are permissible,
+      we use the empty set symbol
+      <m>\varnothing</m>.</p>
+
+  </aside>
+
+
+  <problems>
+    <title>Practice: Connecting Representations</title>
+<introduction>
+    <p>
+  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+  <p>Complete the missing representations.
+      Use the reference notes above if needed.</p>
+  </introduction>
+    <problem>
+      <p>Write <m>x>$p2PracticePositive</m>
+        in interval notation.</p>
+
+      <answer name="p2PracticeA">
+
+        <label>Interval notation:</label>
+
+        <award symbolicEquality>
+          <math>($p2PracticePositive,infinity)</math>
+        </award>
+
+      </answer>
+
+    </problem>
+
+    <problem>
+
+      <p>Write <m>x\leq $p2PracticeNegative</m>
+        in interval notation.</p>
+
+      <answer name="p2PracticeB">
+
+        <label>Interval notation:</label>
+
+        <award symbolicEquality>
+          <math>(-infinity,$p2PracticeNegative]</math>
+        </award>
+
+      </answer>
+
+    </problem>
+
+    <problem>
+
+      <p>Observe the highlighted values on the
+        number line. Determine the corresponding
+        inequality and interval notation.</p>
+
+      <graph
+        xMin="-7" xMax="7"
+        yMin="-0.7" yMax="0.7"
+        aspectRatio="9"
+        size="large"
+        displayXAxis="false"
+        displayYAxis="false"
+        showNavigation="false"
+        showBorder="false"
+        fixAxes="true">
+
+        <shortDescription>
+          A bounded interval with an open left
+          endpoint and a closed right endpoint.
+        </shortDescription>
+
+        <lineSegment extend="$p2Axis"/>
+        <lineSegment extend="$p2LeftArrowTop"/>
+        <lineSegment extend="$p2LeftArrowBottom"/>
+        <lineSegment extend="$p2RightArrowTop"/>
+        <lineSegment extend="$p2RightArrowBottom"/>
+
+        <lineSegment extend="$p2TickN5"/>
+        <lineSegment extend="$p2TickN4"/>
+        <lineSegment extend="$p2TickN3"/>
+        <lineSegment extend="$p2TickN2"/>
+        <lineSegment extend="$p2TickN1"/>
+        <lineSegment extend="$p2TickZero"/>
+        <lineSegment extend="$p2TickP1"/>
+        <lineSegment extend="$p2TickP2"/>
+        <lineSegment extend="$p2TickP3"/>
+        <lineSegment extend="$p2TickP4"/>
+        <lineSegment extend="$p2TickP5"/>
+
+        <m extend="$p2LabelN5"/>
+        <m extend="$p2LabelN4"/>
+        <m extend="$p2LabelN3"/>
+        <m extend="$p2LabelN2"/>
+        <m extend="$p2LabelN1"/>
+        <m extend="$p2LabelZero"/>
+        <m extend="$p2LabelP1"/>
+        <m extend="$p2LabelP2"/>
+        <m extend="$p2LabelP3"/>
+        <m extend="$p2LabelP4"/>
+        <m extend="$p2LabelP5"/>
+
+        <lineSegment
+          endpoints="($p2PracticeNegative,0) ($p2PracticePositive,0)"
+          styleNumber="11" fixed/>
+
+        <endpoint open styleNumber="11" fixed>
+          ($p2PracticeNegative,0)
+        </endpoint>
+
+        <endpoint styleNumber="11" fixed>
+          ($p2PracticePositive,0)
+        </endpoint>
+
+      </graph>
+
+      <answer name="p2PracticeC1">
+
+        <label>Inequality:</label>
+
+        <award symbolicEquality>
+          <math>
+             $p2PracticeNegative &lt; x &lt;= $p2PracticePositive
+          </math>
+        </award>
+
+      </answer>
+
+      <answer name="p2PracticeC2">
+
+        <label>Interval notation:</label>
+
+        <award symbolicEquality>
+          <math>
+            ($p2PracticeNegative,$p2PracticePositive]
+          </math>
+        </award>
+
+      </answer>
+
+    </problem>
+
+    <problem>
+
+      <p>Determine the inequality and interval
+        notation represented by the following
+        number line.</p>
+
+      <graph
+        xMin="-7" xMax="7"
+        yMin="-0.7" yMax="0.7"
+        aspectRatio="9"
+        size="large"
+        displayXAxis="false"
+        displayYAxis="false"
+        showNavigation="false"
+        showBorder="false"
+        fixAxes="true">
+
+        <shortDescription>
+          All real numbers are highlighted except
+          one excluded negative value.
+        </shortDescription>
+
+        <lineSegment extend="$p2Axis"/>
+        <lineSegment extend="$p2LeftArrowTop"/>
+        <lineSegment extend="$p2LeftArrowBottom"/>
+        <lineSegment extend="$p2RightArrowTop"/>
+        <lineSegment extend="$p2RightArrowBottom"/>
+
+        <lineSegment extend="$p2TickN5"/>
+        <lineSegment extend="$p2TickN4"/>
+        <lineSegment extend="$p2TickN3"/>
+        <lineSegment extend="$p2TickN2"/>
+        <lineSegment extend="$p2TickN1"/>
+        <lineSegment extend="$p2TickZero"/>
+        <lineSegment extend="$p2TickP1"/>
+        <lineSegment extend="$p2TickP2"/>
+        <lineSegment extend="$p2TickP3"/>
+        <lineSegment extend="$p2TickP4"/>
+        <lineSegment extend="$p2TickP5"/>
+
+        <m extend="$p2LabelN5"/>
+        <m extend="$p2LabelN4"/>
+        <m extend="$p2LabelN3"/>
+        <m extend="$p2LabelN2"/>
+        <m extend="$p2LabelN1"/>
+        <m extend="$p2LabelZero"/>
+        <m extend="$p2LabelP1"/>
+        <m extend="$p2LabelP2"/>
+        <m extend="$p2LabelP3"/>
+        <m extend="$p2LabelP4"/>
+        <m extend="$p2LabelP5"/>
+
+        <lineSegment
+          endpoints="(-6.5,0) (6.5,0)"
+          styleNumber="11" fixed/>
+
+        <lineSegment
+          endpoints="(-6.5,0) (-6.15,0.12)"
+          styleNumber="11" fixed/>
+
+        <lineSegment
+          endpoints="(-6.5,0) (-6.15,-0.12)"
+          styleNumber="11" fixed/>
+
+        <lineSegment
+          endpoints="(6.5,0) (6.15,0.12)"
+          styleNumber="11" fixed/>
+
+        <lineSegment
+          endpoints="(6.5,0) (6.15,-0.12)"
+          styleNumber="11" fixed/>
+
+        <endpoint open styleNumber="11" fixed>
+          ($p2PracticeNegative,0)
+        </endpoint>
+
+      </graph>
+
+      <answer name="p2PracticeD1">
+
+        <label>Inequality:</label>
+
+        <award symbolicEquality>
+          <math>x != $p2PracticeNegative</math>
+        </award>
+
+      </answer>
+
+      <answer name="p2PracticeD2">
+
+        <label>Interval notation:</label>
+
+        <award symbolicEquality>
+          <math>
+            (-infinity,$p2PracticeNegative)
+            union
+            ($p2PracticeNegative,infinity)
+          </math>
+        </award>
+
+      </answer>
+
+      <conditionalContent
+        condition="$p2PracticeD2.creditAchieved = 1">
+
+        <note>
+
+          <p>The excluded value separates the
+            permissible values into two intervals.
+            The union symbol combines these intervals.</p>
+
+        </note>
+
+      </conditionalContent>
+
+    </problem>
+
+    <problem>
+
+      <p>Write an inequality corresponding to
+        <m>[$p2PracticeNegative,$p2PracticePositive)</m>.</p>
+
+      <answer name="p2PracticeE">
+
+        <label>Inequality:</label>
+
+        <award symbolicEquality>
+          <math>
+            $p2PracticeNegative &lt;= x
+            &lt; $p2PracticePositive
+          </math>
+        </award>
+
+      </answer>
+
+    </problem>
+
+    <answer name="p2RepresentationReason" shuffleOrder>
+
+      <label>What must be true when an inequality,
+        a number line, and interval notation
+        represent the same collection of values?</label>
+
+      <choice credit="1"
+        feedbackText="Equivalent representations include and exclude exactly the same real values.">
+
+        All three representations include
+        exactly the same real values.
+
+      </choice>
+
+      <choice>
+        Only the boundary values must be the same.
+      </choice>
+
+      <choice>
+        All three representations must use
+        identical mathematical symbols.
+      </choice>
+
+      <choice>
+        All three representations must have
+        the same number of boundaries.
+      </choice>
+
+    </answer>
+
+    <p>$p2RepresentationReason.feedbacks</p>
+
+  </problems>
+  
+<subsection boxed>
+  <title>Applying Mathematical Restrictions</title>
+
+<p>  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <!-- Application 1 -->
+<problem boxed><title>Expression A</title>
+    
+        <me>\sqrt{x-$p2RestrictionBoundary}</me>.
+
+      <answer name="p2RestrictionA" shuffleOrder>
+
+        <label>Which condition must be satisfied
+          for the expression to have a real value?</label>
+
+        <choice credit="1">
+          <m>x-$p2RestrictionBoundary\geq0</m>
+        </choice>
+
+        <choice>
+          <m>x-$p2RestrictionBoundary>0</m>
+        </choice>
+
+        <choice>
+          <m>x-$p2RestrictionBoundary\ne0</m>
+        </choice>
+
+        <choice>
+          <m>x-$p2RestrictionBoundary&lt;0</m>
+        </choice>
+
+      </answer>
+
+      <conditionalContent
+        condition="$p2RestrictionA.creditAchieved = 1">
+
+        <p>
+
+          <answer name="p2RestrictionAInequality">
+
+            <label>Solve the inequality:</label>
+
+            <award symbolicEquality>
+              <math>x >= $p2RestrictionBoundary</math>
+            </award>
+
+          </answer>
+        </p>
+        <p>
+          <answer name="p2DomainA">
+
+            <label>Domain in interval notation:</label>
+
+            <award symbolicEquality>
+              <math>[$p2RestrictionBoundary,infinity)</math>
+            </award>
+          </answer>
+
+        </p>
+
+      </conditionalContent>
+</problem>
+    </stack>
+
+    <stack>
+      <problem boxed><title>Expression B</title>
+
+      <!-- Application 2 -->
+
+        <me>\frac{$p2Numerator}
+        {\sqrt{x-$p2RestrictionBoundary}}</me>.
+
+      <answer name="p2RestrictionB" shuffleOrder>
+
+        <label>Which condition must be satisfied
+          for the expression to have a real value?</label>
+
+        <choice>
+          <m>x-$p2RestrictionBoundary\geq0</m>
+        </choice>
+
+        <choice credit="1">
+          <m>x-$p2RestrictionBoundary>0</m>
+        </choice>
+
+        <choice>
+          <m>x-$p2RestrictionBoundary\ne0</m>
+        </choice>
+
+        <choice>
+          <m>x-$p2RestrictionBoundary&lt;0</m>
+        </choice>
+
+      </answer>
+
+      <conditionalContent
+        condition="$p2RestrictionB.creditAchieved = 1">
+
+        <p>
+
+          <answer name="p2RestrictionBInequality">
+
+            <label>Solve the inequality:</label>
+
+            <award symbolicEquality>
+              <math>x>$p2RestrictionBoundary</math>
+            </award>
+
+          </answer>
+
+          <answer name="p2DomainB">
+
+            <label>Domain in interval notation:</label>
+
+            <award symbolicEquality>
+              <math>($p2RestrictionBoundary,infinity)</math>
+            </award>
+
+          </answer>
+
+        </p>
+
+      </conditionalContent>
+</problem>
+    </stack>
+
+  </sideBySide>
+
+  <!-- Connecting zero and undefined -->
+
+  <p>Substitute
+    <m>x=$p2RestrictionBoundary</m>
+    into both expressions.</p>
+
+      <p>
+        <answer name="p2ZeroResult">
+          <label>Expression A: <m>\sqrt{$p2RestrictionBoundary-$p2RestrictionBoundary}=</m> </label>
+          <award>
+            <math>0</math>
+          </award>
+        </answer>
+      </p>
+
+      <p>
+        <answer name="p2UndefinedResult" shuffleOrder>
+          <label>Expression B: <m>\frac{$p2Numerator}
+            {\sqrt{$p2RestrictionBoundary-$p2RestrictionBoundary}}</m></label>
+          <choice>Zero</choice>
+          <choice credit="1">Undefined</choice>
+          <choice>One</choice>
+          <choice>Infinity</choice>
+        </answer>
+      </p>
+
+  <answer name="p2FinalReason" shuffleOrder>
+
+    <label>Which explanation is mathematically correct?</label>
+
+    <choice credit="1"
+      feedbackText="Zero is a defined real value, whereas division by zero is undefined.">
+
+      The first expression produces zero,
+      while the second expression requires
+      division by zero.
+
+    </choice>
+
+    <choice>
+      Zero cannot be used inside a radical.
+    </choice>
+
+    <choice>
+      Both expressions are undefined
+      at the boundary.
+    </choice>
+
+    <choice>
+      Both expressions must have the same
+      domain because they contain the same radical.
+    </choice>
+
+  </answer>
+
+  <p>$p2FinalReason.feedbacks</p>
+
+  <conditionalContent
+    condition="$p2FinalReason.creditAchieved = 1">
+
+    <aside boxed>
+
+      <title>Mathematical Connection</title>
+
+      <p>The mathematical operation determines
+        the restrictions. An inequality describes
+        the permissible values, a number line
+        represents them visually, and interval
+        notation represents them symbolically.</p>
+
+      <p>A result of zero is a defined real value.
+        An undefined result indicates that the
+        corresponding input is not permissible.</p>
+
+    </aside>
+
+  </conditionalContent>
+
+<problem boxed>
+
+  <title>Expression C</title>
+
+  <me>
+    \frac{$p2Numerator}{x-$p2RestrictionBoundary}
+  </me>
+
+  <answer name="p2RestrictionC" shuffleOrder>
+
+    <label>
+      Which condition must be satisfied
+      for the expression to have a real value?
+    </label>
+
+    <choice>
+      <m>x-$p2RestrictionBoundary\geq0</m>
+    </choice>
+
+    <choice>
+      <m>x-$p2RestrictionBoundary>0</m>
+    </choice>
+
+    <choice credit="1">
+      <m>x-$p2RestrictionBoundary\ne0</m>
+    </choice>
+
+    <choice>
+      <m>x-$p2RestrictionBoundary&lt;0</m>
+    </choice>
+
+  </answer>
+
+  <conditionalContent
+    condition="$p2RestrictionC.creditAchieved = 1">
+
+    <p>
+      <answer name="p2RestrictionCInequality">
+
+        <label>Solve the restriction:</label>
+
+        <award symbolicEquality>
+          <math format="latex">
+            x\ne $p2RestrictionBoundary
+          </math>
+        </award>
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="p2DomainC">
+
+        <mathInput>
+
+          <label>Domain in interval notation:</label>
+
+          <description>
+            Type infinity for the infinity symbol
+            and \union for the union symbol.
+          </description>
+
+        </mathInput>
+
+        <award>
+
+          (-infinity,$p2RestrictionBoundary)
+          union
+          ($p2RestrictionBoundary,infinity)
+
+        </award>
+
+      </answer>
+    </p>
+
+    <p>
+      Substitute <m>x=$p2RestrictionBoundary</m>
+      into Expression C.
+    </p>
+
+    <p>
+      <answer name="p2UndefinedResultC" shuffleOrder>
+
+        <label>
+          <m>\frac{$p2Numerator}
+          {$p2RestrictionBoundary-$p2RestrictionBoundary}</m>
+        </label>
+
+        <choice>Zero</choice>
+        <choice credit="1">Undefined</choice>
+        <choice>One</choice>
+        <choice>Infinity</choice>
+
+      </answer>
+    </p>
+
+  </conditionalContent>
+
+</problem>
+
+</subsection>
+<problems boxed asList="false">
+
+  <title>Practice: Finding the Domain Algebraically</title>
+
+  <introduction>
+
+    <p>
+      Determine the domain of each function. Express your answers using interval notation.
+      Type \union when a union of intervals is necessary.
+    </p>
+
+  </introduction>
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="practiceRadicalA"
+            from="2" to="5"/>
+
+          <selectFromSequence name="practiceRadicalH"
+            from="-4" to="4" exclude="0"/>
+
+          <number name="practiceRadicalB">
+            -$practiceRadicalA*$practiceRadicalH
+          </number>
+
+          <math name="practiceRadicalExpression"
+            simplify="numbersPreserveOrder">
+
+            $practiceRadicalA*x+$practiceRadicalB
+
+          </math>
+
+        </setup>
+
+        <m>
+          f(x)=\sqrt{$practiceRadicalExpression}
+        </m>
+
+        <p>
+          <answer>
+
+            <label>Domain:</label>
+
+            <description>
+              Enter your answer using interval notation.
+            </description>
+
+            [$practiceRadicalH,infinity)
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="practiceReverseA"
+            from="2" to="4"/>
+
+          <selectFromSequence name="practiceReverseH"
+            from="2" to="5"/>
+
+          <number name="practiceReverseB">
+            $practiceReverseA*$practiceReverseH
+          </number>
+
+          <math name="practiceReverseExpression"
+            simplify="numbersPreserveOrder">
+
+            $practiceReverseB-$practiceReverseA*x
+
+          </math>
+
+        </setup>
+
+        <m>
+          g(x)=\sqrt{$practiceReverseExpression}
+        </m>
+
+        <p>
+          <answer>
+
+            <label>Domain:</label>
+
+            <description>
+              Enter your answer using interval notation.
+            </description>
+
+            (-infinity,$practiceReverseH]
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="practiceRadDenH"
+            from="-4" to="4" exclude="0"/>
+
+          <selectFromSequence name="practiceRadDenN"
+            from="2" to="8"/>
+
+          <math name="practiceRadDenExpression"
+            simplify="numbersPreserveOrder">
+
+            x-$practiceRadDenH
+
+          </math>
+
+        </setup>
+
+        <m>
+          h(x)=\frac{$practiceRadDenN}
+          {\sqrt{$practiceRadDenExpression}}
+        </m>
+
+        <p>
+          <answer>
+
+            <label>Domain:</label>
+
+            <description>
+              Enter your answer using interval notation.
+            </description>
+
+            ($practiceRadDenH,infinity)
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="practiceRationalH"
+            from="-5" to="5" exclude="0"/>
+
+          <selectFromSequence name="practiceRationalN"
+            from="2" to="8"/>
+
+          <math name="practiceRationalFactor"
+            simplify="numbersPreserveOrder">
+
+            x-$practiceRationalH
+
+          </math>
+
+        </setup>
+
+        <m>
+          f(x)=\frac{$practiceRationalN}
+          {($practiceRationalFactor)^2}
+        </m>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,$practiceRationalH)
+              union
+              ($practiceRationalH,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="practiceRationalLeft"
+            from="-5" to="-1"/>
+
+          <selectFromSequence name="practiceRationalRight"
+            from="1" to="5"/>
+
+          <selectFromSequence name="practiceRationalConstant"
+            from="2" to="8"/>
+
+          <math name="practiceRationalFactorOne"
+            simplify="numbersPreserveOrder">
+
+            x-$practiceRationalLeft
+
+          </math>
+
+          <math name="practiceRationalFactorTwo"
+            simplify="numbersPreserveOrder">
+
+            x-$practiceRationalRight
+
+          </math>
+
+        </setup>
+
+        <m>
+          g(x)=
+          \frac{$practiceRationalConstant}
+          {($practiceRationalFactorOne)
+          ($practiceRationalFactorTwo)}
+        </m>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,$practiceRationalLeft)
+              union
+              ($practiceRationalLeft,$practiceRationalRight)
+              union
+              ($practiceRationalRight,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="practiceCancelLeft"
+            from="-5" to="-1"/>
+
+          <selectFromSequence name="practiceCancelRight"
+            from="1" to="5"/>
+
+          <math name="practiceCancelFactorOne"
+            simplify="numbersPreserveOrder">
+
+            x-$practiceCancelLeft
+
+          </math>
+
+          <math name="practiceCancelFactorTwo"
+            simplify="numbersPreserveOrder">
+
+            x-$practiceCancelRight
+
+          </math>
+
+        </setup>
+
+        <m>
+          h(x)=
+          \frac{$practiceCancelFactorOne}
+          {($practiceCancelFactorOne)
+          ($practiceCancelFactorTwo)}
+        </m>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,$practiceCancelLeft)
+              union
+              ($practiceCancelLeft,$practiceCancelRight)
+              union
+              ($practiceCancelRight,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+  </sideBySide>
+
+</problems>
+</section>
+
+<section>
+  <title>Part 3: Visualizing Domain and Range</title>
+
+  <p>
+    The domain consists of all <m>x</m>-values occupied by
+    the graph of a function. The range consists of
+    all <m>y</m>-values occupied by the graph.
+  </p>
+
+  <p>
+    Explore the four graphs below. Use the Visualize
+    Domain and Visualize Range buttons to observe
+    how each graph projects onto the coordinate axes.
+  </p>
+
+  <p>
+    Determine the domain and range of each function
+    using interval notation.
+  </p>
+  <p>
+  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+
+  <sideBySide widths="24% 24% 24% 24%" vAlign="top">
+
+    <!-- GRAPH 1: CONTINUOUS CURVE -->
+
+    <section>
+      <title>Graph 1</title>
+
+      <setup>
+        <selectFromSequence name="p3g1a"
+          from="-4" to="-3"/>
+
+        <selectFromSequence name="p3g1b"
+          from="3" to="4"/>
+
+        <selectFromSequence name="p3g1k"
+          from="-4" to="-2"/>
+
+        <selectFromSequence name="p3g1h"
+          from="2" to="4"/>
+
+        <number name="p3g1progress">0</number>
+        <number name="p3g1mode">0</number>
+        <boolean name="p3g1run">false</boolean>
+
+        <math name="p3g1ease">
+          3$p3g1progress^2-2$p3g1progress^3
+        </math>
+
+        <math name="p3g1sx">
+          1-$p3g1mode*$p3g1ease
+        </math>
+
+        <math name="p3g1sy">
+          1-(1-$p3g1mode)*$p3g1ease
+        </math>
+      </setup>
+
+      <animateFromSequence
+        target="$p3g1progress"
+        from="0"
+        to="1"
+        step="0.02"
+        animationInterval="30"
+        animationMode="increase once"
+        animationOn="$p3g1run"
+      />
+
+      <graph xMin="-5" xMax="5"
+        yMin="-5" yMax="5"
+        width="100%"
+        grid="1 1"
+        fixAxes>
+
+        <shortDescription>
+          A continuous U-shaped curve with closed
+          endpoints and a minimum point.
+        </shortDescription>
+
+        <curve variable="t"
+          parMin="-1"
+          parMax="1">
+
+          (
+            $p3g1sx*(
+              ($p3g1a+$p3g1b)/2
+              +($p3g1b-$p3g1a)*t/2
+            ),
+            $p3g1sy*(
+              $p3g1k+($p3g1h-$p3g1k)*t^2
+            )
+          )
+
+        </curve>
+
+        <endpoint fixed switchable="false">
+          ($p3g1sx*$p3g1a,$p3g1sy*$p3g1h)
+        </endpoint>
+
+        <endpoint fixed switchable="false">
+          ($p3g1sx*$p3g1b,$p3g1sy*$p3g1h)
+        </endpoint>
+
+      </graph>
+
+      <p>
+        <triggerSet disabled="$p3g1run">
+          <label>Visualize Domain</label>
+
+          <updateValue target="$p3g1mode"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g1progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g1run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet disabled="$p3g1run">
+          <label>Visualize Range</label>
+
+          <updateValue target="$p3g1mode"
+            newValue="1" type="number"/>
+
+          <updateValue target="$p3g1progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g1run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet>
+          <label>Reset</label>
+
+          <updateValue target="$p3g1run"
+            newValue="false" type="boolean"/>
+
+          <updateValue target="$p3g1progress"
+            newValue="0" type="number"/>
+        </triggerSet>
+      </p>
+
+      <p>Domain:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Domain of Graph 1 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math>[$p3g1a,$p3g1b]</math>
+        </award>
+      </answer>
+
+      <p>Range:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Range of Graph 1 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math>[$p3g1k,$p3g1h]</math>
+        </award>
+      </answer>
+
+    </section>
+
+
+    <!-- GRAPH 2: OPEN AND CLOSED ENDPOINTS -->
+
+    <section>
+      <title>Graph 2</title>
+
+      <setup>
+        <selectFromSequence name="p3g2a"
+          from="-4" to="-2"/>
+
+        <selectFromSequence name="p3g2b"
+          from="2" to="4"/>
+
+        <selectFromSequence name="p3g2k"
+          from="-4" to="-2"/>
+
+        <selectFromSequence name="p3g2h"
+          from="2" to="4"/>
+
+        <number name="p3g2progress">0</number>
+        <number name="p3g2mode">0</number>
+        <boolean name="p3g2run">false</boolean>
+
+        <math name="p3g2ease">
+          3$p3g2progress^2-2$p3g2progress^3
+        </math>
+
+        <math name="p3g2sx">
+          1-$p3g2mode*$p3g2ease
+        </math>
+
+        <math name="p3g2sy">
+          1-(1-$p3g2mode)*$p3g2ease
+        </math>
+      </setup>
+
+      <animateFromSequence
+        target="$p3g2progress"
+        from="0"
+        to="1"
+        step="0.02"
+        animationInterval="30"
+        animationMode="increase once"
+        animationOn="$p3g2run"
+      />
+
+      <graph xMin="-5" xMax="5"
+        yMin="-5" yMax="5"
+        width="100%"
+        grid="1 1"
+        fixAxes>
+
+        <shortDescription>
+          An increasing curve with a closed left
+          endpoint and an open right endpoint.
+        </shortDescription>
+
+        <curve variable="t"
+          parMin="0"
+          parMax="1">
+
+          (
+            $p3g2sx*(
+              $p3g2a+($p3g2b-$p3g2a)*t
+            ),
+            $p3g2sy*(
+              $p3g2k+($p3g2h-$p3g2k)*t^2
+            )
+          )
+
+        </curve>
+
+        <endpoint fixed switchable="false">
+          ($p3g2sx*$p3g2a,$p3g2sy*$p3g2k)
+        </endpoint>
+
+        <endpoint open fixed switchable="false">
+          ($p3g2sx*$p3g2b,$p3g2sy*$p3g2h)
+        </endpoint>
+
+      </graph>
+
+      <p>
+        <triggerSet disabled="$p3g2run">
+          <label>Visualize Domain</label>
+
+          <updateValue target="$p3g2mode"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g2progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g2run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet disabled="$p3g2run">
+          <label>Visualize Range</label>
+
+          <updateValue target="$p3g2mode"
+            newValue="1" type="number"/>
+
+          <updateValue target="$p3g2progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g2run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet>
+          <label>Reset</label>
+
+          <updateValue target="$p3g2run"
+            newValue="false" type="boolean"/>
+
+          <updateValue target="$p3g2progress"
+            newValue="0" type="number"/>
+        </triggerSet>
+      </p>
+
+      <p>Domain:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Domain of Graph 2 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math>[$p3g2a,$p3g2b)</math>
+        </award>
+      </answer>
+
+      <p>Range:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Range of Graph 2 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math>[$p3g2k,$p3g2h)</math>
+        </award>
+      </answer>
+
+    </section>
+
+
+    <!-- GRAPH 3: DISCONNECTED GRAPH -->
+
+    <section>
+      <title>Graph 3</title>
+
+      <setup>
+        <selectFromSequence name="p3g3a"
+          from="-4" to="-3"/>
+
+        <selectFromSequence name="p3g3b"
+          from="-2" to="-1"/>
+
+        <selectFromSequence name="p3g3c"
+          from="1" to="2"/>
+
+        <selectFromSequence name="p3g3d"
+          from="3" to="4"/>
+
+        <selectFromSequence name="p3g3p"
+          from="-4" to="-3"/>
+
+        <selectFromSequence name="p3g3q"
+          from="-2" to="-1"/>
+
+        <selectFromSequence name="p3g3r"
+          from="1" to="2"/>
+
+        <selectFromSequence name="p3g3s"
+          from="3" to="4"/>
+
+        <number name="p3g3progress">0</number>
+        <number name="p3g3mode">0</number>
+        <boolean name="p3g3run">false</boolean>
+
+        <math name="p3g3ease">
+          3$p3g3progress^2-2$p3g3progress^3
+        </math>
+
+        <math name="p3g3sx">
+          1-$p3g3mode*$p3g3ease
+        </math>
+
+        <math name="p3g3sy">
+          1-(1-$p3g3mode)*$p3g3ease
+        </math>
+      </setup>
+
+      <animateFromSequence
+        target="$p3g3progress"
+        from="0"
+        to="1"
+        step="0.02"
+        animationInterval="30"
+        animationMode="increase once"
+        animationOn="$p3g3run"
+      />
+
+      <graph xMin="-5" xMax="5"
+        yMin="-5" yMax="5"
+        width="100%"
+        grid="1 1"
+        fixAxes>
+
+        <shortDescription>
+          Two disconnected line segments with
+          three closed endpoints and one open endpoint.
+        </shortDescription>
+
+        <lineSegment fixed endpoints="
+          ($p3g3sx*$p3g3a,$p3g3sy*$p3g3p)
+          ($p3g3sx*$p3g3b,$p3g3sy*$p3g3q)"
+        />
+
+        <lineSegment fixed endpoints="
+          ($p3g3sx*$p3g3c,$p3g3sy*$p3g3r)
+          ($p3g3sx*$p3g3d,$p3g3sy*$p3g3s)"
+        />
+
+        <endpoint fixed switchable="false">
+          ($p3g3sx*$p3g3a,$p3g3sy*$p3g3p)
+        </endpoint>
+
+        <endpoint fixed switchable="false">
+          ($p3g3sx*$p3g3b,$p3g3sy*$p3g3q)
+        </endpoint>
+
+        <endpoint open fixed switchable="false">
+          ($p3g3sx*$p3g3c,$p3g3sy*$p3g3r)
+        </endpoint>
+
+        <endpoint fixed switchable="false">
+          ($p3g3sx*$p3g3d,$p3g3sy*$p3g3s)
+        </endpoint>
+
+      </graph>
+
+      <p>
+        <triggerSet disabled="$p3g3run">
+          <label>Visualize Domain</label>
+
+          <updateValue target="$p3g3mode"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g3progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g3run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet disabled="$p3g3run">
+          <label>Visualize Range</label>
+
+          <updateValue target="$p3g3mode"
+            newValue="1" type="number"/>
+
+          <updateValue target="$p3g3progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g3run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet>
+          <label>Reset</label>
+
+          <updateValue target="$p3g3run"
+            newValue="false" type="boolean"/>
+
+          <updateValue target="$p3g3progress"
+            newValue="0" type="number"/>
+        </triggerSet>
+      </p>
+
+      <p>Domain:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Domain of Graph 3 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math format="latex">
+            [$p3g3a,$p3g3b]\cup($p3g3c,$p3g3d]
+          </math>
+        </award>
+      </answer>
+
+      <p>Range:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Range of Graph 3 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math format="latex">
+            [$p3g3p,$p3g3q]\cup($p3g3r,$p3g3s]
+          </math>
+        </award>
+      </answer>
+
+    </section>
+
+
+    <!-- GRAPH 4: RATIONAL FUNCTION -->
+
+    <section>
+      <title>Graph 4</title>
+
+      <setup>
+        <selectFromSequence name="p3g4h"
+          from="-2" to="-1"/>
+
+        <selectFromSequence name="p3g4k"
+          from="1" to="2"/>
+
+        <selectFromSequence name="p3g4a"
+          from="2" to="4"/>
+
+        <number name="p3g4progress">0</number>
+        <number name="p3g4mode">0</number>
+        <boolean name="p3g4run">false</boolean>
+
+        <math name="p3g4ease">
+          3$p3g4progress^2-2$p3g4progress^3
+        </math>
+
+        <math name="p3g4sx">
+          1-$p3g4mode*$p3g4ease
+        </math>
+
+        <math name="p3g4sy">
+          1-(1-$p3g4mode)*$p3g4ease
+        </math>
+      </setup>
+
+      <animateFromSequence
+        target="$p3g4progress"
+        from="0"
+        to="1"
+        step="0.02"
+        animationInterval="30"
+        animationMode="increase once"
+        animationOn="$p3g4run"
+      />
+
+      <graph xMin="-5" xMax="5"
+        yMin="-5" yMax="5"
+        width="100%"
+        grid="1 1"
+        fixAxes>
+
+        <shortDescription>
+          A rational function with two separate
+          branches approaching horizontal and
+          vertical dashed lines. Both branches
+          continue indefinitely.
+        </shortDescription>
+
+        <!-- Dashed reference lines -->
+
+        <line
+          through="($p3g4h,-5) ($p3g4h,5)"
+          lineStyle="dashed"
+          fixed
+          hide="$p3g4progress > 0"
+        />
+
+        <line
+          through="(-5,$p3g4k) (5,$p3g4k)"
+          lineStyle="dashed"
+          fixed
+          hide="$p3g4progress > 0"
+        />
+
+        <!-- Left branch -->
+
+        <curve variable="t"
+          parMin="-5"
+          parMax="5"
+          hide="$p3g4progress = 1">
+
+          (
+            $p3g4sx*($p3g4h-e^t),
+            $p3g4sy*($p3g4k-$p3g4a/e^t)
+          )
+
+        </curve>
+
+        <!-- Right branch -->
+
+        <curve variable="t"
+          parMin="-5"
+          parMax="5"
+          hide="$p3g4progress = 1">
+
+          (
+            $p3g4sx*($p3g4h+e^t),
+            $p3g4sy*($p3g4k+$p3g4a/e^t)
+          )
+
+        </curve>
+
+        <!-- Completed domain projection -->
+
+        <ray
+          endpoint="($p3g4h,0)"
+          through="($p3g4h-1,0)"
+          fixed
+          hide="not ($p3g4progress = 1 and $p3g4mode = 0)"
+        />
+
+        <ray
+          endpoint="($p3g4h,0)"
+          through="($p3g4h+1,0)"
+          fixed
+          hide="not ($p3g4progress = 1 and $p3g4mode = 0)"
+        />
+
+        <endpoint open fixed switchable="false"
+          hide="not ($p3g4progress = 1 and $p3g4mode = 0)">
+          ($p3g4h,0)
+        </endpoint>
+
+        <!-- Completed range projection -->
+
+        <ray
+          endpoint="(0,$p3g4k)"
+          through="(0,$p3g4k-1)"
+          fixed
+          hide="not ($p3g4progress = 1 and $p3g4mode = 1)"
+        />
+
+        <ray
+          endpoint="(0,$p3g4k)"
+          through="(0,$p3g4k+1)"
+          fixed
+          hide="not ($p3g4progress = 1 and $p3g4mode = 1)"
+        />
+
+        <endpoint open fixed switchable="false"
+          hide="not ($p3g4progress = 1 and $p3g4mode = 1)">
+          (0,$p3g4k)
+        </endpoint>
+
+      </graph>
+
+      <p>
+        <triggerSet disabled="$p3g4run">
+          <label>Visualize Domain</label>
+
+          <updateValue target="$p3g4mode"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g4progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g4run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet disabled="$p3g4run">
+          <label>Visualize Range</label>
+
+          <updateValue target="$p3g4mode"
+            newValue="1" type="number"/>
+
+          <updateValue target="$p3g4progress"
+            newValue="0" type="number"/>
+
+          <updateValue target="$p3g4run"
+            newValue="true" type="boolean"/>
+        </triggerSet>
+      </p>
+
+      <p>
+        <triggerSet>
+          <label>Reset</label>
+
+          <updateValue target="$p3g4run"
+            newValue="false" type="boolean"/>
+
+          <updateValue target="$p3g4progress"
+            newValue="0" type="number"/>
+        </triggerSet>
+      </p>
+
+      <p>Domain:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Domain of Graph 4 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math format="latex">
+            (-\infty,$p3g4h)\cup($p3g4h,\infty)
+          </math>
+        </award>
+      </answer>
+
+      <p>Range:</p>
+
+      <answer>
+        <mathInput>
+          <shortDescription>
+            Range of Graph 4 in interval notation
+          </shortDescription>
+        </mathInput>
+
+        <award symbolicEquality>
+          <math format="latex">
+            (-\infty,$p3g4k)\cup($p3g4k,\infty)
+          </math>
+        </award>
+      </answer>
+
+    </section>
+
+  </sideBySide>
+
+ <problems boxed asList="false">
+
+  <title>Practice: Determining Domain from Graphs</title>
+
+  <p>
+    Examine each graph and determine all possible
+    <m>x</m>-values for which the function is defined.
+  </p>
+
+<p>
+  Express each domain using interval notation.
+</p>
+   <p>
+  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="domainGraphH"
+            from="-3" to="3" exclude="0"/>
+
+          <selectFromSequence name="domainGraphK"
+            from="-2" to="2"/>
+
+          <selectFromSequence name="domainGraphA"
+            from="2" to="4"/>
+
+        </setup>
+
+        <graph
+          size="small"
+          xMin="-7" xMax="7"
+          yMin="-7" yMax="7"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A rational graph with two branches separated
+            by a vertical dashed line at x equals
+            $domainGraphH.
+            Both branches extend indefinitely
+            away from the vertical line.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,$domainGraphH)"
+            styleNumber="1">
+
+            $domainGraphA/(x-$domainGraphH)
+            +$domainGraphK
+
+          </function>
+
+          <function
+            domain="($domainGraphH,infinity)"
+            styleNumber="1">
+
+            $domainGraphA/(x-$domainGraphH)
+            +$domainGraphK
+
+          </function>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="3">
+
+            x=$domainGraphH
+
+          </line>
+
+        </graph>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,$domainGraphH)
+              union
+              ($domainGraphH,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="domainGraphLeft"
+            from="-4" to="-2"/>
+
+          <selectFromSequence name="domainGraphRight"
+            from="2" to="4"/>
+
+          <selectFromSequence name="domainGraphScale"
+            from="2" to="4"/>
+
+        </setup>
+
+        <graph
+          size="small"
+          xMin="-7" xMax="7"
+          yMin="-7" yMax="7"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A rational graph with three branches.
+            Vertical dashed lines occur at x equals
+            $domainGraphLeft and x equals
+            $domainGraphRight.
+            The function continues indefinitely
+            to the left and right.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,$domainGraphLeft)"
+            styleNumber="1">
+
+            $domainGraphScale/(x-$domainGraphLeft)
+            +$domainGraphScale/(x-$domainGraphRight)
+
+          </function>
+
+          <function
+            domain="($domainGraphLeft,$domainGraphRight)"
+            styleNumber="1">
+
+            $domainGraphScale/(x-$domainGraphLeft)
+            +$domainGraphScale/(x-$domainGraphRight)
+
+          </function>
+
+          <function
+            domain="($domainGraphRight,infinity)"
+            styleNumber="1">
+
+            $domainGraphScale/(x-$domainGraphLeft)
+            +$domainGraphScale/(x-$domainGraphRight)
+
+          </function>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="3">
+
+            x=$domainGraphLeft
+
+          </line>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="3">
+
+            x=$domainGraphRight
+
+          </line>
+
+        </graph>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,$domainGraphLeft)
+              union
+              ($domainGraphLeft,$domainGraphRight)
+              union
+              ($domainGraphRight,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="domainHoleVA"
+            from="1" to="3"/>
+
+          <selectFromSequence name="domainHoleK"
+            from="-2" to="2"/>
+
+          <number name="domainHoleX">
+            $domainHoleVA-2
+          </number>
+
+          <number name="domainHoleY">
+            $domainHoleK-1
+          </number>
+
+        </setup>
+
+        <graph
+          size="small"
+          xMin="-7" xMax="7"
+          yMin="-7" yMax="7"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A rational graph with a vertical asymptote
+            at x equals $domainHoleVA and an open
+            circle at ($domainHoleX,$domainHoleY).
+            No other point of the function occurs
+            at the x-coordinate of the open circle.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,$domainHoleX)"
+            styleNumber="1">
+
+            2/(x-$domainHoleVA)+$domainHoleK
+
+          </function>
+
+          <function
+            domain="($domainHoleX,$domainHoleVA)"
+            styleNumber="1">
+
+            2/(x-$domainHoleVA)+$domainHoleK
+
+          </function>
+
+          <function
+            domain="($domainHoleVA,infinity)"
+            styleNumber="1">
+
+            2/(x-$domainHoleVA)+$domainHoleK
+
+          </function>
+
+          <endpoint
+            coords="($domainHoleX,$domainHoleY)"
+            open
+            fixed
+            markerStyle="circle"
+            markerSize="5"
+            layer="5"
+            styleNumber="1"/>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="3">
+
+            x=$domainHoleVA
+
+          </line>
+
+        </graph>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,$domainHoleX)
+              union
+              ($domainHoleX,$domainHoleVA)
+              union
+              ($domainHoleVA,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+
+    <stack>
+
+      <problem noAutoTitle>
+
+        <setup>
+
+          <selectFromSequence name="domainContinuousH"
+            from="-2" to="2"/>
+
+          <selectFromSequence name="domainContinuousA"
+            from="2" to="4"/>
+
+          <selectFromSequence name="domainContinuousK"
+            from="-2" to="1"/>
+
+        </setup>
+
+        <graph
+          size="small"
+          xMin="-7" xMax="7"
+          yMin="-7" yMax="7"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A smooth rational graph with no holes,
+            breaks, or vertical asymptotes.
+            The curve extends indefinitely to
+            the left and right.
+          </shortDescription>
+
+          <function styleNumber="1">
+
+            $domainContinuousA/
+            ((x-$domainContinuousH)^2+1)
+            +$domainContinuousK
+
+          </function>
+
+        </graph>
+
+        <p>
+          <answer>
+
+            <mathInput>
+
+              <label>Domain:</label>
+
+              <description>
+                Enter your answer using interval notation.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              (-infinity,infinity)
+
+            </award>
+
+          </answer>
+        </p>
+
+      </problem>
+
+    </stack>
+
+  </sideBySide>
+
+</problems>
+
+</section>
+
+<section>
+  <title>Part 4: Why Do Domain and Range Matter?</title>
+
+  <p>
+    In the previous activity, you visualized the domain
+    and range of functions by projecting their graphs
+    onto the coordinate axes.
+  </p>
+
+  <p>
+    Domain and range provide more information than
+    simply the horizontal and vertical coverage of
+    a graph. They help us understand when a function
+    can be used and what outcomes are possible.
+  </p>
+
+  <subsection>
+    <title>Mathematical Interpretation</title>
+
+    <p>
+      Suppose a function has the following domain
+      and range.
+    </p>
+
+    <p>
+      Domain: <m>[-4,6]</m>
+    </p>
+
+    <p>
+      Range: <m>[2,8]</m>
+    </p>
+
+   <p> <answer name="p4q1" shuffleOrder>
+      <label>Can this function have an input value of 10?</label>
+      <choice feedbackText="An input must belong to the domain of the function.">
+        Yes, because 10 is a real number.
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Correct! Since 10 is outside the domain, the function is not defined at that input.">
+        No, because 10 is outside the domain.
+      </choice>
+
+      <choice feedbackText="The domain already tells us which inputs are permitted.">
+        We cannot determine this without knowing
+        the equation.
+      </choice>
+    </answer></p>
+
+    $p4q1.feedbacks
+
+ <p>   <answer name="p4q2" shuffleOrder>
+      <label>Is it possible for this function to produce an output of 10?</label>
+      <choice feedbackText="Not every real number is an attainable output.">
+        Yes, because 10 is a real number.
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Correct! No input in the domain produces an output of 10 because 10 is outside the range.">
+        No, because 10 is outside the range.
+      </choice>
+
+      <choice feedbackText="The range tells us which outputs are attainable, even without the equation.">
+        We need to know the equation to decide.
+      </choice>
+    </answer></p>
+
+    $p4q2.feedbacks
+
+    <p>
+      Notice that you were able to answer both
+      questions without knowing the equation of
+      the function.
+      The domain tells us which inputs are permitted,
+      and the range tells us which outputs are
+      attainable.
+    </p>
+
+  </subsection>
+
+  <subsection boxed>
+    <title>Real-World Interpretation</title>
+
+    <p>
+      In real-world situations, mathematical functions
+      describe relationships between quantities.
+      However, not every mathematically permissible
+      input or output is meaningful in a particular
+      situation.
+    </p>
+
+
+    <p>
+      A function models the number of bottles
+      produced by a machine based on the amount
+      of time it has been operating.
+    </p>
+
+   <p> <answer name="p4q3" shuffleOrder>
+     <label>Which concept describes all possible numbers
+      of bottles produced?</label>
+      <choice feedbackText="Time is the input in this situation.">
+        Domain
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Correct! The number of bottles produced is the output, so the possible output values form the range.">
+        Range
+      </choice>
+    </answer></p>
+
+    $p4q3.feedbacks
+
+    <p>
+      A function models the number of customers
+      visiting a store based on the time elapsed
+      since the store opened.
+    </p>
+
+   <p><answer name="p4q4" shuffleOrder>
+     <label> Why would negative elapsed time be excluded
+      from the contextual domain?</label>
+      <choice feedbackText="Negative numbers can be mathematically valid inputs.">
+        Negative numbers are mathematically
+        impossible inputs.
+      </choice>
+      <choice credit="1"
+        feedbackText="Correct! Negative elapsed time does not represent time after the store opened. The situation restricts the domain.">
+        Negative elapsed time is not meaningful
+        in this situation.
+      </choice>
+
+      <choice feedbackText="Many mathematical functions have domains that include negative numbers.">
+        Every function must have a positive domain.
+      </choice>
+    </answer></p>
+
+    $p4q4.feedbacks
+    <p>
+      An empty water tank can hold a maximum of
+      100 gallons. A function represents the amount
+      of water in the tank as it is being filled.
+    </p>
+
+   <p> <answer name="p4q5" shuffleOrder>
+      <label>Which interval represents the contextual
+      range of this function as the tank fills
+      completely?</label>
+      <choice>
+        <m>(-\infty,\infty)</m>
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Correct! The amount of water can vary continuously from zero gallons to the maximum capacity of 100 gallons.">
+        <m>[0,100]</m>
+      </choice>
+
+      <choice feedbackText="The empty tank and completely full tank are both possible states.">
+        <m>(0,100)</m>
+      </choice>
+
+      <choice feedbackText="The tank cannot contain more than its maximum capacity.">
+        <m>[0,\infty)</m>
+      </choice>
+    </answer></p>
+
+    $p4q5.feedbacks
+
+
+    <p>
+      Suppose an algebraic formula is mathematically
+      defined for all real numbers.
+    </p>
+   <p> <answer name="p4q6" shuffleOrder>
+      <label>Must the domain of a real-world function using
+      that formula also include all real numbers?</label>
+      <choice feedbackText="A real-world situation may impose additional restrictions on the permissible inputs.">
+        Yes, because the formula is mathematically
+        defined for all real numbers.
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Correct! Inputs must be mathematically permissible and meaningful within the context of the problem.">
+        No, because the real-world situation may
+        restrict the possible input values.
+      </choice>
+    </answer></p>
+
+    $p4q6.feedbacks
+
+  </subsection>
+
+
+</section>
+
+</document>
