@@ -337,7 +337,7 @@
     <title>Evaluating a Function or Determining an Input?</title>
 
     <p>Consider the function: <m>C(n)=$price n</m></p>
-   <sideBySide widths="46% 46%" valign="top">
+   <sideBySide widths="46% 46%" vAlign="top">
 
   <problem boxed>
     <title>Situation A</title>
@@ -537,8 +537,8 @@
     <p>Relation A</p>
 
     <graph size="small"
-      xmin="-2" xmax="8"
-      ymin="-1.5" ymax="6.5"
+      xMin="-2" xMax="8"
+      yMin="-1.5" yMax="6.5"
       displayXAxis="false"
       displayYAxis="false"
       showNavigation="false"
@@ -601,8 +601,8 @@
     <p>Relation B</p>
 
     <graph size="small"
-      xmin="-2" xmax="8"
-      ymin="-1.5" ymax="6.5"
+      xMin="-2" xMax="8"
+      yMin="-1.5" yMax="6.5"
       displayXAxis="false"
       displayYAxis="false"
       showNavigation="false"
@@ -666,8 +666,8 @@
     <p>Relation C</p>
 
     <graph size="small"
-      xmin="-2" xmax="8"
-      ymin="-1.5" ymax="6.5"
+      xMin="-2" xMax="8"
+      yMin="-1.5" yMax="6.5"
       displayXAxis="false"
       displayYAxis="false"
       showNavigation="false"
@@ -828,7 +828,7 @@
   <problem boxed>
     <title>Relation F: Table</title>
 
-    <tabular width="80%" halign="center"
+    <tabular width="80%" hAlign="center"
       topBorder="minor"
       bottomBorder="minor"
       startBorder="minor"
@@ -883,7 +883,7 @@
   <problem boxed>
     <title>Relation G: Table</title>
 
-    <tabular width="80%" halign="center"
+    <tabular width="80%" hAlign="center"
       topBorder="minor"
       bottomBorder="minor"
       startBorder="minor"
@@ -1012,8 +1012,8 @@
     <me>y=x^2</me>
 
     <graph size="small"
-      xmin="-3" xmax="3"
-      ymin="-3" ymax="3"
+      xMin="-3" xMax="3"
+      yMin="-3" yMax="3"
       aspectRatio="1"
       identicalAxisScales="true"
       grid="1 1"
@@ -1047,8 +1047,8 @@
     <me>x^2+y^2=4</me>
 
     <graph size="small"
-      xmin="-3" xmax="3"
-      ymin="-3" ymax="3"
+      xMin="-3" xMax="3"
+      yMin="-3" yMax="3"
       aspectRatio="1"
       identicalAxisScales="true"
       grid="1 1"
@@ -1129,8 +1129,8 @@
       <title>Graph C</title>
 
       <graph size="small"
-        xmin="-3" xmax="3"
-        ymin="-3" ymax="3"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="3"
         aspectRatio="1"
         grid="1 1"
         displayXAxisTicks="false"
@@ -1158,8 +1158,8 @@
       <title>Graph D</title>
 
       <graph size="small"
-        xmin="-3" xmax="3"
-        ymin="-3" ymax="3"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="3"
         aspectRatio="1"
         grid="1 1"
         displayXAxisTicks="false"
@@ -1187,8 +1187,8 @@
       <title>Graph E</title>
 
       <graph size="small"
-        xmin="-3" xmax="3"
-        ymin="-3" ymax="3"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="3"
         aspectRatio="1"
         grid="1 1"
         displayXAxisTicks="false"
@@ -1221,8 +1221,8 @@
   <title>Graph F</title>
 
   <graph size="small"
-    xmin="-3" xmax="3"
-    ymin="-3" ymax="3"
+    xMin="-3" xMax="3"
+    yMin="-3" yMax="3"
     aspectRatio="1"
     grid="1 1"
     displayXAxisTicks="false"
@@ -1257,8 +1257,8 @@
       <title>Graph G</title>
 
       <graph size="small"
-        xmin="-3" xmax="3"
-        ymin="-3" ymax="3"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="3"
         aspectRatio="1"
         grid="1 1"
         displayXAxisTicks="false"
@@ -1286,8 +1286,8 @@
       <title>Graph H</title>
 
       <graph size="small"
-        xmin="-3" xmax="3"
-        ymin="-3" ymax="3"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="3"
         aspectRatio="1"
         grid="1 1"
         displayXAxisTicks="false"
@@ -1430,7 +1430,7 @@
     <aside boxed>
       <title>Domain, Codomain, and Range</title>
 
-      <tabular halign="center"
+      <tabular hAlign="center"
         topBorder="minor"
         bottomBorder="minor"
         startBorder="minor"
