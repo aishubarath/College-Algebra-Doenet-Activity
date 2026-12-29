@@ -672,7 +672,7 @@
       </p>
 
       <p>
-        <answer unorderedCompare name="absGXIntercepts">
+        <answer unorderedCompare name="absGXIntercepts" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
           <label><m>x</m>-intercepts:</label>
           <description>
     Enter all <m>x</m>-intercepts as ordered pairs in the
@@ -1201,7 +1201,7 @@
   </p>
 
   <p>
- <answer unorderedCompare name="absConstructXIntercepts">
+ <answer unorderedCompare name="absConstructXIntercepts" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
 
     <label><m>x</m>-intercepts:</label>
 
@@ -1740,7 +1740,7 @@
       <m>$eqFourA|$eqFourB x-$eqFourC|=0</m>
     </title>
 
-   <answer name="absEquationFourSolution">
+   <answer name="absEquationFourSolution" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
 
       <label><m>x=</m></label>
 <description>
@@ -1763,7 +1763,7 @@
     </title>
 
     <p>
-      <answer unorderedCompare name="absEquationFiveSolutions">
+      <answer unorderedCompare name="absEquationFiveSolutions" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
         <label><m>x=</m></label>
         <description>
           Enter the <m>x</m>-values that satisfy the equation.
