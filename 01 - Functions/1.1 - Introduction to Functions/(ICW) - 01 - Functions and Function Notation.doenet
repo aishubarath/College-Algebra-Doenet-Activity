@@ -2,12 +2,12 @@
 <document>
   <title>Functions and Function Notation</title>
 
-  <section>
+  <section boxed>
     <title>Learning Target</title>
 
     <p>By the end of this lesson, you will be able to interpret, evaluate, and classify functions using multiple representations and explain the relationships among function notation, expressions, and equations.</p>
   </section>
-<cascade>
+<cascade revealAll>
   <section>
     <title>Part 1: Discovering Functional Relationships</title>
 
@@ -45,9 +45,8 @@
       </else>
     </conditionalContent>
 
-    <p>Try entering 0, 1, 4, and 6. Observe how the total cost changes.</p>
+    <p>Try entering 0, 1, 4, and 6 for the number of books. Observe how the total cost changes.</p>
 
-    <p>Think and discuss: Which quantity determines the other quantity? Explain your reasoning to your partner before answering.</p>
 
     <answer name="q1" shuffleOrder>
       <label>Which statement correctly describes this relationship?</label>
