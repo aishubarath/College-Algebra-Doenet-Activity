@@ -1932,7 +1932,7 @@
       </p>
 
       <p>
-        <answer symbolicEquality name="rentalSecondRuleAnswer">
+        <answer name="rentalSecondRuleAnswer">
 
           <label>
             <m>C(t)=</m> for
@@ -2273,7 +2273,7 @@
       </p>
 
       <p>
-        <answer symbolicEquality name="tankDrainRuleAnswer">
+        <answer name="tankDrainRuleAnswer">
 
           <label>
             <m>V(t)=</m> for
@@ -2470,7 +2470,7 @@
   </p>
 
   <p>
-    <answer symbolicEquality name="fauSecondRuleAnswer">
+    <answer name="fauSecondRuleAnswer">
 
       <label>
         <m>C(t)=</m> for
