@@ -1,0 +1,2986 @@
+<document>
+<title>Exploring Rate of Change and Behavior of Graphs</title>
+
+<section boxed><title>Learning Target</title>
+  <p>
+    I can analyze the behavior of a function by determining
+    its average rate of change, intervals of increase and
+    decrease, and local and absolute extrema.
+  </p>
+
+</section>
+
+<section>
+
+  <title>Introduction</title>
+
+  <p>
+    A function describes how one quantity depends on another.
+    However, knowing a function's output is not always enough.
+    We may also want to understand how quickly its outputs change,
+    when they increase or decrease, and when they reach their
+    highest or lowest values.
+  </p>
+
+  <p>
+    In this activity, we will investigate these relationships
+    using equations, tables, and graphs.
+  </p>
+
+</section>
+
+<section>
+
+  <title>Exploring Average Rate of Change</title>
+
+ <setup>
+
+  <selectFromSequence name="compareM"
+    from="1" to="3"/>
+
+  <selectFromSequence name="compareB"
+    from="-2" to="2"/>
+
+  <selectFromSequence name="compareA"
+    from="1" to="2"/>
+
+  <selectFromSequence name="compareH"
+    from="-1" to="1"/>
+
+  <selectFromSequence name="compareK"
+    from="-4" to="-1"/>
+
+  <math name="compareFFormula" simplify="numbersPreserveOrder">
+    $compareM*x+$compareB
+  </math>
+
+  <math name="compareGFormula" simplify="numbersPreserveOrder">
+    $compareA*(x-$compareH)^2+$compareK
+  </math>
+
+  <function name="compareF">
+    $compareFFormula
+  </function>
+
+  <function name="compareG">
+    $compareGFormula
+  </function>
+
+  <number name="compareStart">
+    $compareH-2
+  </number>
+
+  <number name="compareEndOne">
+    $compareH-1
+  </number>
+
+  <number name="compareEndTwo">
+    $compareH
+  </number>
+
+  <number name="compareEndThree">
+    $compareH+2
+  </number>
+
+  <number name="compareEndFour">
+    $compareH+3
+  </number>
+
+
+  <number name="compareLinearStartY">
+    $compareM*$compareStart+$compareB
+  </number>
+
+  <number name="compareNonlinearStartY">
+    4*$compareA+$compareK
+  </number>
+
+  <number name="compareRateOne">
+    -3*$compareA
+  </number>
+
+  <number name="compareRateTwo">
+    -2*$compareA
+  </number>
+
+  <number name="compareRateThree">
+    0
+  </number>
+
+  <number name="compareRateFour">
+    $compareA
+  </number>
+
+</setup>
+
+<p>
+  Consider two functions:
+  <m>f(x)=$compareFFormula</m> and
+  <m>g(x)=$compareGFormula</m>.
+</p>
+
+  <p>
+  Drag points A and B along the linear function,
+  and points C and D along the nonlinear function.
+  Each point can be moved independently.
+</p>
+
+<p>
+  Observe how changing the starting and ending inputs
+  affects the change in input, change in output,
+  and average rate of change for each function.
+</p>
+
+<sideBySide widths="48% 48%">
+
+  <stack>
+<problem boxed>
+    <title>Linear Function</title>
+
+    <graph
+      size="small"
+      xMin="-5" xMax="5"
+      yMin="-12" yMax="20"
+      grid="1 1"
+      fixAxes="true"
+      showNavigation="false">
+
+      <shortDescription>
+        A linear function with two independently
+        movable points A and B.
+        A secant segment connects the two points.
+        Dashed horizontal and vertical segments
+        represent the change in input and change
+        in output between the points.
+      </shortDescription>
+
+      <function name="compareLinearFunction"
+        styleNumber="1">
+
+        $compareF.formula
+
+      </function>
+
+      <point name="compareLinearA"
+        coords="(-2,0)"
+        draggable="true"
+        styleNumber="2">
+
+        <label>A</label>
+
+        <constrainToGrid/>
+
+        <constrainTo>$compareLinearFunction</constrainTo>
+
+      </point>
+
+      <point name="compareLinearB"
+        coords="(2,0)"
+        draggable="true"
+        styleNumber="3">
+
+        <label>B</label>
+
+        <constrainToGrid/>
+
+        <constrainTo>$compareLinearFunction</constrainTo>
+
+      </point>
+
+      <lineSegment
+        endpoints="$compareLinearA $compareLinearB"
+        draggable="false"
+        styleNumber="2"/>
+
+      <lineSegment
+        endpoints="$compareLinearA
+        ($compareLinearB.x,$compareLinearA.y)"
+        lineStyle="dashed"
+        draggable="false"
+        styleNumber="3"/>
+
+      <lineSegment
+        endpoints="($compareLinearB.x,$compareLinearA.y)
+        $compareLinearB"
+        lineStyle="dashed"
+        draggable="false"
+        styleNumber="3"/>
+
+    </graph>
+
+    <math name="compareLinearDX" simplify hide>
+      $compareLinearB.x-$compareLinearA.x
+    </math>
+
+    <math name="compareLinearDY" simplify hide>
+      $compareLinearB.y-$compareLinearA.y
+    </math>
+
+    <p>Current coordinates:</p>
+
+    <me>A=$compareLinearA</me>
+
+    <me>B=$compareLinearB</me>
+
+    <p>Change in input:</p>
+
+    <me>
+      \Delta x=$compareLinearDX
+    </me>
+
+    <p>Change in output:</p>
+
+    <me>
+      \Delta y=$compareLinearDY
+    </me>
+
+    <p>Average rate of change:</p>
+
+    <conditionalContent
+      condition="$compareLinearDX != 0">
+
+      <math name="compareLinearRate" simplify hide>
+        $compareLinearDY/$compareLinearDX
+      </math>
+
+      <me>
+        \frac{\Delta y}{\Delta x}
+        =
+        \frac{$compareLinearDY}{$compareLinearDX}
+        =
+        $compareLinearRate
+      </me>
+
+    </conditionalContent>
+
+    <conditionalContent
+      condition="$compareLinearDX = 0">
+
+      <p>
+        The average rate of change is undefined
+        because the change in input is zero.
+        Move A or B to a different input.
+      </p>
+
+    </conditionalContent>
+</problem>
+  </stack>
+
+  <stack>
+<problem boxed>
+    <title>Nonlinear Function</title>
+
+    <graph
+      size="small"
+      xMin="-5" xMax="5"
+      yMin="-12" yMax="20"
+      grid="1 1"
+      fixAxes="true"
+      showNavigation="false">
+
+      <shortDescription>
+        A quadratic function with two independently
+        movable points C and D.
+        A secant segment connects the two points.
+        Dashed horizontal and vertical segments
+        represent the change in input and change
+        in output between the points.
+      </shortDescription>
+
+      <function name="compareNonlinearFunction"
+        styleNumber="1">
+
+        $compareG.formula
+
+      </function>
+
+      <point name="compareNonlinearA"
+        coords="(-2,0)"
+        draggable="true"
+        styleNumber="2">
+
+        <label>C</label>
+
+        <constrainToGrid/>
+
+        <constrainTo>$compareNonlinearFunction</constrainTo>
+
+      </point>
+
+      <point name="compareNonlinearB"
+        coords="(2,0)"
+        draggable="true"
+        styleNumber="3">
+
+        <label>D</label>
+
+        <constrainToGrid/>
+
+        <constrainTo>$compareNonlinearFunction</constrainTo>
+
+      </point>
+
+      <lineSegment
+        endpoints="$compareNonlinearA $compareNonlinearB"
+        draggable="false"
+        styleNumber="2"/>
+
+      <lineSegment
+        endpoints="$compareNonlinearA
+        ($compareNonlinearB.x,$compareNonlinearA.y)"
+        lineStyle="dashed"
+        draggable="false"
+        styleNumber="3"/>
+
+      <lineSegment
+        endpoints="($compareNonlinearB.x,$compareNonlinearA.y)
+        $compareNonlinearB"
+        lineStyle="dashed"
+        draggable="false"
+        styleNumber="3"/>
+
+    </graph>
+
+    <math name="compareNonlinearDX" simplify hide>
+      $compareNonlinearB.x-$compareNonlinearA.x
+    </math>
+
+    <math name="compareNonlinearDY" simplify hide>
+      $compareNonlinearB.y-$compareNonlinearA.y
+    </math>
+
+    <p>Current coordinates:</p>
+
+    <me>C=$compareNonlinearA</me>
+
+    <me>D=$compareNonlinearB</me>
+
+    <p>Change in input:</p>
+
+    <me>
+      \Delta x=$compareNonlinearDX
+    </me>
+
+    <p>Change in output:</p>
+
+    <me>
+      \Delta y=$compareNonlinearDY
+    </me>
+
+    <p>Average rate of change:</p>
+
+    <conditionalContent
+      condition="$compareNonlinearDX != 0">
+
+      <math name="compareNonlinearRate" simplify hide>
+        $compareNonlinearDY/$compareNonlinearDX
+      </math>
+
+      <me>
+        \frac{\Delta y}{\Delta x}
+        =
+        \frac{$compareNonlinearDY}{$compareNonlinearDX}
+        =
+        $compareNonlinearRate
+      </me>
+
+    </conditionalContent>
+
+    <conditionalContent
+      condition="$compareNonlinearDX = 0">
+
+      <p>
+        The average rate of change is undefined
+        because the change in input is zero.
+        Move C or D to a different input.
+      </p>
+
+    </conditionalContent>
+</problem>
+  </stack>
+
+</sideBySide>
+
+  <problem>
+
+    <title>Compare the Two Functions</title>
+
+    <p>
+  For each interval shown in the table, move points
+  A and C to the left endpoint and points B and D
+  to the right endpoint.
+  Record the average rate of change of each function
+  over the corresponding interval.
+</p>
+
+    <tabular
+      topBorder="major"
+      bottomBorder="major"
+      startBorder="major"
+      endBorder="major">
+
+      <row bottomBorder="major">
+
+        <cell endBorder="major">
+          Interval
+        </cell>
+
+        <cell endBorder="major">
+          Linear Function
+        </cell>
+
+        <cell>
+          Nonlinear Function
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+          <m>[$compareStart,$compareEndOne]</m>
+        </cell>
+
+        <cell endBorder="major">
+          <answer>
+            <shortDescription>
+              Average rate of change of f from
+              $compareStart to $compareEndOne
+            </shortDescription>
+            $compareM
+          </answer>
+        </cell>
+
+        <cell>
+          <answer>
+            <shortDescription>
+              Average rate of change of g from
+              $compareStart to $compareEndOne
+            </shortDescription>
+            $compareRateOne
+          </answer>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+          <m>[$compareStart,$compareEndTwo]</m>
+        </cell>
+
+        <cell endBorder="major">
+          <answer>
+            <shortDescription>
+              Average rate of change of f from
+              $compareStart to $compareEndTwo
+            </shortDescription>
+            $compareM
+          </answer>
+        </cell>
+
+        <cell>
+          <answer>
+            <shortDescription>
+              Average rate of change of g from
+              $compareStart to $compareEndTwo
+            </shortDescription>
+            $compareRateTwo
+          </answer>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+          <m>[$compareStart,$compareEndThree]</m>
+        </cell>
+
+        <cell endBorder="major">
+          <answer>
+            <shortDescription>
+              Average rate of change of f from
+              $compareStart to $compareEndThree
+            </shortDescription>
+            $compareM
+          </answer>
+        </cell>
+
+        <cell>
+          <answer>
+            <shortDescription>
+              Average rate of change of g from
+              $compareStart to $compareEndThree
+            </shortDescription>
+            $compareRateThree
+          </answer>
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="major">
+          <m>[$compareStart,$compareEndFour]</m>
+        </cell>
+
+        <cell endBorder="major">
+          <answer>
+            <shortDescription>
+              Average rate of change of f from
+              $compareStart to $compareEndFour
+            </shortDescription>
+            $compareM
+          </answer>
+        </cell>
+
+        <cell>
+          <answer>
+            <shortDescription>
+              Average rate of change of g from
+              $compareStart to $compareEndFour
+            </shortDescription>
+            $compareRateFour
+          </answer>
+        </cell>
+
+      </row>
+
+    </tabular>
+
+  </problem>
+
+  <problem>
+
+    <title>Making Connections</title>
+
+    <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>
+            As the interval changes, the rate of change
+            of the linear function
+          </label>
+
+          <choice credit="1">remains constant</choice>
+          <choice>always increases</choice>
+          <choice>always decreases</choice>
+
+        </choiceInput>
+
+      </answer>,
+
+      <answer>
+
+        <choiceInput inline>
+
+          <label>
+            while the average rate of change of the
+            nonlinear function
+          </label>
+
+          <choice>remains constant</choice>
+          <choice credit="1">
+            depends on the selected interval
+          </choice>
+          <choice>is always zero</choice>
+
+        </choiceInput>
+
+      </answer>.
+
+    </p>
+
+    <p>
+      Over the interval
+      <m>[$compareStart,$compareEndThree]</m>,
+      the average rate of change of the nonlinear function is
+
+      <answer>
+
+        <shortDescription>
+          Average rate of change
+        </shortDescription>
+
+        $compareRateThree
+
+      </answer>.
+
+    </p>
+
+    <p>
+
+      <answer name="compareConstantMisconception">
+
+        <label>
+          Does this mean that the nonlinear function is
+          constant throughout that interval?
+        </label>
+
+        <choice>Yes</choice>
+
+        <choice credit="1">No</choice>
+
+      </answer>
+
+    </p>
+
+    <conditionalContent
+      condition="$compareConstantMisconception.creditAchieved = 1">
+
+      <p>
+        A zero average rate of change means that
+        the starting and ending outputs are equal.
+        It does not mean that the function remains
+        constant between those inputs.
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Average Rate of Change</title>
+
+    <p>
+      The average rate of change of a function f
+      over an interval <m>[a,b]</m>, where
+      <m>a\ne b</m>, is
+    </p>
+
+    <me>
+      \frac{f(b)-f(a)}{b-a}
+    </me>
+
+    <p>
+      It represents the ratio of the change in output
+      to the change in input.
+    </p>
+
+    <me>
+      \frac{\Delta y}{\Delta x}
+      =
+      \frac{\text{Change in output}}
+      {\text{Change in input}}
+    </me>
+
+    <p>
+      Graphically, the average rate of change represents
+      the slope of the secant line connecting
+      <m>(a,f(a))</m> and <m>(b,f(b))</m>.
+    </p>
+
+    <p>
+      For a linear function, the rate of change is constant
+      and equals the slope of the line.
+    </p>
+
+    <p>
+      For a nonlinear function, the average rate of change
+      can vary depending on the selected interval.
+    </p>
+
+  </aside>
+
+</section>
+
+  <section>
+
+  <title>Calculating Average Rate of Change</title>
+
+  <problem boxed>
+
+    <title>Algebraic Representation</title>
+
+    <setup>
+
+      <selectFromSequence name="arcA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="arcB"
+        from="-4" to="4" exclude="0"/>
+
+      <selectFromSequence name="arcC"
+        from="-5" to="5"/>
+
+      <selectFromSequence name="arcLeft"
+        from="-3" to="0"/>
+
+      <selectFromSequence name="arcWidth"
+        from="2" to="4"/>
+
+      <number name="arcRight">
+        $arcLeft+$arcWidth
+      </number>
+
+      <function name="arcFormula"
+        simplify="numbersPreserveOrder">
+
+        $arcA x^2+$arcB x+$arcC
+
+      </function>
+
+      <math name="arcLeftOutput" simplify>
+        $$arcFormula($arcLeft)
+      </math>
+
+      <math name="arcRightOutput" simplify>
+        $$arcFormula($arcRight)
+      </math>
+
+      <math name="arcOutputChange" simplify>
+        $arcRightOutput-$arcLeftOutput
+      </math>
+
+      <math name="arcResult" simplify>
+        $arcOutputChange/$arcWidth
+      </math>
+
+    </setup>
+
+    <p>
+      Consider the function
+      <m>f(x)=$arcFormula.formula</m>.
+    </p>
+
+    <p>
+      Determine the average rate of change of f
+      over the interval <m>[$arcLeft,$arcRight]</m>.
+    </p>
+
+    <p>
+      <answer>
+        <label><m>f($arcLeft)=</m></label>
+        $arcLeftOutput
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+        <label><m>f($arcRight)=</m></label>
+        $arcRightOutput
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+        <label>Change in output:</label>
+        $arcOutputChange
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+        <label>Change in input:</label>
+        $arcWidth
+      </answer>
+    </p>
+
+    <p>
+      <answer name="arcFinalAnswer">
+        <label>Average rate of change:</label>
+        $arcResult
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$arcFinalAnswer.creditAchieved = 1">
+
+      <me>
+        \frac{f($arcRight)-f($arcLeft)}
+        {$arcRight-($arcLeft)}
+        =
+        \frac{$arcOutputChange}{$arcWidth}
+        =
+        $arcResult
+      </me>
+
+    </conditionalContent>
+
+  </problem>
+
+  <problem boxed>
+
+    <title>Numerical Representation</title>
+
+    <setup>
+
+      <selectFromSequence name="tabStart"
+        from="1" to="5"/>
+
+      <selectFromSequence name="tabWidth"
+        from="2" to="3"/>
+
+      <selectFromSequence name="tabY1"
+        from="4" to="10"/>
+
+      <selectFromSequence name="tabY2"
+        from="12" to="18"/>
+
+      <selectFromSequence name="tabY3"
+        from="2" to="8"/>
+
+      <selectFromSequence name="tabY4"
+        from="20" to="30"/>
+
+      <number name="tabX1">$tabStart</number>
+
+      <number name="tabX2">
+        $tabStart+$tabWidth
+      </number>
+
+      <number name="tabX3">
+        $tabStart+2*$tabWidth
+      </number>
+
+      <number name="tabX4">
+        $tabStart+3*$tabWidth
+      </number>
+
+      <math name="tabRateOne" simplify>
+        ($tabY2-$tabY1)/($tabX2-$tabX1)
+      </math>
+
+      <math name="tabRateTwo" simplify>
+        ($tabY3-$tabY2)/($tabX3-$tabX2)
+      </math>
+
+      <math name="tabRateThree" simplify>
+        ($tabY4-$tabY1)/($tabX4-$tabX1)
+      </math>
+
+    </setup>
+
+    <p>
+      Use the table to determine the average rate
+      of change over each interval.
+    </p>
+
+    <sideBySide widths="42% 54%">
+
+      <stack>
+
+        <tabular
+          topBorder="major"
+          bottomBorder="major"
+          startBorder="major"
+          endBorder="major">
+
+          <row bottomBorder="major">
+            <cell endBorder="major"><m>x</m></cell>
+            <cell><m>f(x)</m></cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="major">$tabX1</cell>
+            <cell>$tabY1</cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="major">$tabX2</cell>
+            <cell>$tabY2</cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="major">$tabX3</cell>
+            <cell>$tabY3</cell>
+          </row>
+
+          <row>
+            <cell endBorder="major">$tabX4</cell>
+            <cell>$tabY4</cell>
+          </row>
+
+        </tabular>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          <answer>
+            <label>
+              Over <m>[$tabX1,$tabX2]</m>:
+            </label>
+            $tabRateOne
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>
+              Over <m>[$tabX2,$tabX3]</m>:
+            </label>
+            $tabRateTwo
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>
+              Over <m>[$tabX1,$tabX4]</m>:
+            </label>
+            $tabRateThree
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+<problems boxed>
+   <title>Average Rate of Change and Graphical Behavior</title>
+ <introduction>
+    <p>
+      Use the graph to answer the following questions.
+      Write  your answers using interval notation.
+  Type <c>infinity</c> for the infinity symbol and
+  <c>\union</c> for the union symbol when necessary.
+</p>
+</introduction>
+  <problem>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-5" xMax="5"
+          yMin="-5" yMax="8"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An upward-opening parabola with vertex
+            at (0,-2). Points A and B are located
+            at (-2,2) and (2,2).
+            A horizontal secant line connects these points.
+          </shortDescription>
+
+          <function styleNumber="1">
+            x^2-2
+          </function>
+
+          <point name="zeroSecantA"
+            coords="(-2,2)"
+            fixed
+            styleNumber="2">
+
+            <label>A</label>
+
+          </point>
+
+          <point name="zeroSecantB"
+            coords="(2,2)"
+            fixed
+            styleNumber="2">
+
+            <label>B</label>
+
+          </point>
+
+          <lineSegment
+            endpoints="$zeroSecantA $zeroSecantB"
+            draggable="false"
+            styleNumber="2"/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          Consider <m>f(x)=x^2-2</m>.
+        </p>
+
+        <p>
+          <answer>
+            <label><m>f(-2)=</m></label>
+            2
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label><m>f(2)=</m></label>
+            2
+          </answer>
+        </p>
+
+        <p>
+          <answer name="zeroAverageAnswer">
+
+            <label>
+              Average rate of change over [-2,2]:
+            </label>
+
+            0
+
+          </answer>
+        </p>
+
+        <conditionalContent
+          condition="$zeroAverageAnswer.creditAchieved = 1">
+
+          <p>
+            Is the function constant over [-2,2]?
+          </p>
+
+          <answer name="zeroAverageConcept">
+
+            <choice>Yes</choice>
+
+            <choice credit="1">No</choice>
+
+          </answer>
+
+          <conditionalContent
+            condition="$zeroAverageConcept.creditAchieved = 1">
+
+            <p>
+              The function decreases and then increases.
+              Its average rate of change is zero because
+              its starting and ending outputs are equal,
+              not because its outputs remain constant.
+            </p>
+
+          </conditionalContent>
+
+        </conditionalContent>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+
+  <problem>
+
+    <p>
+      Consider the graph below.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-5" xMax="5"
+          yMin="-4" yMax="8"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A piecewise linear function connecting
+            (-4,0), (-2,5), (1,1), and (4,6).
+            The graph increases, decreases, and then increases.
+            A dashed secant segment connects its endpoints.
+          </shortDescription>
+
+          <polyline
+            vertices="(-4,0) (-2,5) (1,1) (4,6)"
+            draggable="false"
+            styleNumber="1"/>
+
+          <lineSegment
+            endpoints="(-4,0) (4,6)"
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="2"/>
+
+          <point coords="(-4,0)" fixed/>
+
+          <point coords="(4,6)" fixed/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          <answer>
+
+            <label>
+              Average rate of change over [-4,4]:
+            </label>
+
+            3/4
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Decreasing interval:</label>
+            (-2,1)
+          </answer>
+        </p>
+
+        <p>
+          <answer unorderedCompare>
+            <label>Increasing intervals:</label>
+            (-4,-2) union (1,4)
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label>
+              Is the function increasing throughout [-4,4]?
+            </label>
+
+            <choice>Yes</choice>
+            <choice credit="1">No</choice>
+
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+</problems>
+    <problems boxed>
+
+  <title>Average Rate of Change in Context</title>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="windStartTime"
+        from="2" to="6"/>
+
+      <selectFromSequence name="windDuration"
+        from="3" to="6"/>
+
+      <selectFromSequence name="windStartPower"
+        from="200" to="350"/>
+
+      <selectFromSequence name="windPowerChange"
+        from="25" to="95"/>
+
+      <number name="windEndTime">
+        $windStartTime+$windDuration
+      </number>
+
+      <number name="windEndPower">
+        $windStartPower+$windPowerChange
+      </number>
+
+      <round name="windAverageRate"
+        numDecimals="3">
+        $windPowerChange/$windDuration
+      </round>
+
+    </setup>
+
+    <p>
+      An engineer collects data on the power generated
+      by a wind turbine over time. At time
+      <m>t=$windStartTime</m> months, the turbine's
+      power output is $windStartPower kW.
+      At time <m>t=$windEndTime</m> months,
+      its power output is $windEndPower kW.
+    </p>
+
+    <p>
+      Find the average rate of change from
+      <m>t=$windStartTime</m> to
+      <m>t=$windEndTime</m> months.
+      Round your answer to three decimal places
+      and select the appropriate units.
+    </p>
+
+    <p>
+
+      <answer name="windRateAnswer">
+
+        <label>The average rate of change is</label>
+
+        <description>
+          Round your numerical answer to three decimal places.
+        </description>
+
+        $windAverageRate
+
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <shortDescription>
+            Units of the average rate of change
+            of wind turbine power output
+          </shortDescription>
+
+          <choice>kW</choice>
+
+          <choice credit="1">kW/month</choice>
+
+          <choice>months</choice>
+
+          <choice>months/kW</choice>
+
+        </choiceInput>
+      </answer>.
+
+    </p>
+
+    <p>
+      Complete the following sentence to interpret
+      your answer in context.
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>On average, the</label>
+
+          <choice credit="1">power output</choice>
+
+          <choice>elapsed time</choice>
+
+        </choiceInput>
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>is</label>
+
+          <choice credit="1">increasing</choice>
+
+          <choice>decreasing</choice>
+
+          <choice>remaining constant</choice>
+
+        </choiceInput>
+      </answer>
+
+      <answer>
+
+        <label>at a rate of</label>
+
+        <description>
+          Enter the positive magnitude of the average
+          rate of change, rounded to three decimal places.
+        </description>
+
+        $windAverageRate
+
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <shortDescription>
+            Units for the interpretation of the
+            wind turbine power output
+          </shortDescription>
+
+          <choice>kW</choice>
+
+          <choice credit="1">kW/month</choice>
+
+          <choice>months</choice>
+
+          <choice>months/kW</choice>
+
+        </choiceInput>
+      </answer>
+
+      from month $windStartTime to month $windEndTime.
+
+    </p>
+
+
+  </problem>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="appStartQuarter"
+        from="4" to="6"/>
+
+      <selectFromSequence name="appQuarterDuration"
+        from="3" to="6"/>
+
+      <selectFromSequence name="appStartAmount"
+        from="38000" to="42000"/>
+
+      <selectFromSequence name="appSalesDecrease"
+        from="425" to="1875"/>
+
+      <number name="appEndQuarter">
+        $appStartQuarter+$appQuarterDuration
+      </number>
+
+      <number name="appStartSales"
+        displayDecimals="2"
+        padZeros="true">
+
+        $appStartAmount/100
+
+      </number>
+
+      <number name="appEndSales"
+        displayDecimals="2"
+        padZeros="true">
+
+        ($appStartAmount-$appSalesDecrease)/100
+
+      </number>
+
+      <round name="appAverageRate"
+        numDecimals="3">
+
+        -$appSalesDecrease/(100*$appQuarterDuration)
+
+      </round>
+
+      <round name="appRateMagnitude"
+        numDecimals="3">
+
+        $appSalesDecrease/(100*$appQuarterDuration)
+
+      </round>
+
+    </setup>
+
+    <p>
+      A budgeting app was launched three years ago.
+      In quarter $appStartQuarter after its launch,
+      the app's quarterly sales were
+      $appStartSales thousand dollars.
+      In quarter $appEndQuarter,
+      its quarterly sales were
+      $appEndSales thousand dollars.
+    </p>
+
+    <p>
+      Find the average rate of change from
+      <m>t=$appStartQuarter</m> to
+      <m>t=$appEndQuarter</m> quarters.
+      Round your answer to three decimal places
+      and select the appropriate units.
+    </p>
+
+    <p>
+
+      <answer name="appRateAnswer">
+
+        <label>The average rate of change is</label>
+
+        <description>
+          Include the appropriate positive or negative
+          sign and round to three decimal places.
+        </description>
+
+        $appAverageRate
+
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <shortDescription>
+            Units of the average rate of change
+            of quarterly app sales
+          </shortDescription>
+
+          <choice credit="1">
+            thousands of dollars/quarter
+          </choice>
+
+          <choice>quarters</choice>
+
+          <choice>thousands of dollars</choice>
+
+          <choice>quarters/thousands of dollars</choice>
+
+        </choiceInput>
+      </answer>.
+
+    </p>
+
+    <p>
+      Complete the following sentence to interpret
+      your answer in context.
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>On average, the</label>
+
+          <choice credit="1">quarterly sales</choice>
+
+          <choice>elapsed time</choice>
+
+        </choiceInput>
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>are</label>
+
+          <choice>increasing</choice>
+
+          <choice credit="1">decreasing</choice>
+
+          <choice>remaining constant</choice>
+
+        </choiceInput>
+      </answer>
+
+      <answer>
+
+        <label>at a rate of</label>
+
+        <description>
+          Enter the positive magnitude of the average
+          rate of change. The word decreasing already
+          indicates the direction of change.
+          Round to three decimal places.
+        </description>
+
+        $appRateMagnitude
+
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <shortDescription>
+            Units for the interpretation of the
+            budgeting app's quarterly sales
+          </shortDescription>
+
+          <choice credit="1">
+            thousands of dollars/quarter
+          </choice>
+
+          <choice>quarters</choice>
+
+          <choice>thousands of dollars</choice>
+
+          <choice>quarters/thousands of dollars</choice>
+
+        </choiceInput>
+      </answer>
+
+      from quarter $appStartQuarter
+      to quarter $appEndQuarter.
+
+    </p>
+
+  </problem>
+</problems>
+  <aside>
+
+    <title>Interpreting Average Rate of Change</title>
+
+    <p>
+      When interpreting the average rate of change
+      in a real-world context, identify:
+    </p>
+
+    <ul>
+
+      <li>The quantity that is changing.</li>
+
+      <li>The direction of change.</li>
+
+      <li>The magnitude of the average rate of change.</li>
+
+      <li>The appropriate units.</li>
+
+      <li>The interval over which the change occurs.</li>
+
+    </ul>
+
+    <p>
+      The units of the average rate of change are
+    </p>
+
+    <me>
+      \frac{\text{Units of output}}
+      {\text{Units of input}}
+    </me>
+
+    <p>
+      Average rate of change describes the overall
+      change between two inputs. It does not require
+      the quantity to change at a constant rate
+      throughout the interval.
+    </p>
+
+  </aside>
+</section>
+<section boxed>
+
+  <title>Exploring the Behavior of a Function</title>
+
+  <setup>
+
+    <selectFromSequence name="behaviorH"
+      from="-2" to="2"/>
+
+    <selectFromSequence name="behaviorA"
+      from="1" to="2"/>
+
+    <selectFromSequence name="behaviorWidth"
+      from="3" to="5"/>
+
+    <number name="behaviorX1">
+      $behaviorH-6
+    </number>
+
+    <number name="behaviorX2">
+      $behaviorH-3
+    </number>
+
+    <number name="behaviorX3">
+      $behaviorH-1
+    </number>
+
+    <number name="behaviorX4">
+      $behaviorH+2
+    </number>
+
+    <number name="behaviorX5">
+      $behaviorX4+$behaviorWidth
+    </number>
+
+    <number name="behaviorY1">
+      -4*$behaviorA
+    </number>
+
+    <number name="behaviorY2">
+      2*$behaviorA
+    </number>
+
+    <number name="behaviorY3">
+      2*$behaviorA
+    </number>
+
+    <number name="behaviorY4">
+      -4*$behaviorA
+    </number>
+
+    <number name="behaviorY5">
+      0
+    </number>
+
+    <number name="behaviorZeroOne">
+      $behaviorH-4
+    </number>
+
+    <number name="behaviorZeroTwo">
+      $behaviorH
+    </number>
+
+    <number name="behaviorZeroThree">
+      $behaviorX5
+    </number>
+
+    <math name="behaviorSlopeFour" simplify>
+      4*$behaviorA/$behaviorWidth
+    </math>
+
+  </setup>
+   <introduction>
+    <p>
+      Use the graph to answer the following questions.
+      Write  your answers using interval notation.
+  Type <c>infinity</c> for the infinity symbol and
+  <c>\union</c> for the union symbol when necessary.
+</p>
+</introduction>
+  <p>
+    Drag point T from left to right.
+    Observe the corresponding position of point P
+    on the graph of <m>f</m>.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        name="behaviorGraph"
+        size="small"
+        xMin="-9" xMax="10"
+        yMin="-10" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A continuous piecewise linear graph.
+          The graph rises from $behaviorX1 to $behaviorX2,
+          remains constant from $behaviorX2 to $behaviorX3,
+          falls from $behaviorX3 to $behaviorX4,
+          and rises from $behaviorX4 to $behaviorX5.
+          Moving point T changes the position of point P
+          on the function.
+        </shortDescription>
+
+        <piecewiseFunction
+          name="behaviorFunction"
+          symbolic="false"
+          styleNumber="1">
+
+          <function domain="[$behaviorX1,$behaviorX2]">
+
+            $behaviorA*(2*(x-$behaviorH)+8)
+
+          </function>
+
+          <function domain="($behaviorX2,$behaviorX3]">
+
+            $behaviorY2
+
+          </function>
+
+          <function domain="($behaviorX3,$behaviorX4]">
+
+            -2*$behaviorA*(x-$behaviorH)
+
+          </function>
+
+          <function domain="($behaviorX4,$behaviorX5]">
+
+            $behaviorSlopeFour*(x-$behaviorX5)
+
+          </function>
+
+        </piecewiseFunction>
+
+        <point
+          coords="($behaviorX1,$behaviorY1)"
+          fixed
+          styleNumber="1"/>
+
+        <point
+          coords="($behaviorX5,$behaviorY5)"
+          fixed
+          styleNumber="1"/>
+
+        <lineSegment name="behaviorTrack"
+          endpoints="($behaviorX1,0) ($behaviorX5,0)"
+          draggable="false"
+          hide/>
+
+        <point name="behaviorControl"
+          coords="(-4,0)"
+          draggable="true"
+          styleNumber="3">
+
+          <label>T</label>
+
+          <constrainTo>$behaviorTrack</constrainTo>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point name="behaviorPoint"
+          coords="($behaviorControl.x,
+          $$behaviorFunction($behaviorControl.x))"
+          fixed
+          styleNumber="2">
+
+          <label>P</label>
+
+        </point>
+
+        <lineSegment
+          endpoints="$behaviorControl $behaviorPoint"
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="3"/>
+
+      </graph>
+
+      <p>
+        Current input:
+        <m>x=$behaviorControl.x</m>
+      </p>
+
+      <p>
+        Current output:
+        <m>f(x)=$behaviorPoint.y</m>
+      </p>
+
+      <conditionalContent
+        condition="$behaviorPoint.y > 0">
+
+        <p>
+          The function value is positive:
+          <m>f(x)>0</m>.
+        </p>
+
+      </conditionalContent>
+
+      <conditionalContent
+        condition="$behaviorPoint.y &lt; 0">
+
+        <p>
+          The function value is negative:
+          <m>f(x)&lt;0</m>.
+        </p>
+
+      </conditionalContent>
+
+      <conditionalContent
+        condition="$behaviorPoint.y = 0">
+
+        <p>
+          The function value is zero:
+          <m>f(x)=0</m>.
+        </p>
+
+      </conditionalContent>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Move T from $behaviorX1 to $behaviorX2.
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+
+            <label>
+              As <m>x</m> increases, the function values
+            </label>
+
+            <choice credit="1">increase</choice>
+            <choice>decrease</choice>
+            <choice>remain constant</choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+      <p>
+        Move T from $behaviorX2 to $behaviorX3.
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+
+            <label>
+              As <m>x</m> increases, the function values
+            </label>
+
+            <choice>increase</choice>
+            <choice>decrease</choice>
+            <choice credit="1">remain constant</choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+      <p>
+        Move T from $behaviorX3 to $behaviorX4.
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+
+            <label>
+              As <m>x</m> increases, the function values
+            </label>
+
+            <choice>increase</choice>
+            <choice credit="1">decrease</choice>
+            <choice>remain constant</choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+      <p>
+        Move T from $behaviorX4 to $behaviorX5.
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+
+            <label>
+              As <m>x</m> increases, the function values
+            </label>
+
+            <choice credit="1">increase</choice>
+            <choice>decrease</choice>
+            <choice>remain constant</choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <aside>
+
+    <title>Describing Function Behavior</title>
+
+    <p>
+      A function is increasing on an interval if its
+      outputs increase as its inputs increase.
+    </p>
+
+    <p>
+      A function is decreasing on an interval if its
+      outputs decrease as its inputs increase.
+    </p>
+
+    <p>
+      A function is constant on an interval if its
+      outputs remain unchanged as its inputs increase.
+    </p>
+
+    <p>
+      These descriptions depend on how the function
+      values change, not on whether the function values
+      are positive or negative.
+    </p>
+    <p>
+  Increasing, decreasing, and constant behavior
+  describe how function values change over an
+  interval. By convention, we use open intervals
+  (parentheses) to distinguish intervals of behavior
+  from the boundary points where the behavior may change.
+</p>
+
+  </aside>
+
+    <p>
+      <answer>
+
+        <label>Increasing interval(s):</label>
+        <description>Use the union symbol when more than one interval is required.</description>
+
+        ($behaviorX1,$behaviorX2) U
+        ($behaviorX4,$behaviorX5)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Decreasing interval(s):</label>
+ <description>Use the union symbol when more than one interval is required.</description>
+        ($behaviorX3,$behaviorX4)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Constant interval(s):</label>
+ <description>Use the union symbol when more than one interval is required.</description>
+        ($behaviorX2,$behaviorX3)
+
+      </answer>
+    </p>
+    <p>
+      Return to the graph and move point T throughout
+      the domain of f.
+    </p>
+
+    <p>
+      Observe where point P lies above the  <m>x</m>-axis,
+      below the  <m>x</m>-axis, or on the  <m>x</m>-axis.
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>
+          At which <m>x</m>-values is <m>f(x)=0</m>?
+        </label>
+
+        <description>
+          Enter all  <m>x</m>-values separated by commas.
+          Do not enter ordered pairs.
+        </description>
+
+        $behaviorZeroOne,
+        $behaviorZeroTwo,
+        $behaviorZeroThree
+
+      </answer>
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label><m>x</m>-intercepts of  <m>f</m>:</label>
+
+        <description>
+          Enter the intercepts as ordered pairs
+          separated by commas.
+          Example: (-2,0),(3,0).
+        </description>
+
+        ($behaviorZeroOne,0),
+        ($behaviorZeroTwo,0),
+        ($behaviorZeroThree,0)
+
+      </answer>
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>
+            When the graph lies above the  <m>x</m>-axis,
+            the function values are
+          </label>
+
+          <choice credit="1">positive</choice>
+          <choice>negative</choice>
+          <choice>zero</choice>
+
+        </choiceInput>
+      </answer>.
+
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>
+            When the graph lies below the  <m>x</m>-axis,
+            the function values are
+          </label>
+
+          <choice>positive</choice>
+          <choice credit="1">negative</choice>
+          <choice>zero</choice>
+
+        </choiceInput>
+      </answer>.
+
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>
+            When the graph intersects the  <m>x</m>-axis,
+            the function value is
+          </label>
+
+          <choice>positive</choice>
+          <choice>negative</choice>
+          <choice credit="1">zero</choice>
+
+        </choiceInput>
+      </answer>.
+
+    </p>
+
+  <aside>
+
+    <title>Sign of a Function</title>
+
+    <p>
+      A function is positive at inputs where
+      <m>f(x)>0</m>.
+      Its graph lies above the  <m>x</m>-axis.
+    </p>
+
+    <p>
+      A function is negative at inputs where
+      <m>f(x)&lt;0</m>.
+      Its graph lies below the  <m>x</m>-axis.
+    </p>
+
+    <p>
+      A zero of a function is an input for which
+      <m>f(x)=0</m>.
+      The corresponding point on the graph is an
+      <m>x</m>-intercept.
+    </p>
+
+    <p>
+      The sign of a function describes the location
+      of its graph relative to the  <m>x</m>-axis.
+      Increasing and decreasing behavior describes
+      how its outputs change as the inputs increase.
+    </p>
+
+  </aside>
+
+    <p>
+      <answer>
+
+        <label>
+          Positive interval(s), where <m>f(x)>0</m>:
+        </label>
+
+        ($behaviorZeroOne,$behaviorZeroTwo)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Negative interval(s), where <m>f(x)&lt;0</m>:
+        </label>
+
+        [$behaviorX1,$behaviorZeroOne) union
+        ($behaviorZeroTwo,$behaviorZeroThree)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Where is  <m>f</m> increasing and positive?
+        </label>
+
+        ($behaviorZeroOne,$behaviorX2)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Where is  <m>f</m> increasing and negative?
+        </label>
+
+        ($behaviorX1,$behaviorZeroOne) union
+        ($behaviorX4,$behaviorX5)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Where is <m>f</m> decreasing and positive?
+        </label>
+
+        ($behaviorX3,$behaviorZeroTwo)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Where is  <m>f</m> decreasing and negative?
+        </label>
+
+        ($behaviorZeroTwo,$behaviorX4)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Where is  <m>f</m> constant and positive?
+        </label>
+
+        ($behaviorX2,$behaviorX3)
+
+      </answer>
+    </p>
+
+</section>
+<section boxed>
+
+  <title>Exploring Local and Absolute Extrema</title>
+  <p>
+      Use the graph to answer the following questions.
+      Write  your answers using interval notation.
+  Type <c>infinity</c> for the infinity symbol and
+  <c>\union</c> for the union symbol when necessary.
+</p>
+
+  <setup>
+
+    <selectFromSequence name="extX1"
+      from="-7" to="-6"/>
+
+    <selectFromSequence name="extX2"
+      from="-5" to="-3"/>
+
+    <selectFromSequence name="extX3"
+      from="-2" to="0"/>
+
+    <selectFromSequence name="extX4"
+      from="1" to="2"/>
+
+    <selectFromSequence name="extX5"
+      from="3" to="4"/>
+
+    <selectFromSequence name="extX6"
+      from="5" to="7"/>
+
+    <selectFromSequence name="extY1"
+      from="-6" to="-5"/>
+
+    <selectFromSequence name="extY2"
+      from="2" to="3"/>
+
+    <selectFromSequence name="extY3"
+      from="-3" to="-1"/>
+
+    <selectFromSequence name="extY4"
+      from="4" to="5"/>
+
+    <selectFromSequence name="extY5"
+      from="0" to="1"/>
+
+    <selectFromSequence name="extY6"
+      from="6" to="7"/>
+
+  </setup>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-8" xMax="8"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A continuous piecewise linear function connecting
+          the points
+          ($extX1,$extY1),
+          ($extX2,$extY2),
+          ($extX3,$extY3),
+          ($extX4,$extY4),
+          ($extX5,$extY5), and
+          ($extX6,$extY6).
+          Both endpoints are included.
+        </shortDescription>
+
+        <polyline
+          vertices="
+            ($extX1,$extY1)
+            ($extX2,$extY2)
+            ($extX3,$extY3)
+            ($extX4,$extY4)
+            ($extX5,$extY5)
+            ($extX6,$extY6)"
+          draggable="false"
+          styleNumber="1"/>
+
+        <point
+          coords="($extX1,$extY1)"
+          fixed
+          styleNumber="1"/>
+
+        <point
+          coords="($extX6,$extY6)"
+          fixed
+          styleNumber="1"/>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Identify the interior <m>x</m>-values where the function
+        changes from increasing to decreasing.
+      </p>
+
+      <p>
+        <answer unorderedCompare>
+
+          <label><m>x</m>-values:</label>
+
+          <description>
+            Enter all x-values separated by commas.
+          </description>
+
+          $extX2,$extX4
+
+        </answer>
+      </p>
+
+      <p>
+        Identify the interior <m>x</m>-values where the function
+        changes from decreasing to increasing.
+      </p>
+
+      <p>
+        <answer unorderedCompare>
+
+          <label><m>x</m>-values:</label>
+
+          <description>
+            Enter all x-values separated by commas.
+          </description>
+
+          $extX3,$extX5
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>Highest output on the entire graph:</label>
+
+          $extY6
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>Lowest output on the entire graph:</label>
+
+          $extY1
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <aside>
+
+    <title>Local and Absolute Extrema</title>
+
+    <p>
+      A local maximum is a function value that is greater
+      than or equal to nearby function values.
+    </p>
+
+    <p>
+      A local minimum is a function value that is less
+      than or equal to nearby function values.
+    </p>
+
+    <p>
+      An absolute maximum is the greatest function value
+      over the entire domain.
+    </p>
+
+    <p>
+      An absolute minimum is the least function value
+      over the entire domain.
+    </p>
+
+    <p>
+      The maximum or minimum value is a y-value.
+      The location where it occurs is an <m>x</m>-value.
+    </p>
+
+    <p>
+      For this activity, report interior local extrema
+      separately from endpoint extrema.
+    </p>
+
+  </aside>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Local maximum value(s):</label>
+
+        <description>
+          Enter the y-values separated by commas.
+        </description>
+
+        $extY2,$extY4
+
+      </answer>
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Local minimum value(s):</label>
+
+        <description>
+          Enter the y-values separated by commas.
+        </description>
+
+        $extY3,$extY5
+
+      </answer>
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Local maximum point(s):</label>
+
+        <description>
+          Enter ordered pairs separated by commas.
+          Example: (1,2),(3,4).
+        </description>
+
+        ($extX2,$extY2),($extX4,$extY4)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Local minimum point(s):</label>
+
+        <description>
+          Enter ordered pairs separated by commas.
+          Example: (1,2),(3,4).
+        </description>
+
+        ($extX3,$extY3),($extX5,$extY5)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Absolute maximum value:</label>
+
+        $extY6
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          <m>x</m>-value where the absolute maximum occurs:
+        </label>
+
+        $extX6
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Absolute minimum value:</label>
+
+        $extY1
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          <m>x</m>-value where the absolute minimum occurs:
+        </label>
+
+        $extX1
+
+      </answer>
+    </p>
+
+</section>
+  <problems boxed><title>Final Check Up.</title>
+
+    <introduction>
+    <p>
+      Use the graph to answer the following questions.
+      Write  your answers using interval notation.
+  Type <c>infinity</c> for the infinity symbol and
+  <c>\union</c> for the union symbol when necessary.
+</p>
+</introduction>
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="pracH"
+        from="-2" to="2"/>
+
+      <selectFromSequence name="pracK"
+        from="-2" to="2"/>
+
+      <number name="pracX1">-6+$pracH</number>
+      <number name="pracX2">-4+$pracH</number>
+      <number name="pracX3">-1+$pracH</number>
+      <number name="pracX4">1+$pracH</number>
+      <number name="pracX5">3+$pracH</number>
+      <number name="pracX6">6+$pracH</number>
+
+      <number name="pracY1">1+$pracK</number>
+      <number name="pracY2">6+$pracK</number>
+      <number name="pracY3">-3+$pracK</number>
+      <number name="pracY4">3+$pracK</number>
+      <number name="pracY5">0+$pracK</number>
+      <number name="pracY6">-5+$pracK</number>
+
+      <math name="pracRateOne" simplify>
+        ($pracY2-$pracY1)/($pracX2-$pracX1)
+      </math>
+
+      <math name="pracRateTwo" simplify>
+        ($pracY3-$pracY2)/($pracX3-$pracX2)
+      </math>
+
+      <math name="pracTotalRate" simplify>
+        ($pracY6-$pracY1)/($pracX6-$pracX1)
+      </math>
+
+    </setup>
+    
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-9" xMax="9"
+          yMin="-8" yMax="9"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A continuous piecewise linear function
+            connecting the points
+            ($pracX1,$pracY1),
+            ($pracX2,$pracY2),
+            ($pracX3,$pracY3),
+            ($pracX4,$pracY4),
+            ($pracX5,$pracY5), and
+            ($pracX6,$pracY6).
+            Both endpoints are included.
+          </shortDescription>
+
+          <polyline
+            vertices="
+              ($pracX1,$pracY1)
+              ($pracX2,$pracY2)
+              ($pracX3,$pracY3)
+              ($pracX4,$pracY4)
+              ($pracX5,$pracY5)
+              ($pracX6,$pracY6)"
+            draggable="false"
+            styleNumber="1"/>
+
+          <point
+            coords="($pracX1,$pracY1)"
+            fixed
+            styleNumber="1"/>
+
+          <point
+            coords="($pracX6,$pracY6)"
+            fixed
+            styleNumber="1"/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          <answer>
+            <label>Domain of  <m>f</m>:</label>
+            [$pracX1,$pracX6]
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Range of  <m>f</m>:</label>
+            [$pracY6,$pracY2]
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Increasing interval(s):</label>
+
+            ($pracX1,$pracX2) union
+            ($pracX3,$pracX4)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Decreasing interval(s):</label>
+
+            ($pracX2,$pracX3) union
+            ($pracX4,$pracX6)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer unorderedCompare>
+
+            <label>Local maximum point(s):</label>
+
+            <description>
+              Enter ordered pairs separated by commas.
+            </description>
+
+            ($pracX2,$pracY2),($pracX4,$pracY4)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label>Local minimum point:</label>
+
+            <description>
+              Enter the point as an ordered pair.
+            </description>
+
+            ($pracX3,$pracY3)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Absolute maximum value:</label>
+            $pracY2
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Absolute minimum value:</label>
+            $pracY6
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Determine the average rate of change over
+      each of the following intervals.
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Over <m>[$pracX1,$pracX2]</m>:
+        </label>
+
+        $pracRateOne
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Over <m>[$pracX2,$pracX3]</m>:
+        </label>
+
+        $pracRateTwo
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Over <m>[$pracX1,$pracX6]</m>:
+        </label>
+
+        $pracTotalRate
+
+      </answer>
+    </p>
+
+  </problem>
+
+ <problem>
+
+  <setup>
+
+    <selectFromSequence name="twoArrowMaxX"
+      from="-3" to="-1"/>
+
+    <selectFromSequence name="twoArrowMaxY"
+      from="2" to="4"/>
+
+    <selectFromSequence name="twoArrowMinX"
+      from="1" to="3"/>
+
+    <selectFromSequence name="twoArrowMinY"
+      from="-3" to="-1"/>
+
+    <math name="twoArrowParameter">
+      (x-$twoArrowMaxX)/($twoArrowMinX-$twoArrowMaxX)
+    </math>
+
+    <math name="twoArrowFormula">
+      $twoArrowMaxY+
+      ($twoArrowMinY-$twoArrowMaxY)*
+      (3*($twoArrowParameter)^2-2*($twoArrowParameter)^3)
+    </math>
+
+  </setup>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A smooth cubic function that extends
+          downward without bound toward the left.
+          The curve rises to
+          ($twoArrowMaxX,$twoArrowMaxY),
+          falls to
+          ($twoArrowMinX,$twoArrowMinY),
+          and then rises without bound toward the right.
+          The function continues beyond both boundaries
+          of the graphing window.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $twoArrowFormula
+
+        </function>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        <answer>
+
+          <label>Relative maximum point:</label>
+
+          <description>
+            Enter the point as an ordered pair (x,y).
+          </description>
+
+          ($twoArrowMaxX,$twoArrowMaxY)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>Relative minimum point:</label>
+
+          <description>
+            Enter the point as an ordered pair (x,y).
+          </description>
+
+          ($twoArrowMinX,$twoArrowMinY)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer type="text">
+
+          <label>Absolute maximum value:</label>
+
+          <description>
+            Enter the y-value or DNE if an
+            absolute maximum does not exist.
+          </description>
+
+          DNE
+
+        </answer>
+      </p>
+
+      <p>
+        <answer type="text">
+
+          <label>Absolute minimum value:</label>
+
+          <description>
+            Enter the y-value or DNE if an
+            absolute minimum does not exist.
+          </description>
+
+          DNE
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+
+<problem>
+
+  <setup>
+
+    <selectFromSequence name="oneArrowStartX"
+      from="-6" to="-5"/>
+
+    <selectFromSequence name="oneArrowStartY"
+      from="1" to="2"/>
+
+    <selectFromSequence name="oneArrowMaxX"
+      from="-3" to="-1"/>
+
+    <selectFromSequence name="oneArrowMaxY"
+      from="4" to="5"/>
+
+    <selectFromSequence name="oneArrowMinX"
+      from="1" to="2"/>
+
+    <selectFromSequence name="oneArrowMinY"
+      from="-3" to="-1"/>
+
+    <math name="oneArrowLeftFormula">
+
+      $oneArrowMaxY-
+      ($oneArrowMaxY-$oneArrowStartY)*
+      ((x-$oneArrowMaxX)/
+      ($oneArrowStartX-$oneArrowMaxX))^2
+
+    </math>
+
+    <math name="oneArrowParameter">
+
+      (x-$oneArrowMaxX)/
+      ($oneArrowMinX-$oneArrowMaxX)
+
+    </math>
+
+    <math name="oneArrowMiddleFormula">
+
+      $oneArrowMaxY+
+      ($oneArrowMinY-$oneArrowMaxY)*
+      (3*($oneArrowParameter)^2-
+      2*($oneArrowParameter)^3)
+
+    </math>
+
+    <math name="oneArrowRightFormula">
+
+      (x-$oneArrowMinX)^2/2+$oneArrowMinY
+
+    </math>
+
+  </setup>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A continuous curved piecewise function
+          beginning at the closed endpoint
+          ($oneArrowStartX,$oneArrowStartY).
+          The curve rises smoothly to
+          ($oneArrowMaxX,$oneArrowMaxY),
+          falls smoothly to
+          ($oneArrowMinX,$oneArrowMinY),
+          and then curves upward without bound.
+          The function continues beyond the
+          graphing window toward the right.
+        </shortDescription>
+
+        <piecewiseFunction
+          symbolic="false"
+          styleNumber="1">
+
+          <function
+            domain="[$oneArrowStartX,$oneArrowMaxX]">
+
+            $oneArrowLeftFormula
+
+          </function>
+
+          <function
+            domain="($oneArrowMaxX,$oneArrowMinX]">
+
+            $oneArrowMiddleFormula
+
+          </function>
+
+          <function
+            domain="($oneArrowMinX,infinity)">
+
+            $oneArrowRightFormula
+
+          </function>
+
+        </piecewiseFunction>
+
+        <point
+          coords="($oneArrowStartX,$oneArrowStartY)"
+          fixed
+          styleNumber="1"/>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        <answer>
+
+          <label>Relative maximum point:</label>
+
+          <description>
+            Enter the point as an ordered pair (x,y).
+          </description>
+
+          ($oneArrowMaxX,$oneArrowMaxY)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>Relative minimum point:</label>
+
+          <description>
+            Enter the point as an ordered pair (x,y).
+          </description>
+
+          ($oneArrowMinX,$oneArrowMinY)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer type="text">
+
+          <label>Absolute maximum value:</label>
+
+          <description>
+            Enter the y-value or DNE if an
+            absolute maximum does not exist.
+          </description>
+
+          DNE
+
+        </answer>
+      </p>
+
+      <p>
+        <answer type="text">
+
+          <label>Absolute minimum value:</label>
+
+          <description>
+            Enter the y-value or DNE if an
+            absolute minimum does not exist.
+          </description>
+
+          <text>$oneArrowMinY</text>
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+</problems>
+  </document>
