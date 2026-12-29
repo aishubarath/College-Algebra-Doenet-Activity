@@ -1,0 +1,1782 @@
+<document>
+  <stylePalette palette="okabeIto" />
+<title>Exploring Absolute Value</title>
+
+<setup>
+
+  <selectFromSequence name="a" from="2" to="3"/>
+
+  <selectFromSequence name="h" from="1" to="3"/>
+
+  <selectFromSequence name="b" from="2" to="4"/>
+
+  <math name="k" simplify="full">-$b</math>
+
+  <math name="leftSlope" simplify="full">-$a</math>
+
+  <math name="leftRoot" simplify="full">
+    $h-$b/$a
+  </math>
+
+  <math name="rightRoot" simplify="full">
+    $h+$b/$a
+  </math>
+
+  <math name="yIntercept" simplify="full">
+    $a*$h-$b
+  </math>
+
+</setup>
+<section boxed><title>Learning Target</title>
+<p>
+  I can graph and analyze absolute
+  value functions and use their structure to solve
+  absolute value equations.
+</p>
+</section>
+<section>
+  <title>Introduction</title>
+
+  <p>
+    Absolute value represents the distance of a real
+    number from zero. More generally, the expression
+    <m>|x-h|</m> represents the distance between
+    <m>x</m> and <m>h</m> on the number line.
+  </p>
+
+  <p>
+    Absolute value functions are connected to linear functions, piecewise-defined functions, and transformations of functions. Although their graphs are not straight lines, they consist of two linear branches that meet at a common point.
+  </p>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+  </ul>
+
+</aside>
+
+</section>
+
+
+<section boxed>
+  <title>Exploring the Parent Function</title>
+
+  <p>
+    Consider the absolute value parent function  <m>f(x)=|x|</m>.
+  </p>
+
+  <p>
+    Drag point P along the graph. Observe how the
+    output changes as the input moves from negative
+    values to positive values.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-6" xMax="6"
+        yMin="-2" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The absolute value parent function has
+          two straight branches meeting at the
+          origin. Point P can move along the graph.
+        </shortDescription>
+
+        <function
+          name="parentFunction"
+          styleNumber="1">
+
+          abs(x)
+
+        </function>
+
+        <point
+  name="parentPoint"
+  coords="(-3,3)"
+  styleNumber="2">
+
+  <label>P</label>
+
+  <constrainTo>$parentFunction</constrainTo>
+
+</point>
+
+<lineSegment
+  endpoints="($parentPoint.x,0) $parentPoint"
+  styleNumber="2"
+  lineStyle="dashed"
+  draggable="false"/>
+
+<lineSegment
+  endpoints="(0,$parentPoint.y) $parentPoint"
+  styleNumber="2"
+  lineStyle="dashed"
+  draggable="false"/>
+
+</graph>
+
+<p>
+  Current input:
+  <m>x=$parentPoint.x</m>
+</p>
+
+<p>
+  Current output:
+  <m>f(x)=$parentPoint.y</m>
+</p>
+
+<p>
+  Current ordered pair:
+  <m>$parentPoint</m>
+</p>
+    </stack>
+
+    <stack>
+
+      <p>Characteristics of the Parent Function</p>
+
+      <p>
+        <answer name="parentVertex">
+          <label>Vertex:</label>
+          (0,0)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentDomain">
+          <label>Domain:</label>
+          (-infinity,infinity)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentRange">
+          <label>Range:</label>
+          [0,infinity)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentIncreasing">
+          <label>Increasing interval:</label>
+          (0,infinity)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentDecreasing">
+          <label>Decreasing interval:</label>
+          (-infinity,0)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentMinimum">
+          <label>Minimum value:</label>
+          0
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentXIntercept">
+          <label><m>x</m>-intercept:</label>
+          (0,0)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="parentYIntercept">
+          <label><m>y</m>-intercept:</label>
+          (0,0)
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <problem boxed>
+
+    <title>Connecting Absolute Value to Linear Functions</title>
+
+    <p>
+      Recall that the slope of a linear function
+      represents its constant rate of change.
+    </p>
+
+    <p>
+      Observe the two branches of the absolute
+      value parent function.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-6" xMax="6"
+          yMin="-2" yMax="7"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An absolute value graph with
+            points on each linear branch for
+            investigating their slopes.
+          </shortDescription>
+
+          <function styleNumber="1">
+            abs(x)
+          </function>
+
+          <point coords="(-4,4)" fixed="true">
+            <label>A</label>
+          </point>
+
+          <point coords="(-2,2)" fixed="true">
+            <label>B</label>
+          </point>
+
+          <point coords="(2,2)" fixed="true">
+            <label>C</label>
+          </point>
+
+          <point coords="(4,4)" fixed="true">
+            <label>D</label>
+          </point>
+
+          <point coords="(0,0)" fixed="true">
+            <label>V</label>
+          </point>
+
+        </graph>
+
+      </stack>
+
+
+      <stack>
+
+        <p>
+          Calculate the slope between A and B.
+        </p>
+
+        <p>
+          <answer name="parentLeftSlope">
+            <label>Slope:</label>
+            -1
+          </answer>
+        </p>
+
+        <p>
+          Calculate the slope between C and D.
+        </p>
+
+        <p>
+          <answer name="parentRightSlope">
+            <label>Slope:</label>
+            1
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+
+    <conditionalContent
+      condition="$parentLeftSlope.creditAchieved = 1
+      and $parentRightSlope.creditAchieved = 1">
+
+      <p>
+        Each branch has a constant rate of change,
+        but the two branches have different
+        slopes.
+      </p>
+
+      <p>
+        Determine the linear rule that represents
+        each branch of the function.
+      </p>
+
+      <p>
+        <answer
+          name="negativeRule"
+          symbolicEquality>
+
+          <label>
+            For <m>x&lt;0</m>, <m>f(x)=</m>
+          </label>
+
+          -x
+
+        </answer>
+      </p>
+
+      <p>
+        <answer
+          name="positiveRule"
+          symbolicEquality>
+
+          <label>
+            For <m>x\geq0</m>, <m>f(x)=</m>
+          </label>
+
+          x
+
+        </answer>
+      </p>
+
+
+      <conditionalContent
+        condition="$negativeRule.creditAchieved = 1
+        and $positiveRule.creditAchieved = 1">
+
+        <aside>
+
+          <title>A Piecewise Representation</title>
+
+          <p>
+            The absolute value parent function
+            can be expressed as a piecewise-defined
+            function.
+          </p>
+
+          <me>
+            f(x)=|x|=
+            \begin{cases}
+              -x, &amp; x&lt;0\\
+              x, &amp; x\geq0
+            \end{cases}
+          </me>
+
+          <p>
+            The graph is not a single linear
+            function. Instead, two linear rules
+            apply on different intervals and
+            meet at the vertex.
+          </p>
+
+        </aside>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+
+
+</section>
+
+<setup>
+
+  <!-- Investigation 1 -->
+
+  <selectFromSequence name="stretchG" from="2" to="3"/>
+
+  <selectFromSequence name="shiftG" from="1" to="3"/>
+
+  <selectFromSequence name="downG" from="2" to="4"/>
+
+  <math name="vertexYG" simplify="full">
+    -$downG
+  </math>
+
+  <math name="slopeLeftG" simplify="full">
+    -$stretchG
+  </math>
+
+  <math name="rootOneG" simplify="full">
+    $shiftG-$downG/$stretchG
+  </math>
+
+  <math name="rootTwoG" simplify="full">
+    $shiftG+$downG/$stretchG
+  </math>
+
+  <math name="interceptYG" simplify="full">
+    $stretchG*$shiftG-$downG
+  </math>
+
+  <math name="labelXG" simplify="full">
+    $shiftG+2.5
+  </math>
+
+  <math name="labelYG" simplify="full">
+    2*$stretchG-$downG
+  </math>
+
+
+  <!-- Investigation 2 -->
+
+  <selectFromSequence name="shiftQ" from="1" to="3"/>
+
+  <selectFromSequence name="upQ" from="3" to="4"/>
+
+  <math name="vertexXQ" simplify="full">
+    -$shiftQ
+  </math>
+
+  <math name="rootOneQ" simplify="full">
+    -$shiftQ-$upQ
+  </math>
+
+  <math name="rootTwoQ" simplify="full">
+    -$shiftQ+$upQ
+  </math>
+
+  <math name="interceptYQ" simplify="full">
+    $upQ-$shiftQ
+  </math>
+
+  <math name="labelYQ" simplify="full">
+    3+$shiftQ-$upQ
+  </math>
+
+</setup>
+<section>
+  <title>Transformations and Their Effects</title>
+
+  <p>
+    Recall that transformations change the position,
+    orientation, or shape of a parent function.
+    Investigate how these changes affect the
+    characteristics of absolute value functions.
+  </p>
+
+
+  <problem boxed>
+
+  <title>Investigation 1: Stretching and Translating</title>
+
+  <me>f(x)=|x|</me>
+
+  <me>g(x)=$stretchG|x-$shiftG|-$downG</me>
+
+  <p>
+    Compare the parent function <m>f</m> with the
+    transformed function <m>g</m>. Describe the
+    transformations and determine the characteristics
+    of the transformed function <m>g</m>.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-5" xMax="7"
+        yMin="-6" yMax="10"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The parent absolute value function and
+          a vertically stretched and translated
+          absolute value function on the same
+          coordinate plane. Both open upward.
+        </shortDescription>
+
+        <function styleNumber="1">
+          abs(x)
+        </function>
+
+        <function styleNumber="2">
+          $stretchG*abs(x-$shiftG)-$downG
+        </function>
+
+        <latex
+          anchor="(-4,3.3)"
+          fixed="true">
+          f(x)
+        </latex>
+
+        <latex
+          anchor="($labelXG,$labelYG)"
+          fixed="true">
+          g(x)
+        </latex>
+
+      </graph>
+
+      <p>
+        Complete the following description
+        of the transformations.
+      </p>
+
+      <p>
+        <answer name="absGHorizontalDirection">
+          <choiceInput inline>
+            <label>The graph of f is shifted</label>
+            <choice>left</choice>
+            <choice credit="1">right</choice>
+          </choiceInput>
+        </answer>
+
+       <answer name="absGHorizontalDistance">
+          <label>by</label>
+          $shiftG
+        </answer> units.
+      </p>
+
+      <p>
+        <answer name="absGVerticalScaleType">
+          <choiceInput inline>
+            <label>The graph is vertically</label>
+            <choice credit="1">stretched</choice>
+            <choice>compressed</choice>
+          </choiceInput>
+        </answer>
+
+        <answer name="absGScaleFactor">
+          <label>by a factor of </label>
+          $stretchG
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="absGVerticalDirection">
+          <choiceInput inline>
+            <label>Finally, the graph is shifted</label>
+            <choice>up</choice>
+            <choice credit="1">down</choice>
+          </choiceInput>
+        </answer>
+
+        <answer name="absGVerticalDistance">
+          <label>by </label>
+          $downG
+        </answer> units.
+      </p>
+
+    </stack>
+
+
+    <stack>
+
+      <p>
+        <answer name="absGVertex">
+          <label>Vertex:</label>
+          ($shiftG,$vertexYG)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absGDomain">
+          <label>Domain:</label>
+          (-infinity,infinity)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absGRange">
+          <label>Range:</label>
+          [$vertexYG,infinity)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absGAxisOfSymmetry">
+          <label>
+            The axis of symmetry is <m>x=</m>
+          </label>
+          $shiftG
+        </answer>.
+      </p>
+
+      <p>
+       <answer name="absGExtremumType">
+          <choiceInput inline>
+            <label>The function has a</label>
+            <choice>maximum</choice>
+            <choice credit="1">minimum</choice>
+          </choiceInput>
+        </answer>
+
+        <answer name="absGExtremumValue">
+          <label>value of </label>
+          $vertexYG
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="absGIncreasing">
+          <label>Increasing interval:</label>
+          ($shiftG,infinity)
+        </answer>
+      </p>
+
+      <p>
+       <answer name="absGDecreasing">
+          <label>Decreasing interval:</label>
+          (-infinity,$shiftG)
+        </answer>
+      </p>
+
+      <p>
+         <answer name="absGLeftSlope">
+          <label>Left branch slope:</label>
+          $slopeLeftG
+        </answer>
+      </p>
+
+      <p>
+       <answer name="absGRightSlope">
+          <label>Right branch slope:</label>
+          $stretchG
+        </answer>
+      </p>
+
+      <p>
+        <answer unorderedCompare name="absGXIntercepts">
+          <label><m>x</m>-intercepts:</label>
+          <description>
+    Enter all <m>x</m>-intercepts as ordered pairs in the
+    form (x,y). Separate multiple ordered pairs
+    with commas.
+  </description>
+          ($rootOneG,0),($rootTwoG,0)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absGYIntercept">
+          <label><m>y</m>-intercept:</label>
+          <description>
+    Enter the <m>y</m>-intercept as an ordered pair in the
+    form (x,y). 
+  </description>
+          (0,$interceptYG)
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+
+  <problem boxed>
+
+  <title>Investigation 2: Reflecting and Translating</title>
+
+  <me>f(x)=|x|</me>
+
+  <me>q(x)=-|x+$shiftQ|+$upQ</me>
+
+  <p>
+    Compare the parent function <m>f</m> with the
+    transformed function <m>q</m>. Describe the
+    transformations and determine the characteristics
+    of the transformed function <m>q</m>.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The parent absolute value function
+          opens upward. The transformed absolute
+          value function opens downward and
+          has vertex at(h,k)
+        </shortDescription>
+
+        <function styleNumber="1">
+          abs(x)
+        </function>
+
+        <function styleNumber="2">
+          -abs(x+$shiftQ)+$upQ
+        </function>
+
+        <latex
+          anchor="(5,5.7)"
+          fixed="true">
+          f(x)
+        </latex>
+
+        <latex
+          anchor="(4,-$labelYQ-1)"
+          fixed="true">
+          q(x)
+        </latex>
+
+      </graph>
+
+      <p>
+        Complete the description of the
+        transformations.
+      </p>
+
+      <p>
+         <answer name="absQHorizontalDirection">
+          <choiceInput inline>
+            <label>The graph of f is shifted</label>
+            <choice credit="1">left</choice>
+            <choice>right</choice>
+          </choiceInput>
+        </answer>
+
+        <answer name="absQHorizontalDistance">
+          <label>by</label>
+          $shiftQ
+        </answer> units.
+      </p>
+
+      <p>
+        <answer name="absQReflectionAxis">
+          <choiceInput inline>
+            <label>The graph is reflected across the</label>
+            <choice credit="1"><m>x</m>-axis</choice>
+            <choice><m>y</m>-axis</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+         <answer name="absQVerticalDirection">
+          <choiceInput inline>
+            <label>Finally, the graph is shifted</label>
+            <choice credit="1">up</choice>
+            <choice>down</choice>
+          </choiceInput>
+        </answer>
+
+        <answer name="absQVerticalDistance">
+          <label>by </label>
+          $upQ
+        </answer> units.
+      </p>
+
+      <p>
+        <answer name="absQOpeningDirection">
+          <choiceInput inline>
+            <label>The transformed graph now opens</label>
+            <choice>upward</choice>
+            <choice credit="1">downward</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+    </stack>
+
+
+    <stack>
+
+      <p>
+        <answer name="absQVertex">
+          <label>Vertex:</label>
+          ($vertexXQ,$upQ)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absQDomain">
+          <label>Domain:</label>
+          (-infinity,infinity)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absQRange">
+          <label>Range:</label>
+          (-infinity,$upQ]
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absQAxisOfSymmetry">
+          <label>
+            The axis of symmetry is <m>x=</m>
+          </label>
+          $vertexXQ
+        </answer>.
+      </p>
+
+      <p>
+         <answer name="absQExtremumType">
+          <choiceInput inline>
+            <label>The function has a</label>
+            <choice credit="1">maximum</choice>
+            <choice>minimum</choice>
+          </choiceInput>
+        </answer>
+
+         <answer name="absQExtremumValue">
+          <label>value of </label>
+          $upQ
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="absQIncreasing">
+          <label>Increasing interval:</label>
+          (-infinity,$vertexXQ)
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absQDecreasing">
+          <label>Decreasing interval:</label>
+          ($vertexXQ,infinity)
+        </answer>
+      </p>
+
+      <p>
+       <answer name="absQLeftSlope">
+          <label>Left branch slope:</label>
+          1
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absQRightSlope">
+          <label>Right branch slope:</label>
+          -1
+        </answer>
+      </p>
+
+      <p>
+        <answer unorderedCompare name="absQXIntercepts">
+          <label><m>x</m>-intercepts:</label>
+          <description>
+    Enter all <m>x</m>-intercepts as ordered pairs in the
+    form (x,y). Separate multiple ordered pairs
+    with commas.
+  </description>
+          ($rootOneQ,0),($rootTwoQ,0)
+        </answer>
+      </p>
+
+      <p>
+         <answer name="absQYIntercept">
+          <label><m>y</m>-intercept:</label>
+          <description>
+    Enter the <m>y</m>-intercept as an ordered pair in the
+    form (x,y). 
+  </description>
+          (0,$interceptYQ)
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+
+  <problem boxed>
+
+    <title>Generalizing Your Observations</title>
+
+    <p>
+      Consider the general absolute value function
+    </p>
+
+    <me>F(x)=a|x-h|+k</me>
+
+    <p>
+      Assume <m>a\ne0</m>.
+      Use your observations from both investigations
+      to complete the following statements.
+    </p>
+
+    <p>
+      <answer symbolicEquality><label>The vertex of the function is located at</label>(h,k)</answer>,
+      <answer symbolicEquality><label>and its axis of symmetry is the vertical
+      line <m>x=</m></label>h</answer>.
+    </p>
+    <p>
+      <answer name="absGeneralPositiveOpening">
+        <choiceInput inline>
+          <label>When <m>a&gt;0</m>, the graph opens</label>
+          <choice credit="1">upward</choice>
+          <choice>downward</choice>
+        </choiceInput>
+      </answer>
+
+      <answer name="absGeneralPositiveExtremumType">
+        <choiceInput inline>
+          <label> and has a</label>
+          <choice>maximum</choice>
+          <choice credit="1">minimum</choice>
+        </choiceInput>
+      </answer>
+       <answer symbolicEquality name="absGeneralPositiveExtremumValue"><label>value of</label>k</answer>.
+    </p>
+    <p>
+      <answer name="absGeneralNegativeOpening">
+        <choiceInput inline>
+          <label> When <m>a&lt;0</m>, the graph opens</label>
+          <choice>upward</choice>
+          <choice credit="1">downward</choice>
+        </choiceInput>
+      </answer>
+
+     <answer name="absGeneralNegativeExtremumType">
+        <choiceInput inline>
+          <label>and has a</label>
+          <choice credit="1">maximum</choice>
+          <choice>minimum</choice>
+        </choiceInput>
+      </answer>
+       <answer symbolicEquality name="absGeneralNegativeExtremumValue"><label>value of</label>k</answer>.
+    </p>
+
+    <p>
+      <answer symbolicEquality name="absGeneralLeftSlope"><label>The slope of the left branch is</label>-a</answer>,
+
+      <answer symbolicEquality name="absGeneralRightSlope"><label> while the slope of the right branch is</label>a</answer>.
+    </p>
+    <p>
+      <answer name="absGeneralDomain"><label>The domain of the absolute value function
+      is </label>(-infinity,infinity)</answer>,
+      regardless of the transformations.
+    </p>
+
+    <p>
+      
+      <answer symbolicEquality name="absGeneralPositiveRange"><label>When <m>a&gt;0</m>, the range is</label>[k,infinity)</answer>.
+    </p>
+
+    <p>
+      <answer symbolicEquality name="absGeneralNegativeRange"><label> When <m>a&lt;0</m>, the range is</label>(-infinity,k]</answer>.
+    </p>
+
+    <p>
+       <answer name="absGeneralScaleEffect">
+        <choiceInput inline>
+           <label> As the magnitude of a increases, the graph
+      becomes</label>
+          <choice credit="1">narrower</choice>
+          <choice>wider</choice>
+        </choiceInput>
+      </answer>.
+
+    </p>
+
+    <p>
+     <answer name="absGeneralContinuity">
+        <choiceInput inline>
+          <label>For every nonzero value of a, the function
+      remains</label>
+          <choice credit="1">continuous</choice>
+          <choice>discontinuous</choice>
+        </choiceInput>
+      </answer>
+
+      over its entire domain.
+    </p>
+
+    <p>
+      <answer name="absGeneralUpwardEndBehavior">
+        <choiceInput inline>
+          <label>When the graph opens upward, both ends</label>
+          <choice credit="1">rise</choice>
+          <choice>fall</choice>
+        </choiceInput>
+      </answer>
+
+      without bound.
+    </p>
+
+    <p>
+      
+
+      <answer name="absGeneralDownwardEndBehavior">
+        <choiceInput inline>
+          <label>When the graph opens downward, both ends</label>
+          <choice>rise</choice>
+          <choice credit="1">fall</choice>
+        </choiceInput>
+      </answer>
+
+      without bound.
+    </p>
+
+  </problem>
+
+</section>
+
+<section boxed>
+  <title>Construct Your Own Graph</title>
+
+  <p>Consider the function   <m>F(x)=$a|x-$h|-$b</m>.</p>
+
+
+  <p>
+    Determine its vertex and the slope of each
+    branch before constructing the graph.
+  </p>
+
+  <p>
+    <answer name="absConstructVertex">
+      <label>Vertex:</label>
+      ($h,$k)
+    </answer>
+  </p>
+
+  <p>
+    <answer name="absConstructLeftSlope">
+      <label>Left branch slope:</label>
+      $leftSlope
+    </answer>
+  </p>
+
+  <p>
+    <answer name="absConstructRightSlope">
+      <label>Right branch slope:</label>
+      $a
+    </answer>
+  </p>
+
+  <p>
+    Drag V to the correct vertex.
+    Move L to any correct point on the left branch
+    and R to any correct point on the right branch.
+  </p>
+
+  <graph
+    name="studentGraph"
+    size="medium"
+    xMin="-7" xMax="8"
+    yMin="-7" yMax="10"
+    grid="1 1"
+    fixAxes="true"
+    showNavigation="false">
+
+    <shortDescription>
+      A graph construction activity with three
+      movable points V, L and R. Two rays extend
+      from V through L and R.
+    </shortDescription>
+
+    <point name="V" coords="(0,0)">
+
+      <label>V</label>
+
+     <constrainToGrid/>
+
+    </point>
+
+    <point name="L" coords="(-2,2)">
+
+      <label>L</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+    <point name="R" coords="(2,2)">
+
+      <label>R</label>
+
+     <constrainToGrid/>
+
+    </point>
+
+    <ray
+      endpoint="$V"
+      through="$L"
+      draggable="false"
+      styleNumber="1"/>
+
+    <ray
+      endpoint="$V"
+      through="$R"
+      draggable="false"
+      styleNumber="1"/>
+
+  </graph>
+
+
+  <answer name="graphCheck">
+
+    <award>
+
+      <when>
+
+        $V.x = $h
+
+        and $V.y = $k
+
+        and $L.x &lt; $V.x
+
+        and $R.x &gt; $V.x
+
+        and ($L.y-$V.y) =
+          $a*($V.x-$L.x)
+
+        and ($R.y-$V.y) =
+          $a*($R.x-$V.x)
+
+      </when>
+
+    </award>
+
+  </answer>
+
+  <conditionalContent
+    condition="$graphCheck.creditAchieved = 1">
+
+    <p>
+    <answer name="absConstructDomain">
+      <label>Domain:</label>
+      (-infinity,infinity)
+    </answer>
+  </p>
+
+  <p>
+    <answer name="absConstructRange">
+      <label>Range:</label>
+      [$k,infinity)
+    </answer>
+  </p>
+
+  <p>
+   <answer name="absConstructDecreasing">
+      <label>Decreasing interval:</label>
+      (-infinity,$h)
+    </answer>
+  </p>
+
+  <p>
+    <answer name="absConstructIncreasing">
+      <label>Increasing interval:</label>
+      ($h,infinity)
+    </answer>
+  </p>
+
+  <p>
+ <answer unorderedCompare name="absConstructXIntercepts">
+
+    <label><m>x</m>-intercepts:</label>
+
+    <description>
+      Enter the <m>x</m>-intercepts as ordered pairs in the
+      form (x,y). If there are two intercepts, separate
+      the ordered pairs with a comma.
+    </description>
+
+    ($leftRoot,0),($rightRoot,0)
+
+  </answer>
+</p>
+
+  <p>
+    <answer name="absConstructYIntercept">
+      <label><m>y</m>-intercept:</label>
+      <description>
+    Enter the <m>y</m>-intercept as an ordered pair in the
+    form (x,y). 
+  </description>
+      (0,$yIntercept)
+    </answer>
+  </p>
+
+  <answer shuffleOrder name="absConstructEndBehavior">
+
+    <label>Which is the correct end behavior?</label>
+
+    <choice credit="1">
+      Both ends of the graph rise without bound.
+    </choice>
+
+    <choice>
+      Both ends of the graph fall without bound.
+    </choice>
+
+    <choice>
+      The left end rises and the right end falls.
+    </choice>
+
+    <choice>
+      The left end falls and the right end rises.
+    </choice>
+
+  </answer>
+
+  </conditionalContent>
+
+ 
+
+</section>
+
+<section>
+  <title>Connecting Graphs and Equations</title>
+
+  <setup>
+
+    <selectFromSequence
+      name="equationShift"
+      from="1" to="4"/>
+
+    <selectFromSequence
+      name="positiveHeight"
+      from="2" to="5"/>
+
+    <selectFromSequence
+      name="negativeHeight"
+      from="-3" to="-1"/>
+
+    <math name="equationSolutionOne" simplify="full">
+      $equationShift-$positiveHeight
+    </math>
+
+    <math name="equationSolutionTwo" simplify="full">
+      $equationShift+$positiveHeight
+    </math>
+
+  </setup>
+
+  <p>
+    Consider the graph of
+    <m>f(x)=|x-$equationShift|</m>.
+  </p>
+
+  <p>
+    The horizontal line represents a possible
+    output of the function.
+  </p>
+
+  <graph
+    size="medium"
+    xMin="-7" xMax="9"
+    yMin="-4" yMax="9"
+    grid="1 1"
+    fixAxes="true"
+    showNavigation="false">
+
+    <shortDescription>
+      An absolute value graph and a movable
+      horizontal line.
+      Moving point C changes the height of the
+      horizontal line.
+    </shortDescription>
+
+    <function styleNumber="1">
+      abs(x-$equationShift)
+    </function>
+
+    <line name="verticalTrack" hide>
+      x=0
+    </line>
+
+    <point
+      name="C"
+      coords="(0,1)"
+      styleNumber="2">
+
+      <label>C</label>
+
+      <constrainTo>$verticalTrack</constrainTo>
+
+      <constrainToGrid/>
+
+    </point>
+
+    <line
+      through="(-6,$C.y) (8,$C.y)"
+      draggable="false"
+      styleNumber="2"/>
+
+  </graph>
+
+  <p>
+    The current equation is
+    <m>|x-$equationShift|=$C.y</m>.
+  </p>
+
+  <p>
+    Drag C up and down to change the right-hand
+    side of the equation.
+  </p>
+
+  <p>
+    Observe the number of intersection points.
+  </p>
+
+<problems boxed><title>Check Out.</title>
+  <problem>
+
+    <p>
+      Set C at a height of
+      <m>$positiveHeight</m>.
+    </p>
+
+    <p>Consider the equation: <m>|x-$equationShift|=$positiveHeight</m>.</p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Solution(s):</label>
+
+        <description>
+          Enter the <m>x</m>-values that satisfy the equation.
+          If there is more than one solution,
+          separate the values with commas.
+          Do not enter ordered pairs.
+        </description>
+
+        $equationSolutionOne,$equationSolutionTwo
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <p>Move C to a height of zero.</p>
+<p>Consider the equation: <m>|x-$equationShift|=0</m></p>
+    <p>
+      <answer unorderedCompare>
+
+        <label>Solution(s):</label>
+
+        <description>
+          Enter the <m>x</m>-values that satisfy the equation.
+          If there is more than one solution,
+          separate the values with commas.
+          Do not enter ordered pairs.
+        </description>
+
+        $equationShift
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <p>
+      Move C to a height of
+      <m>$negativeHeight</m>.
+    </p>
+
+ <p>Consider the equation: <m>|x-$equationShift|=$negativeHeight</m> </p>   
+
+    <answer shuffleOrder>
+
+      <label>How many solutions exist?</label>
+
+      <choice credit="1">No real solutions</choice>
+
+      <choice>One real solution</choice>
+
+      <choice>Two real solutions</choice>
+
+    </answer>
+
+  </problem>
+</problems>
+
+  <aside>
+
+    <title>Absolute Value Equations</title>
+
+    <p>
+      For an equation of the form
+      <m>|u|=c</m>:
+    </p>
+
+    <ul>
+
+      <li>
+        If <m>c&gt;0</m>, then
+        <m>u=c</m> or <m>u=-c</m>.
+      </li>
+
+      <li>
+        If <m>c=0</m>, then <m>u=0</m>.
+      </li>
+
+      <li>
+        If <m>c&lt;0</m>, there are no real
+        solutions.
+      </li>
+
+    </ul>
+
+    <p>
+      The number of resulting solutions for <m>x</m>
+      also depends on the expression represented
+      by <m>u</m>.
+    </p>
+
+  </aside>
+
+<problems>
+  <title>Solve Absolute Value Equations</title>
+
+  <setup>
+
+    <!-- Problem 1 -->
+
+    <selectFromSequence name="eqOneA" from="2" to="5"/>
+    <selectFromSequence name="eqOneH" from="1" to="5"/>
+    <selectFromSequence name="eqOneB" from="2" to="6"/>
+    <selectFromSequence name="eqOneC" from="3" to="8"/>
+
+    <math name="eqOneRHS" simplify="full">
+      $eqOneA*$eqOneC-$eqOneB
+    </math>
+
+    <math name="eqOneNegativeC" simplify="full">
+      -$eqOneC
+    </math>
+
+    <math name="eqOneSol1" simplify="full">
+      $eqOneH-$eqOneC
+    </math>
+
+    <math name="eqOneSol2" simplify="full">
+      $eqOneH+$eqOneC
+    </math>
+
+
+    <!-- Problem 2 -->
+
+    <selectFromSequence name="eqTwoA" from="2" to="5"/>
+    <selectFromSequence name="eqTwoH" from="1" to="5"/>
+    <selectFromSequence name="eqTwoB" from="2" to="6"/>
+    <selectFromSequence name="eqTwoC" from="4" to="8"/>
+
+    <math name="eqTwoRHS" simplify="full">
+      $eqTwoB-$eqTwoA*$eqTwoC
+    </math>
+
+    <math name="eqTwoSol1" simplify="full">
+      -$eqTwoH-$eqTwoC
+    </math>
+
+    <math name="eqTwoSol2" simplify="full">
+      -$eqTwoH+$eqTwoC
+    </math>
+
+
+    <!-- Problem 3 -->
+
+    <selectFromSequence name="eqThreeA" from="2" to="4"/>
+    <selectFromSequence name="eqThreeH" from="2" to="6"/>
+    <selectFromSequence name="eqThreeB" from="5" to="9"/>
+    <selectFromSequence name="eqThreeC" from="1" to="4"/>
+
+    <math name="eqThreeRHS" simplify="full">
+      $eqThreeB-$eqThreeA*$eqThreeC
+    </math>
+
+    <math name="eqThreeNegativeC" simplify="full">
+      -$eqThreeC
+    </math>
+
+    <math name="eqThreeWrong1" simplify="full">
+      $eqThreeH-$eqThreeC
+    </math>
+
+    <math name="eqThreeWrong2" simplify="full">
+      $eqThreeH+$eqThreeC
+    </math>
+
+
+    <!-- Problem 4 -->
+
+    <selectFromSequence name="eqFourA" from="2" to="6"/>
+    <selectFromSequence name="eqFourB" from="2" to="5"/>
+    <selectFromSequence name="eqFourC" from="3" to="12"/>
+
+    <math name="eqFourSol" simplify="full">
+      $eqFourC/$eqFourB
+    </math>
+
+
+    <!-- Problem 5 -->
+
+    <selectFromSequence name="eqFiveA" from="2" to="5"/>
+    <selectFromSequence name="eqFiveB" from="2" to="5"/>
+    <selectFromSequence name="eqFiveH" from="1" to="4"/>
+    <selectFromSequence name="eqFiveK" from="2" to="6"/>
+    <selectFromSequence name="eqFiveC" from="5" to="9"/>
+
+    <math name="eqFiveRHS" simplify="full">
+      $eqFiveA*$eqFiveC+$eqFiveK
+    </math>
+
+    <math name="eqFiveSol1" simplify="full">
+      ($eqFiveH-$eqFiveC)/$eqFiveB
+    </math>
+
+    <math name="eqFiveSol2" simplify="full">
+      ($eqFiveH+$eqFiveC)/$eqFiveB
+    </math>
+
+  </setup>
+
+
+  <problem boxed>
+
+    <title>
+      Solve:
+      <m>$eqOneA|x-$eqOneH|-$eqOneB=$eqOneRHS</m>
+    </title>
+
+    <p>
+      First, isolate the absolute value expression.
+    </p>
+
+    <answer name="isolateOne">
+
+      <label><m>|x-$eqOneH|=</m></label>
+
+      $eqOneC
+
+    </answer>
+
+    <conditionalContent
+      condition="$isolateOne.creditAchieved = 1">
+
+      <p>
+        Write the two possible linear equations.
+      </p>
+
+      <p>
+       <answer name="absEquationOnePositiveBranch">
+
+
+          <label><m>x-$eqOneH=</m></label>
+
+          $eqOneC
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absEquationOneNegativeBranch">
+
+
+          <label><m>x-$eqOneH=</m></label>
+
+          $eqOneNegativeC
+
+        </answer>
+      </p>
+
+      <p>Solve both equations.</p>
+
+      <p>
+        <answer unorderedCompare name="absEquationOneSolutions">
+
+          <label>Solution(s):</label>
+
+          <description>
+            Enter the <m>x</m>-values that satisfy the equation.
+            If there is more than one solution, separate
+            the values with commas.
+          </description>
+
+          $eqOneSol1,$eqOneSol2
+
+        </answer>
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>
+      Solve:
+      <m>$eqTwoB-$eqTwoA|x+$eqTwoH|=$eqTwoRHS</m>
+    </title>
+
+    <p>
+      Isolate the absolute value expression.
+    </p>
+
+    <answer name="isolateTwo">
+
+      <label><m>|x+$eqTwoH|=</m></label>
+
+      $eqTwoC
+
+    </answer>
+
+    <conditionalContent
+      condition="$isolateTwo.creditAchieved = 1">
+
+      <p>
+        <answer unorderedCompare name="absEquationTwoSolutions">
+
+          <label>Solution(s):</label>
+
+          <description>
+            Enter the <m>x</m>-values that satisfy the equation.
+            If there is more than one solution, separate
+            the values with commas.
+          </description>
+
+          $eqTwoSol1,$eqTwoSol2
+
+        </answer>
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>
+      Solve:
+      <m>$eqThreeA|x-$eqThreeH|+$eqThreeB=$eqThreeRHS</m>
+    </title>
+
+    <p>
+      Isolate the absolute value expression.
+    </p>
+
+    <answer name="isolateThree">
+
+      <label><m>|x-$eqThreeH|=</m></label>
+
+      $eqThreeNegativeC
+
+    </answer>
+
+    <conditionalContent
+      condition="$isolateThree.creditAchieved = 1">
+
+      <answer shuffleOrder name="absEquationThreeSolutions">
+
+        <label>Determine the solution.</label>
+
+        <choice credit="1">
+          No real solutions
+        </choice>
+
+        <choice>
+          <m>x=$eqThreeWrong1</m>
+        </choice>
+
+        <choice>
+          <m>x=$eqThreeWrong2</m>
+        </choice>
+
+        <choice>
+          <m>x=$eqThreeWrong1</m> or
+          <m>x=$eqThreeWrong2</m>
+        </choice>
+
+      </answer>
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>
+      Solve:
+      <m>$eqFourA|$eqFourB x-$eqFourC|=0</m>
+    </title>
+
+   <answer name="absEquationFourSolution">
+
+      <label><m>x=</m></label>
+<description>
+          Enter the <m>x</m>-values that satisfy the equation.
+          If there is more than one solution, separate
+          the values with commas.
+        </description>
+      $eqFourSol
+
+    </answer>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>
+      Solve:
+      <m>$eqFiveA|$eqFiveB x-$eqFiveH|+$eqFiveK=$eqFiveRHS</m>
+    </title>
+
+    <p>
+      <answer unorderedCompare name="absEquationFiveSolutions">
+        <label><m>x=</m></label>
+        <description>
+          Enter the <m>x</m>-values that satisfy the equation.
+          If there is more than one solution, separate
+          the values with commas.
+        </description>
+        $eqFiveSol1,$eqFiveSol2
+
+      </answer>
+    </p>
+
+  </problem>
+
+</problems>
+</section>
+  </document>
