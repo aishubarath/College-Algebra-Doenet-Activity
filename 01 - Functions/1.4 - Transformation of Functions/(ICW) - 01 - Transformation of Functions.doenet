@@ -1,0 +1,1889 @@
+<setup>
+  <selectFromSequence name="t0" from="-3" to="-1"/>
+  <selectFromSequence name="t1" from="2" to="4"/>
+  <selectFromSequence name="t2" from="-2" to="1"/>
+  <selectFromSequence name="t3" from="0" to="2"/>
+  <selectFromSequence name="t4" from="-3" to="-1"/>
+  <selectFromSequence name="shiftX" from="1" to="3"/>
+  <selectFromSequence name="shiftY" from="1" to="3"/>
+  <selectFromSequence name="exShift" from="2" to="4"/>
+  <selectFromSequence name="downShift" from="2" to="4"/>
+  <selectFromSequence name="px" from="-3" to="1"/>
+  <selectFromSequence name="py" from="-1" to="2"/>
+  <selectFromSequence name="upShift" from="2" to="4"/>
+  <selectFromSequence name="stretch" from="2" to="4"/>
+  <selectFromSequence name="horizontalStretch" from="2" to="4"/>
+  <selectFromSequence name="vx" from="1" to="3"/>
+  <selectFromSequence name="vy" from="-2" to="-1"/>
+  <selectFromSequence name="verticalScale" from="2" to="3"/>
+  <selectFromSequence name="fr" from="3" to="4"/>
+  <selectFromSequence name="fl" from="1" to="2"/>
+  <selectFromSequence name="gr" from="1" to="3"/>
+  <selectFromSequence name="gl" from="1" to="2"/>
+  <selectFromSequence name="gf" from="3" to="5"/>
+  <selectFromSequence name="hr" from="3" to="5"/>
+  <selectFromSequence name="hs" from="1" to="2"/>
+  <selectFromSequence name="ht" from="1" to="2"/>
+  <selectFromSequence name="hu" from="3" to="5"/>
+  <selectFromSequence name="reflectShift" from="1" to="3"/>
+  <selectFromSequence name="linearSlope" from="2" to="4"/>
+  <selectFromSequence name="linearIntercept" from="1" to="4"/>
+  <function name="F">-(x-$fr)(x+$fl)</function>
+  <function name="G">(x-$gr)(x+$gl)(x+$gf)/2</function>
+  <function name="H">(x+$hr)(x+$hs)(x-$ht)(x-$hu)/30</function>
+  <math simplify name="gx0">0-$shiftX</math>
+  <math simplify name="gy0">$t0-$shiftY</math>
+  <math simplify name="gx1">1-$shiftX</math>
+  <math simplify name="gy1">$t1-$shiftY</math>
+  <math simplify name="gx2">2-$shiftX</math>
+  <math simplify name="gy2">$t2-$shiftY</math>
+  <math simplify name="gx3">3-$shiftX</math>
+  <math simplify name="gy3">$t3-$shiftY</math>
+  <math simplify name="gx4">4-$shiftX</math>
+  <math simplify name="gy4">$t4-$shiftY</math>
+</setup>
+
+<title>Function transformations</title>
+
+<cascade revealAll>
+  
+
+  <section>
+    <title>Building new functions from old functions</title>
+    <cascade>
+      <p>
+        Let's say that we have a function <m>f(x)</m> with values listed in the table below. 
+      </p>
+  
+      <tabular startBorder="minor" endBorder="minor" width="30%">
+        <row header bottomBorder="medium">
+          <cell><m>x</m></cell>
+          <cell><m>f(x)</m></cell>
+        </row>
+        <row>
+          <cell>0</cell>
+          <cell>$t0</cell>
+        </row>
+        <row>
+          <cell>1</cell>
+          <cell>$t1</cell>
+        </row>
+        <row>
+          <cell>2</cell>
+          <cell>$t2</cell>
+        </row>
+        <row>
+          <cell>3</cell>
+          <cell>$t3</cell>
+        </row>
+        <row>
+          <cell>4</cell>
+          <cell>$t4</cell>
+        </row>
+      </tabular>
+  
+      <p>On the graph below, place the points on the graph of <m>f(x)</m>. You can move the points by dragging or with the sliders on the right. </p>
+  
+      <graph xMax="5" xMin="-5" yMax="5" yMin="-8" addControls="slidersOnly" controlsPosition="right" fixAxes>
+        <point name="A" labelIsName draggable="!($fgraph.creditAchieved=1)">(-4,0) <constrainToGrid/></point>
+        <point name="B" labelIsName draggable="!($fgraph.creditAchieved=1)">(-4,1) <constrainToGrid/></point>
+        <point name="C" labelIsName draggable="!($fgraph.creditAchieved=1)">(-4,2) <constrainToGrid/></point>
+        <point name="D" labelIsName draggable="!($fgraph.creditAchieved=1)">(-4,3) <constrainToGrid/></point>
+        <point name="E" labelIsName draggable="!($fgraph.creditAchieved=1)">(-4,4) <constrainToGrid/></point>
+        <shortDescription>Graph with 5 points labeled A, B, C, D, E</shortDescription>
+      </graph>
+  
+      <answer unorderedCompare matchPartial name="fgraph">
+        <award>
+          <when>
+            <list type="math">$A $B $C $D $E</list> = <list type="math">(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)</list>
+          </when>
+        </award>
+      </answer>
+      
+      <p>
+        Now, let's define a new function <m>g(x)</m> by the formula <m>g(x) = f(x+$shiftX) - $shiftY </m>. Because we know the values of <m>f</m> at <m>0, 1, 2, 3,</m> and <m>4</m>, we know the values of <m>g</m> at <m>$gx0, $gx1, $gx2, $gx3,</m> and <m>$gx4</m>. 
+      </p>
+  
+      <p>
+        Fill in the values of <m>g(x)</m>. 
+      </p>
+  
+      <p>
+        <mathInput name="gm1">
+          <label>
+            <m>g($gx0) =</m>
+          </label>
+        </mathInput>
+      </p>
+      <p>
+        <mathInput name="g0">
+          <label>
+            <m>g($gx1) =</m>
+          </label>
+        </mathInput>
+      </p>
+      <p>
+        <mathInput name="g1">
+          <label>
+            <m>g($gx2) =</m>
+          </label>
+        </mathInput>
+      </p>
+      <p>
+        <mathInput name="g2">
+          <label>
+            <m>g($gx3) =</m>
+          </label>
+        </mathInput>
+      </p>
+      <p>
+        <mathInput name="g3">
+          <label>
+            <m>g($gx4) =</m>
+          </label>
+        </mathInput>
+      </p>
+  
+      <answer>
+        <award>
+          <when>
+            $gm1 = $gy0 and 
+            $g0 = $gy1 and
+            $g1 = $gy2 and
+            $g2 = $gy3 and
+            $g3 = $gy4
+          </when>
+        </award>
+      </answer>
+  
+      <p>On the graph below, place the points on the graph of <m>g(x)</m>. The points on the graph of <m>f(x)</m> that you already placed are copied for reference. </p>
+  
+      <graph xMax="5" xMin="-5" yMax="5" yMin="-8" addControls="slidersOnly" controlsPosition="right" fixAxes>
+        <point draggable="false" addControls="none">$A</point>
+        <point draggable="false" addControls="none">$B</point>
+        <point draggable="false" addControls="none">$C</point>
+        <point draggable="false" addControls="none">$D</point>
+        <point draggable="false" addControls="none">$E</point>
+        <point name="a" labelIsName styleNumber="2" draggable="!($ggraph.creditAchieved=1)">(-4,0) <constrainToGrid/></point>
+        <point name="b" labelIsName styleNumber="2" draggable="!($ggraph.creditAchieved=1)">(-4,1) <constrainToGrid/></point>
+        <point name="c" labelIsName styleNumber="2" draggable="!($ggraph.creditAchieved=1)">(-4,2) <constrainToGrid/></point>
+        <point name="d" labelIsName styleNumber="2" draggable="!($ggraph.creditAchieved=1)">(-4,3) <constrainToGrid/></point>
+        <point name="e" labelIsName styleNumber="2" draggable="!($ggraph.creditAchieved=1)">(-4,4) <constrainToGrid/></point>
+        <curve through="(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)" hide="!($ggraph.creditAchieved=1)" draggable="false"></curve>
+        <curve through="($gx0,$gy0) ($gx1,$gy1) ($gx2,$gy2) ($gx3,$gy3) ($gx4,$gy4)" hide="!($ggraph.creditAchieved=1)" styleNumber="2" draggable="false"></curve>
+        <shortDescription>Graph with five original points and five movable transformed points.</shortDescription>
+      </graph>
+
+      <answer unorderedCompare matchPartial name="ggraph">
+        <award>
+          <when>
+            <list type="math">$a $b $c $d $e</list> = <list type="math">($gx0,$gy0) ($gx1,$gy1) ($gx2,$gy2) ($gx3,$gy3) ($gx4,$gy4)</list>
+          </when>
+        </award>
+      </answer>
+
+      <p>
+        To help you visualize the geometry better, we've drawn in the curves for <m>f</m> and <m>g</m> on this graph. 
+      </p>
+
+      <answer>
+        <label>What best describes the relationship between the graphs of <m>f</m> and <m>g</m>?</label>
+        <choice credit="1">The graph of <m>g</m> is obtained by shifting the graph of <m>f</m>.</choice>
+        <choice>The graph of <m>g</m> is obtained by stretching the graph of <m>f</m>.</choice>
+        <choice>The graph of <m>g</m> is obtained by reflecting the graph of <m>f</m>.</choice>
+        <choice>The graph of <m>g</m> is obtained by some combination of shifting, stretching, and reflecting the graph of <m>f</m>.</choice>
+        <choice>There is no relationship between the two graphs.</choice>
+      </answer>
+
+    </cascade>
+
+  </section>
+
+  <section>
+    <title>Shifting graphs</title>
+
+    <cascade>
+      
+
+      <p>
+        Now that we've explored one example of changing functions by shifting, let's look at shifts more generally. To start with, we will look at the relationship between the graphs of <m>f(x)</m> and <m>f(x+k)</m>, where <m>k</m> is a number. 
+      </p>
+    
+      <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>f(x+k)</m> is graphed in red. Initially, <m>k=0</m> so <m>f(x)=f(x+k)</m>, but you can control the value of <m>k</m> using a slider. Experiment with changing the value of <m>k</m> to see what happens. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed>
+            $F
+            <function styleNumber="2">
+              $$F(x+$k1)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x+k)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of (x plus k) appears in red. The red function is shifted $k1 units left from the blue function.</shortDescription>
+          </graph>
+          <slider name="k1" from="-10" to ="10" initialValue="0" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $G
+            <function styleNumber="2">
+              $$G(x+$k2)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x+k)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of (x plus k) appears in red. The red function is shifted $k2 units left from the blue function.</shortDescription>
+          </graph>
+          <slider name="k2" from="-10" to ="10" initialValue="0" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $H
+            <function styleNumber="2">
+              $$H(x+$k3)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x+k)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of (x plus k) appears in red. The red function is shifted $k3 units left from the blue function.</shortDescription>
+          </graph>
+          <slider name="k3" from="-10" to ="10" initialValue="0" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+      </sideBySide>
+    
+      <p>
+        Use your observations from these graphs to fill in the blanks. 
+      </p>
+    
+      <div sectionWideCheckWork>
+        <p>
+          The graph of <m>f(x+k)</m> is a 
+          <answer inline>
+            <shortDescription>First blank in the sentence "f of (x plus k) is a blank blank of the graph of f of x"</shortDescription>
+            <choice credit="1">horizontal</choice>
+            <choice>vertical</choice>
+          </answer>
+          <answer inline>
+            <shortDescription>Second blank in the sentence "f of (x plus k) is a blank blank of the graph of f of x"</shortDescription>
+            <choice credit="1">shift</choice>
+            <choice>stretch/compression</choice>
+          </answer>
+          of the graph of <m>f(x)</m>. 
+        </p>
+        <p>
+          When the value of <m>k</m> is positive, the graph of <m>f(x+k)</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is positive the graph of f of (x plus k) is blank the graph of f of x"</shortDescription>
+            <choice>to the right of</choice>
+            <choice credit="1">to the left of</choice>
+            <choice>above</choice>
+            <choice>below</choice>
+          </answer>
+          the graph of <m>f(x)</m>.
+        </p>
+        <p>
+          When the value of <m>k</m> is negative, the graph of <m>f(x+k)</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is negative the graph of f of (x plus k) is blank the graph of f of x"</shortDescription>
+            <choice credit="1">to the right of</choice>
+            <choice>to the left of</choice>
+            <choice>above</choice>
+            <choice>below</choice>
+          </answer>
+          the graph of <m>f(x)</m>.
+        </p>
+    
+      </div>
+    
+      <p>
+        In summary, the graph of <m>f(x+k)</m> is obtained by 
+        <answer >
+          <shortDescription>The graph of f of (x plus k) is obtained by</shortDescription>
+          <choice>shifting the graph of <m>f(x)</m> to the right by <m>k</m> units </choice>
+          <choice credit="1">shifting the graph of <m>f(x)</m> to the left by <m>k</m> units </choice>
+          <choice>shifting the graph of <m>f(x)</m> up by <m>k</m> units </choice>
+          <choice>shifting the graph of <m>f(x)</m> down by <m>k</m> units </choice>
+        </answer>
+      </p>
+      
+      <p>
+        Next, let's look at the relationship between the graphs of <m>f(x)</m> and <m>f(x)+k</m>, where <m>k</m> is a number. 
+      </p>
+    
+      <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>f(x)+k</m> is graphed in red. Initially, <m>k=0</m> so <m>f(x)=f(x)+k</m>, but you can control the value of <m>k</m> using a slider. Experiment with changing the value of <m>k</m> to see what happens. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed>
+            $F
+            <function styleNumber="2">
+              $$F(x)+$k4
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x)+k</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while (f of x) plus k appears in red. The red function is shifted $k4 units up from the blue function.</shortDescription>
+          </graph>
+          <slider name="k4" from="-10" to ="10" initialValue="0" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $G
+            <function styleNumber="2">
+              $$G(x)+$k5
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x)+k</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while (f of x) plus k appears in red. The red function is shifted $k5 units up from the blue function.</shortDescription>
+          </graph>
+          <slider name="k5" from="-10" to ="10" initialValue="0" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $H
+            <function styleNumber="2">
+              $$H(x)+$k6
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x)+k</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while (f of x) plus k appears in red. The red function is shifted $k6 units up from the blue function.</shortDescription>
+          </graph>
+          <slider name="k6" from="-10" to ="10" initialValue="0" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+      </sideBySide>
+    
+      <p>
+        Use your observations from these graphs to fill in the blanks. 
+      </p>
+    
+      <div sectionWideCheckWork>
+        <p>
+          The graph of <m>f(x)+k</m> is a 
+          <answer inline>
+            <shortDescription>First blank in the sentence "(f of x) plus k is a blank blank of the graph of f of x"</shortDescription>
+            <choice>horizontal</choice>
+            <choice credit="1">vertical</choice>
+          </answer>
+          <answer inline>
+            <shortDescription>Second blank in the sentence "(f of x) plus k is a blank blank of the graph of f of x"</shortDescription>
+            <choice credit="1">shift</choice>
+            <choice>stretch/compression</choice>
+          </answer>
+          of the graph of <m>f(x)</m>. 
+        </p>
+        <p>
+          When the value of <m>k</m> is positive, the graph of <m>f(x)+k</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is positive the graph of (f of x) plus k is blank the graph of f of x"</shortDescription>
+            <choice>to the right of</choice>
+            <choice>to the left of</choice>
+            <choice credit="1">above</choice>
+            <choice>below</choice>
+          </answer>
+          the graph of <m>f(x)</m>.
+        </p>
+        <p>
+          When the value of <m>k</m> is negative, the graph of <m>f(x)+k</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is negative the graph of (f of x) plus k is blank the graph of f of x"</shortDescription>
+            <choice>to the right of</choice>
+            <choice>to the left of</choice>
+            <choice>above</choice>
+            <choice credit="1">below</choice>
+          </answer>
+          the graph of <m>f(x)</m>.
+        </p>
+    
+      </div>
+    
+      <p>
+        In summary, the graph of <m>f(x)+k</m> is obtained by 
+        <answer >
+          <shortDescription>The graph of (f of x) plus k is obtained by </shortDescription>
+          <choice>shifting the graph of <m>f(x)</m> to the right by <m>k</m> units </choice>
+          <choice>shifting the graph of <m>f(x)</m> to the left by <m>k</m> units </choice>
+          <choice credit="1">shifting the graph of <m>f(x)</m> up by <m>k</m> units </choice>
+          <choice>shifting the graph of <m>f(x)</m> down by <m>k</m> units </choice>
+        </answer>
+      </p>
+
+    <subsection boxed>
+      <title>Exercises</title>
+      <problem noAutoTitle>
+        <graph fixed>
+          <function styleNumber="1">
+            e^x
+          </function>
+          <function styleNumber="2">
+            e^(x+$exShift)
+          </function>
+          <legend>
+            <label><m>f(x)</m></label>
+            <label><m>g(x)</m></label>
+          </legend>
+          <shortDescription>A graph with two functions. The function g of x is to the left of the function f of x.</shortDescription>
+        </graph>
+  
+        <answer>
+          <label>In the graph above, the function <m>g(x)</m> is a transformation of <m>f(x)</m>. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
+          <choice><m>g(x) = f(x)+$exShift</m></choice>
+          <choice><m>g(x) = f(x)-$exShift</m></choice>
+          <choice credit="1"><m>g(x) = f(x+$exShift)</m></choice>
+          <choice><m>g(x) = f(x-$exShift)</m></choice>
+        </answer>
+      </problem>
+
+      <problem noAutoTitle>
+  
+        <answer>
+          <label>The graph of <m>g(x)</m> is obtained by shifting the graph of <m>f(x)</m> down by $downShift units. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
+          <choice><m>g(x) = f(x)+$downShift</m></choice>
+          <choice credit="1"><m>g(x) = f(x)-$downShift</m></choice>
+          <choice><m>g(x) = f(x+$downShift)</m></choice>
+          <choice><m>g(x) = f(x-$downShift)</m></choice>
+        </answer>
+      </problem>
+
+     <problem noAutoTitle>
+
+  <p>
+    The point <m>P</m> is at the vertex of the
+    parabola <m>g(x)</m>.
+    Drag <m>P</m> so that
+    <m>g(x)=f(x)+$upShift</m>.
+  </p>
+
+  <graph
+    addControls="slidersOnly"
+    fixAxes
+    grid="1 1"
+    controlsPosition="right">
+
+    <shortDescription>
+      Two upward-facing parabolas.
+      The blue parabola represents f with fixed
+      vertex V.
+      The red parabola represents g with draggable
+      vertex P.
+    </shortDescription>
+
+    <function styleNumber="1">
+
+      (x-$px)^2+$py
+
+    </function>
+
+    <function styleNumber="2">
+
+      (x-$P.x)^2+$P.y
+
+    </function>
+
+    <point
+      name="translationOriginalVertex"
+      coords="($px,$py)"
+      styleNumber="1"
+      fixed>
+
+      <label>V</label>
+
+    </point>
+
+    <point
+      name="P"
+      coords="(0,0)"
+      styleNumber="2"
+      draggable="true">
+
+      <label>P</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+    <legend>
+      <label><m>f(x)</m></label>
+      <label><m>g(x)</m></label>
+    </legend>
+
+  </graph>
+
+  <answer>
+
+    <shortDescription>
+      Check the vertical translation of the parabola.
+    </shortDescription>
+
+    <award>
+
+      <when>
+        $P.x = $px
+        and
+        $P.y = $py+$upShift
+      </when>
+
+    </award>
+
+  </answer>
+
+  <hint>
+
+    <p>
+      Point V represents the vertex of the original
+      function <m>f(x)</m>.
+      Move point P to the transformed position of V.
+    </p>
+
+    <p>
+      A vertical translation changes the <m>y</m>-coordinate
+      while keeping the <m>x</m>-coordinate unchanged.
+    </p>
+
+  </hint>
+
+</problem>
+
+      
+    </subsection>
+
+      </cascade>
+  </section>
+
+
+  <section>
+    <title>Stretching graphs</title>
+
+    <p>
+      So far, we have looked at function transformations that involve addition. Let's now look at transformations that involve multiplication. First, we will study the relationship between <m>f(x)</m> and <m>f(kx)</m> where <m>k</m> is a positive number. 
+    </p>
+
+    <cascade>
+      <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>f(kx)</m> is graphed in red. Initially, <m>k=1</m> so <m>f(x)=f(kx)</m>, but you can control the value of <m>k</m> using a slider. Experiment with changing the value of <m>k</m> to see what happens. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed>
+            $F
+            <function styleNumber="2">
+              $$F($k7 x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(kx)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of (k times x) appears in red. The red function is the blue function compressed horizontally by a factor of $k7.</shortDescription>
+          </graph>
+          <slider name="k7" from="0.1" to ="4" initialValue="1" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $G
+            <function styleNumber="2">
+              $$G($k8 x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(kx)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of (k times x) appears in red. The red function is the blue function compressed horizontally by a factor of $k8.</shortDescription>
+          </graph>
+          <slider name="k8" from="0.1" to ="4" initialValue="1" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $H
+            <function styleNumber="2">
+              $$H($k9 x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(kx)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of (k times x) appears in red. The red function is the blue function compressed horizontally by a factor of $k9.</shortDescription>
+          </graph>
+          <slider name="k9" from="0.1" to ="4" initialValue="1" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+      </sideBySide>
+    
+      <p>
+        Use your observations from these graphs to fill in the blanks. 
+      </p>
+    
+      <div sectionWideCheckWork>
+        <p>
+          The graph of <m>f(kx)</m> is a 
+          <answer inline>
+            <shortDescription>First blank in the sentence "the graph of f of (k times x) is a blank blank of the graph of f of x"</shortDescription>
+            <choice credit="1">horizontal</choice>
+            <choice>vertical</choice>
+          </answer>
+          <answer inline>
+            <shortDescription>Second blank in the sentence "the graph of f of (k times x) is a blank blank of the graph of f of x"</shortDescription>
+            <choice>shift</choice>
+            <choice credit="1">stretch/compression</choice>
+          </answer>
+          of the graph of <m>f(x)</m>. 
+        </p>
+        <p>
+          When the value of <m>k</m> is greater than 1, the graph of <m>f(kx)</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is greater than 1, the graph of f of (k times x) is blank than the graph of f of x"</shortDescription>
+            <choice>wider</choice>
+            <choice credit="1">narrower</choice>
+            <choice>taller</choice>
+            <choice>shorter</choice>
+          </answer>
+          than the graph of <m>f(x)</m>.
+        </p>
+        <p>
+          When the value of <m>k</m> is less than 1, the graph of <m>f(kx)</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is less than 1, the graph of f of (k times x) is blank than the graph of f of x"</shortDescription>
+            <choice credit="1">wider</choice>
+            <choice>narrower</choice>
+            <choice>taller</choice>
+            <choice>shorter</choice>
+          </answer>
+          than the graph of <m>f(x)</m>.
+        </p>
+    
+      </div>
+    
+      <p>
+        In summary, the graph of <m>f(kx)</m> is obtained by 
+        <answer >
+          <shortDescription>
+            The graph of f of (k times x) is obtained by
+          </shortDescription>
+          <choice>stretching the graph of <m>f(x)</m> horizontally by a factor of <m>k</m> </choice>
+          <choice credit="1">compressing the graph of <m>f(x)</m> horizontally by a factor of <m>k</m> </choice>
+          <choice>stretching the graph of <m>f(x)</m> vertically by a factor of <m>k</m> </choice>
+          <choice>compressing the graph of <m>f(x)</m> vertically by a factor of <m>k</m> </choice>
+        </answer>
+      </p>
+
+      <p>Next, we'll look at the relationship between <m>f(x)</m> and <m>kf(x)</m>, where <m>k</m> is a positive number.</p>
+
+      <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>kf(x)</m> is graphed in red. Initially, <m>k=1</m> so <m>f(x)=kf(x)</m>, but you can control the value of <m>k</m> using a slider. Experiment with changing the value of <m>k</m> to see what happens. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed>
+            $F
+            <function styleNumber="2">
+              $k10 $$F( x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>kf(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while k times (f of x) appears in red. The red function is the blue function stretched vertically by a factor of $k10.</shortDescription>
+          </graph>
+          <slider name="k10" from="0.1" to ="4" initialValue="1" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $G
+            <function styleNumber="2">
+              $k11 $$G( x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>kf(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while k times (f of x) appears in red. The red function is the blue function stretched vertically by a factor of $k11.</shortDescription>
+          </graph>
+          <slider name="k11" from="0.1" to ="4" initialValue="1" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $H
+            <function styleNumber="2">
+              $k12 $$H( x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>kf(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while k times (f of x) appears in red. The red function is the blue function stretched vertically by a factor of $k12.</shortDescription>
+          </graph>
+          <slider name="k12" from="0.1" to ="4" initialValue="1" step="0.1">
+            <label><m>k</m></label>
+          </slider>
+        </stack>
+      </sideBySide>
+    
+      <p>
+        Use your observations from these graphs to fill in the blanks. 
+      </p>
+    
+      <div sectionWideCheckWork>
+        <p>
+          The graph of <m>kf(x)</m> is a 
+          <answer inline>
+            <shortDescription>First blank in the sentence "the graph of k times (f of x) is a blank blank of the graph of f of x"</shortDescription>
+            <choice>horizontal</choice>
+            <choice credit="1">vertical</choice>
+          </answer>
+          <answer inline>
+            <shortDescription>Second blank in the sentence "the graph of k times (f of x) is a blank blank of the graph of f of x"</shortDescription>
+            <choice>shift</choice>
+            <choice credit="1">stretch/compression</choice>
+          </answer>
+          of the graph of <m>f(x)</m>. 
+        </p>
+        <p>
+          When the value of <m>k</m> is greater than 1, the graph of <m>kf(x)</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is greater than 1, the graph of k times (f of x) is blank than the graph of f of x"</shortDescription>
+            <choice>wider</choice>
+            <choice>narrower</choice>
+            <choice credit="1">taller</choice>
+            <choice>shorter</choice>
+          </answer>
+          than the graph of <m>f(x)</m>.
+        </p>
+        <p>
+          When the value of <m>k</m> is less than 1, the graph of <m>kf(x)</m> is 
+          <answer inline>
+            <shortDescription>Blank in the sentence "when the value of k is less than 1, the graph of k times (f of x) is blank than the graph of f of x"</shortDescription>
+            <choice>wider</choice>
+            <choice>narrower</choice>
+            <choice>taller</choice>
+            <choice credit="1">shorter</choice>
+          </answer>
+          than the graph of <m>f(x)</m>.
+        </p>
+    
+      </div>
+    
+      <p>
+        In summary, the graph of <m>kf(x)</m> is obtained by 
+        <answer >
+          <shortDescription>The graph of k times (f of x) is obtained by</shortDescription>
+          <choice>stretching the graph of <m>f(x)</m> horizontally by a factor of <m>k</m> </choice>
+          <choice>compressing the graph of <m>f(x)</m> horizontally by a factor of <m>k</m> </choice>
+          <choice credit="1">stretching the graph of <m>f(x)</m> vertically by a factor of <m>k</m> </choice>
+          <choice>compressing the graph of <m>f(x)</m> vertically by a factor of <m>k</m> </choice>
+        </answer>
+      </p>
+
+      
+    
+
+    <subsection boxed>
+      <title>Exercises</title>
+      <problem noAutoTitle>
+        <graph fixed>
+          <function styleNumber="1">
+            sin (x)
+          </function>
+          <function styleNumber="2">
+            $stretch sin(x)
+          </function>
+          <legend>
+            <label><m>f(x)</m></label>
+            <label><m>g(x)</m></label>
+          </legend>
+          <shortDescription>A graph with two functions. The function g of x is a vertical stretch f of x.</shortDescription>
+        </graph>
+  
+        <answer>
+          <label>In the graph above, the function <m>g(x)</m> is a transformation of <m>f(x)</m>. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
+          <choice credit="1"><m>g(x) = $stretch f(x)</m></choice>
+          <choice><m>g(x) = \frac{1}{$stretch} f(x)</m></choice>
+          <choice><m>g(x) = f($stretch x)</m></choice>
+          <choice><m>g(x) = f\left(\frac{x}{$stretch}\right)</m></choice>
+        </answer>
+      </problem>
+
+      <problem noAutoTitle>
+  
+        <answer>
+          <label>The graph of <m>g(x)</m> is obtained by stretching the graph of <m>f(x)</m> horizontally by a factor of $horizontalStretch. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
+          <choice credit="0"><m>g(x) = $horizontalStretch f(x)</m></choice>
+          <choice><m>g(x) = \frac{1}{$horizontalStretch} f(x)</m></choice>
+          <choice><m>g(x) = f($horizontalStretch x)</m></choice>
+          <choice credit="1"><m>g(x) = f\left(\frac{x}{$horizontalStretch}\right)</m></choice>
+        </answer>
+      </problem>
+
+      <problem noAutoTitle>
+
+  <p>
+    Drag the points <m>A</m> and <m>B</m>
+    so that <m>g(x)=$verticalScale f(x)</m>.
+  </p>
+
+  <graph
+  addControls="slidersOnly"
+  fixAxes
+  grid="1 1"
+  controlsPosition="right">
+
+  <shortDescription>
+    The blue parabola represents the original function f,
+    with fixed reference points V and P.
+    The red parabola represents the transformed function g,
+    with draggable points A and B.
+  </shortDescription>
+    
+
+  <function
+    name="verticalOriginalFunction"
+    styleNumber="1">
+
+    (x-$vx)^2+$vy
+
+  </function>
+
+  <parabola
+    styleNumber="2"
+    vertex="$A2"
+    through="$B2"/>
+
+  <point
+    name="verticalOriginalVertex"
+    coords="($vx,$vy)"
+    styleNumber="1"
+    fixed>
+
+    <label>V</label>
+
+  </point>
+
+  <point
+    name="verticalOriginalPoint"
+    coords="($vx-2,$vy+4)"
+    styleNumber="1"
+    fixed>
+
+    <label>P</label>
+
+  </point>
+
+  <point
+    name="A2"
+    coords="(0,0)"
+    styleNumber="2"
+    draggable="true">
+
+    <label>A</label>
+
+    <constrainToGrid/>
+
+  </point>
+
+  <point
+    name="B2"
+    coords="(2,4)"
+    styleNumber="2"
+    draggable="true">
+
+    <label>B</label>
+
+    <constrainToGrid/>
+
+  </point>
+
+  <legend>
+    <label><m>f(x)</m></label>
+    <label><m>g(x)</m></label>
+  </legend>
+
+</graph>
+
+  <answer>
+
+    <shortDescription>
+      Check the graph of the vertically scaled function.
+    </shortDescription>
+
+    <award>
+
+      <when>
+
+        $A2.x = $vx
+
+        and $A2.y = $verticalScale*$vy
+
+        and
+
+        <boolean
+          allowedErrorInNumbers="0.0001"
+          allowedErrorIsAbsolute>
+
+          ($B2.x-$vx)^2 > 0
+
+          and
+
+          $B2.y =
+          $verticalScale*(($B2.x-$vx)^2+$vy)
+
+        </boolean>
+
+      </when>
+
+    </award>
+
+  </answer>
+<hint>
+
+  <p>
+    The blue graph represents the original function
+    <m>f(x)</m>, with vertex V and reference point P.
+    Move point A to the transformed position of V
+    and point B to the transformed position of P.
+  </p>
+
+  <p>
+    Remember that vertical scaling changes the
+    <m>y</m>-coordinates while keeping the <m>x</m>-coordinates unchanged.
+  </p>
+
+</hint>
+</problem>
+
+      
+    </subsection>
+
+      </cascade>
+    
+  </section>
+
+  <section>
+    <title>
+      Building functions with negative numbers
+    </title>
+
+    <cascade>
+
+      <p>
+        So far, we have only looked at multiplication transformations where we were multiplying by a positive number. Multiplying by a negative number adds a new layer of complexity, so let's look at that now.
+      </p>
+
+      <p>
+        Recall the function <m>f(x)</m> we defined earlier:
+      </p>
+  
+      <tabular startBorder="minor" endBorder="minor" width="30%">
+          <row header bottomBorder="medium">
+            <cell><m>x</m></cell>
+            <cell><m>f(x)</m></cell>
+          </row>
+          <row>
+            <cell>0</cell>
+            <cell>$t0</cell>
+          </row>
+          <row>
+            <cell>1</cell>
+            <cell>$t1</cell>
+          </row>
+          <row>
+            <cell>2</cell>
+            <cell>$t2</cell>
+          </row>
+          <row>
+            <cell>3</cell>
+            <cell>$t3</cell>
+          </row>
+          <row>
+            <cell>4</cell>
+            <cell>$t4</cell>
+          </row>
+        </tabular>
+  
+      <p>
+          Let's define a new function <m>h(x)</m> by the formula <m>h(x) = f(-x) </m>. Because we know the values of <m>f</m> at <m>0, 1, 2, 3,</m> and <m>4</m>, we know the values of <m>h</m> at <m>-4,-3,-2,-1</m>, and <m>0</m>. 
+        </p>
+    
+        <p>
+          Fill in the values of <m>h(x)</m>. 
+        </p>
+    
+        <p>
+          <mathInput name="hm4">
+            <label>
+              <m>h(-4) =</m>
+            </label>
+          </mathInput>
+        </p>
+        <p>
+          <mathInput name="hm3">
+            <label>
+              <m>h(-3) =</m>
+            </label>
+          </mathInput>
+        </p>
+        <p>
+          <mathInput name="hm2">
+            <label>
+              <m>h(-2) =</m>
+            </label>
+          </mathInput>
+        </p>
+        <p>
+          <mathInput name="hm1">
+            <label>
+              <m>h(-1) =</m>
+            </label>
+          </mathInput>
+        </p>
+        <p>
+          <mathInput name="h0">
+            <label>
+              <m>h(0) =</m>
+            </label>
+          </mathInput>
+        </p>
+    
+        <answer>
+          <award>
+            <when>
+              $hm4 = $t4 and
+              $hm3 = $t3 and
+              $hm2 = $t2 and
+              $hm1 = $t1 and 
+              $h0 = $t0
+            </when>
+          </award>
+        </answer>
+    
+        <p>On the graph below, place the points on the graph of <m>h(x)</m>. The points on the graph of <m>f(x)</m> that you already placed are copied for reference. </p>
+  
+      <graph xMax="5" xMin="-5" yMax="5" yMin="-8" addControls="slidersOnly" controlsPosition="right" fixAxes>
+          <point draggable="false" addControls="none">$A</point>
+          <point draggable="false" addControls="none">$B</point>
+          <point draggable="false" addControls="none">$C</point>
+          <point draggable="false" addControls="none">$D</point>
+          <point draggable="false" addControls="none">$E</point>
+          <point name="v" labelIsName styleNumber="2" draggable="!($hgraph.creditAchieved=1)">(-4,0) <constrainToGrid/></point>
+          <point name="w" labelIsName styleNumber="2" draggable="!($hgraph.creditAchieved=1)">(-4,1) <constrainToGrid/></point>
+          <point name="x" labelIsName styleNumber="2" draggable="!($hgraph.creditAchieved=1)">(-4,2) <constrainToGrid/></point>
+          <point name="y" labelIsName styleNumber="2" draggable="!($hgraph.creditAchieved=1)">(-4,3) <constrainToGrid/></point>
+          <point name="z" labelIsName styleNumber="2" draggable="!($hgraph.creditAchieved=1)">(-4,4) <constrainToGrid/></point>
+          <curve through="(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)" hide="!($hgraph.creditAchieved=1)" draggable="false"></curve>
+          <curve through="(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)" hide="!($hgraph.creditAchieved=1)" styleNumber="2" draggable="false"></curve>
+          <shortDescription>Graph with five original points and five movable transformed points.</shortDescription>
+        </graph>
+  
+        <answer unorderedCompare matchPartial name="hgraph">
+          <award>
+            <when>
+              <list type="math">(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</list>
+            </when>
+          </award>
+        </answer>
+  
+        <p>
+          To help you visualize the geometry better, we've drawn in the curves for <m>f</m> and <m>h</m> on this graph. 
+        </p>
+
+      <answer>
+        <label>What best describes the relationship between the graphs of <m>f</m> and <m>h</m>?</label>
+        <choice>The graph of <m>h</m> is obtained by shifting the graph of <m>f</m>.</choice>
+        <choice>The graph of <m>h</m> is obtained by stretching the graph of <m>f</m>.</choice>
+        <choice credit="1">The graph of <m>h</m> is obtained by reflecting the graph of <m>f</m>.</choice>
+        <choice>The graph of <m>h</m> is obtained by some combination of shifting, stretching, and reflecting the graph of <m>f</m>.</choice>
+        <choice>There is no relationship between the two graphs.</choice>
+      </answer>
+
+    </cascade>
+    
+  </section>
+
+  <section>
+    <title>Reflecting graphs</title>
+
+    <cascade>
+
+      <p>
+        Now that we've looked at one example, let's look at reflection transformations more generally. To start with, we will look at the relationship betwen the graphs of <m>f(x)</m> and <m>f(-x)</m>.
+      </p>
+    
+      <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>f(-x)</m> is graphed in red. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed>
+            $F
+            <function styleNumber="2">
+              $$F(-x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(-x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the y-axis.</shortDescription>
+          </graph>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $G
+            <function styleNumber="2">
+              $$G(-x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(-x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the y-axis.</shortDescription>
+          </graph>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            <function>
+              $$H(x+$reflectShift)
+            </function>
+            <function styleNumber="2">
+              $$H(-x+$reflectShift)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(-x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the y-axis.</shortDescription>
+          </graph>
+        </stack>
+      </sideBySide>
+    
+      <p>
+        Use your observations from these graphs to fill in the blanks. 
+      </p>
+    
+      <div sectionWideCheckWork>
+        <p>
+          The graph of <m>f(-x)</m> is a 
+          <answer inline>
+            <shortDescription>Blank in the sentence "f of negative x is a blank reflection of the graph of f of x"</shortDescription>
+            <choice credit="1">horizontal</choice>
+            <choice>vertical</choice>
+          </answer>
+          reflection
+          of the graph of <m>f(x)</m>. 
+        </p>
+        <p>
+          The line of reflection is
+          <answer inline>
+            <shortDescription>Blank in the sentence "The line of reflection is blank"</shortDescription>
+            <choice>the horizontal (x) axis</choice>
+            <choice credit="1">the vertical (y) axis</choice>
+            <choice>another line</choice>
+          </answer>.
+        </p>
+    
+      </div>
+    
+      <p>
+        In summary, the graph of <m>f(-x)</m> is obtained by 
+        <answer >
+          <shortDescription>The graph of f of negative x is obtained by</shortDescription>
+          <choice credit="1">reflecting the graph of <m>f(x)</m> across the <m>y</m>-axis </choice>
+          <choice>reflecting the graph of <m>f(x)</m> across the <m>x</m>-axis </choice>
+          <choice>reflecting the graph of <m>f(x)</m> across a diagonal line </choice>
+        </answer>
+      </p>
+
+      <p>Next, we will look at the transformation <m>-f(x)</m>.</p>
+
+      <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>-f(x)</m> is graphed in red. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed>
+            $F
+            <function styleNumber="2">
+              -$$F(x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>-f(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the x-axis.</shortDescription>
+          </graph>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $G
+            <function styleNumber="2">
+              -$$G(x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>-f(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the x-axis.</shortDescription>
+          </graph>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            $H
+            <function styleNumber="2">
+              -$$H(x)
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the x-axis.</shortDescription>
+          </graph>
+        </stack>
+      </sideBySide>
+    
+      <p>
+        Use your observations from these graphs to fill in the blanks. 
+      </p>
+    
+      <div sectionWideCheckWork>
+        <p>
+          The graph of <m>-f(x)</m> is a 
+          <answer inline>
+            <shortDescription>Blank in the sentence "negative f of x is a blank reflection of the graph of f of x"</shortDescription>
+            <choice>horizontal</choice>
+            <choice credit="1">vertical</choice>
+          </answer>
+          reflection
+          of the graph of <m>f(x)</m>. 
+        </p>
+        <p>
+          The line of reflection is
+          <answer inline>
+            <shortDescription>Blank in the sentence "The line of reflection is blank"</shortDescription>
+            <choice credit="1">the horizontal (x) axis</choice>
+            <choice>the vertical (y) axis</choice>
+            <choice>another line</choice>
+          </answer>.
+        </p>
+    
+      </div>
+    
+      <p>
+        In summary, the graph of <m>-f(x)</m> is obtained by 
+        <answer >
+          <shortDescription>The graph of negative f of x is obtained by</shortDescription>
+          <choice>reflecting the graph of <m>f(x)</m> across the <m>y</m>-axis </choice>
+          <choice credit="1">reflecting the graph of <m>f(x)</m> across the <m>x</m>-axis </choice>
+          <choice>reflecting the graph of <m>f(x)</m> across a diagonal line </choice>
+        </answer>
+      </p>
+
+    </cascade>
+  </section>
+
+  <aside>
+    <title>Useful tips</title>
+
+    <p>
+      All the transformations look pretty similar, so it can be tricky to keep track of what each one does. I use a table like this one to help me remember what each transformation does.
+    </p>
+
+    <tabular>
+      <row header bottomBorder="medium">
+        <cell></cell>
+        <cell>Addition</cell>
+        <cell>Multiplication</cell>
+        <cell>Negation</cell>
+      </row>
+      <row>
+        <cell endBorder="medium">Outside parentheses </cell>
+        <cell><m>f(x)+k</m></cell>
+        <cell><m>kf(x)</m></cell>
+        <cell><m>-f(x)</m></cell>
+      </row>
+      <row>
+        <cell endBorder="medium">Inside parentheses </cell>
+        <cell><m>f(x+k)</m></cell>
+        <cell><m>f(kx)</m></cell>
+        <cell><m>f(-x)</m></cell>
+      </row>
+    </tabular>
+
+    <p>
+      The transformations in the addition column are shifts while the transformations in the multiplication column are stretches/compressions, which hopefully matches the intuitive sense you have about the difference between addition and multiplication. The transformations in the negation column are reflections, which may be somewhat less intuitive. 
+    </p>
+    <p>
+      The transformations outside the parentheses are farther from the <m>x</m> (which makes them closer to <m>y</m>). Since the <m>y</m>-axis is the vertical axis, those transformations move the graph vertically. These vertical transformations behave the way you want them to, where adding a positive number moves the graph up (in the positive direction) and multiplying by a number greater than 1 stretches the graph. A vertical reflection is a reflection across the <m>x</m>-axis.
+    </p>
+    <p>
+      The transformations inside the parentheses are close to the <m>x</m>, which is the horizontal axis in a graph. So, these transformations move the graph horizontally. However, these transformations happen <alert>before</alert> applying <m>f</m>, which makes them behave counterintuitively. Adding a positive number shifts the graph to the left (in the negative direction) and multiplying by a number greater than 1 compresses the graph. A horizontal reflection is a reflection across the <m>y</m>-axis. 
+    </p>
+
+  </aside>
+<section boxed>
+
+  <title>Even and Odd Functions: Connecting Reflections and Symmetry</title>
+
+  <setup>
+
+    <selectFromSequence name="symEvenK"
+      from="1" to="3"/>
+
+    <selectFromSequence name="symOddK"
+      from="1" to="3"/>
+
+    <selectFromSequence name="symNeitherA"
+      from="2" to="4"/>
+
+    <selectFromSequence name="symNeitherB"
+      from="1" to="3"/>
+
+    <number name="symEvenY">
+      4-$symEvenK
+    </number>
+
+    <number name="symOddY">
+      8-2*$symOddK
+    </number>
+
+    <math name="symEvenFormula"
+      simplify="numbersPreserveOrder">
+      x^2-$symEvenK
+    </math>
+
+    <math name="symOddFormula"
+      simplify="numbersPreserveOrder">
+      x^3-$symOddK*x
+    </math>
+
+  </setup>
+
+  <p>
+    We have seen how reflections change the graph of a
+    function. For certain functions, a reflection or
+    rotation produces exactly the same graph.
+    Explore the following functions to discover
+    these relationships.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+<problem boxed>
+      <title>Function A</title>
+
+      <me>f(x)=$symEvenFormula</me>
+
+      <graph
+        size="medium"
+        xMin="-4" xMax="4"
+        yMin="-10" yMax="10"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An upward-facing parabola symmetric about
+          the y-axis. Two points are marked at
+          (-2,$symEvenY) and (2,$symEvenY).
+        </shortDescription>
+
+        <function styleNumber="1">
+          $symEvenFormula
+        </function>
+
+        <point
+          coords="(-2,$symEvenY)"
+          fixed styleNumber="2">
+
+          <label>A</label>
+
+        </point>
+
+        <point
+          coords="(2,$symEvenY)"
+          fixed styleNumber="2">
+
+          <label>B</label>
+
+        </point>
+
+        <lineSegment
+          endpoints="(-2,$symEvenY) (2,$symEvenY)"
+          draggable="false"
+          lineStyle="dashed"
+          styleNumber="3"/>
+
+      </graph>
+
+      <p>
+        <answer>
+          <label><m>f(2)=</m></label>
+          $symEvenY
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label><m>f(-2)=</m></label>
+          $symEvenY
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label><m>f(-x)=</m></label>
+          $symEvenFormula
+        </answer>
+      </p>
+    
+
+      <p> <answer name="symEvenCheck">
+<label>Which relationship is satisfied?</label>
+        <choice credit="1">
+          <m>f(-x)=f(x)</m>
+        </choice>
+
+        <choice>
+          <m>f(-x)=-f(x)</m>
+        </choice>
+
+        <choice>Neither relationship</choice>
+
+      </answer></p>
+
+      <conditionalContent
+        condition="$symEvenCheck.creditAchieved = 1">
+
+        <p>
+          Reflecting the graph across the y-axis
+          produces the original graph.
+          Therefore, the y-axis is a line of symmetry.
+        </p>
+
+      </conditionalContent>
+</problem>
+    </stack>
+
+
+    <stack>
+<problem boxed>
+      <title>Function B</title>
+
+      <me>g(x)=$symOddFormula</me>
+
+      <graph
+        size="medium"
+        xMin="-4" xMax="4"
+        yMin="-10" yMax="10"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A cubic function with rotational symmetry
+          about the origin. Two points are marked at
+          (-2,-$symOddY) and (2,$symOddY).
+          A dashed segment connecting these points
+          passes through the origin.
+        </shortDescription>
+
+        <function styleNumber="1">
+          $symOddFormula
+        </function>
+
+        <point
+          coords="(-2,-$symOddY)"
+          fixed styleNumber="2">
+
+          <label>C</label>
+
+        </point>
+
+        <point
+          coords="(2,$symOddY)"
+          fixed styleNumber="2">
+
+          <label>D</label>
+
+        </point>
+
+        <point coords="(0,0)"
+          fixed styleNumber="3">
+
+          <label>O</label>
+
+        </point>
+
+        <lineSegment
+          endpoints="(-2,-$symOddY) (2,$symOddY)"
+          draggable="false"
+          lineStyle="dashed"
+          styleNumber="3"/>
+
+      </graph>
+
+      <p>
+        <answer>
+          <label><m>g(2)=</m></label>
+          $symOddY
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label><m>g(-2)=</m></label>
+          -$symOddY
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label><m>g(-x)=</m></label>
+          -x^3+$symOddK*x
+        </answer>
+      </p>
+
+     
+
+     <p>  <answer name="symOddCheck">
+<label> Which relationship is satisfied?</label>
+        <choice>
+          <m>g(-x)=g(x)</m>
+        </choice>
+
+        <choice credit="1">
+          <m>g(-x)=-g(x)</m>
+        </choice>
+
+        <choice>Neither relationship</choice>
+
+      </answer></p>
+
+      <conditionalContent
+        condition="$symOddCheck.creditAchieved = 1">
+
+        <p>
+          Reflecting the graph across the y-axis
+          and then across the x-axis produces
+          the original graph.
+          This is equivalent to a rotation of
+          180 degrees about the origin.
+        </p>
+
+      </conditionalContent>
+</problem>
+    </stack>
+
+  </sideBySide>
+
+
+  <aside boxed>
+
+    <title>Connecting Algebraic and Graphical Symmetry</title>
+
+    <p>
+      For a function to be even or odd, its domain
+      must be symmetric about zero. Whenever x is
+      in the domain, -x must also be in the domain.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+        <cell endBorder="minor">Function type</cell>
+        <cell endBorder="minor">Algebraic condition</cell>
+        <cell>Graphical symmetry</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">Even</cell>
+        <cell endBorder="minor">
+          <m>f(-x)=f(x)</m>
+        </cell>
+        <cell>Symmetry about the y-axis</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">Odd</cell>
+        <cell endBorder="minor">
+          <m>f(-x)=-f(x)</m>
+        </cell>
+        <cell>Rotational symmetry about the origin</cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor">Neither</cell>
+        <cell endBorder="minor">
+          Neither condition is satisfied
+        </cell>
+        <cell>Neither of these symmetries</cell>
+      </row>
+
+    </tabular>
+
+    <p>
+      An even function has the y-axis as a line
+      of symmetry. An odd function has point
+      symmetry about the origin, rather than
+      requiring a particular line of symmetry.
+    </p>
+
+    <p>
+      A function may have other lines of symmetry
+      without being even or odd.
+    </p>
+
+  </aside>
+
+
+  <problem noAutoTitle>
+
+    <p>
+      Consider the function
+      <m>h(x)=$symNeitherA x+$symNeitherB</m>.
+    </p>
+
+    <p>
+      <answer>
+        <label><m>h(-x)=</m></label>
+        -$symNeitherA*x+$symNeitherB
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+        <label><m>-h(x)=</m></label>
+        -$symNeitherA*x-$symNeitherB
+      </answer>
+    </p>
+
+    <answer shuffleOrder>
+
+      <label>
+        Classify the function using your results.
+      </label>
+
+      <choice>Even</choice>
+
+      <choice>Odd</choice>
+
+      <choice credit="1">Neither even nor odd</choice>
+
+    </answer>
+
+  </problem>
+
+</section>
+  <section boxed>
+    <title>Review questions</title>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that involve shifting.</label>
+      <choice credit="1"><m>f(x+k)</m></choice>
+      <choice credit="1"><m>f(x)+k</m></choice>
+      <choice><m>f(kx)</m></choice>
+      <choice><m>kf(x)</m></choice>
+      <choice><m>f(-x)</m></choice>
+      <choice><m>-f(x)</m></choice>
+    </answer>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that involve stretching or compression.</label>
+      <choice><m>f(x+k)</m></choice>
+      <choice><m>f(x)+k</m></choice>
+      <choice credit="1"><m>f(kx)</m></choice>
+      <choice credit="1"><m>kf(x)</m></choice>
+      <choice><m>f(-x)</m></choice>
+      <choice><m>-f(x)</m></choice>
+    </answer>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that involve reflections.</label>
+      <choice><m>f(x+k)</m></choice>
+      <choice><m>f(x)+k</m></choice>
+      <choice ><m>f(kx)</m></choice>
+      <choice ><m>kf(x)</m></choice>
+      <choice credit="1"><m>f(-x)</m></choice>
+      <choice credit="1"><m>-f(x)</m></choice>
+    </answer>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that involve horizontal movement.</label>
+      <choice credit="1"><m>f(x+k)</m></choice>
+      <choice><m>f(x)+k</m></choice>
+      <choice credit="1"><m>f(kx)</m></choice>
+      <choice><m>kf(x)</m></choice>
+      <choice credit="1"><m>f(-x)</m></choice>
+      <choice><m>-f(x)</m></choice>
+    </answer>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that involve vertical movement.</label>
+      <choice><m>f(x+k)</m></choice>
+      <choice credit="1"><m>f(x)+k</m></choice>
+      <choice><m>f(kx)</m></choice>
+      <choice credit="1"><m>kf(x)</m></choice>
+      <choice><m>f(-x)</m></choice>
+      <choice credit="1"><m>-f(x)</m></choice>
+    </answer>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that leave the <m>x</m>-intercepts in the same place.</label>
+      <choice><m>f(x+k)</m></choice>
+      <choice><m>f(x)+k</m></choice>
+      <choice><m>f(kx)</m></choice>
+      <choice credit="1"><m>kf(x)</m></choice>
+      <choice><m>f(-x)</m></choice>
+      <choice credit="1"><m>-f(x)</m></choice>
+    </answer>
+
+    <answer selectMultiple matchPartial>
+      <label>Choose the transformations of <m>f(x)</m> that leave the <m>y</m>-intercepts in the same place.</label>
+      <choice><m>f(x+k)</m></choice>
+      <choice><m>f(x)+k</m></choice>
+      <choice credit="1"><m>f(kx)</m></choice>
+      <choice><m>kf(x)</m></choice>
+      <choice credit="1"><m>f(-x)</m></choice>
+      <choice><m>-f(x)</m></choice>
+    </answer>
+  </section>
+
+  <section boxed>
+    <title>Bonus: Inverse functions</title>
+
+    <cascade>
+    
+    <p>
+      Finally, let's look at the relationship between <m>f(x)</m> and <m>f^{-1}(x)</m>. 
+    </p>
+
+    <p>
+        In each graph below, the function <m>f(x)</m> is graphed in blue and the function <m>f^{-1}(x)</m> is graphed in red. 
+      </p>
+    
+      <sideBySide margins="2%">
+        <stack>
+          <graph fixed xMax="10" xMin="-1" yMax="10" yMin="-1">
+            <function domain="[0,10]">
+              x^2
+            </function>
+            <function styleNumber="2">
+              sqrt(x)
+            </function>
+            <function styleNumber="3" lineStyle="dashed" hide="!($inverserefln.creditAchieved)">
+              x
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f^{-1}(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the diagonal line y equals x.</shortDescription>
+          </graph>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            <function>
+              e^x
+            </function>
+            <function styleNumber="2">
+              ln(x)
+            </function>
+            <function styleNumber="3" lineStyle="dashed" hide="!($inverserefln.creditAchieved)">
+              x
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f^{-1}(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the diagonal line y equals x.</shortDescription>
+          </graph>
+        </stack>
+    
+        <stack>
+          <graph fixed>
+            <function>
+              $linearSlope x+$linearIntercept
+            </function>
+            <function styleNumber="2">
+              (x-$linearIntercept)/$linearSlope
+            </function>
+            <function styleNumber="3" lineStyle="dashed" hide="!($inverserefln.creditAchieved)">
+              x
+            </function>
+            <legend>
+              <label><m>f(x)</m></label>
+              <label><m>f^{-1}(x)</m></label>
+            </legend>
+            <shortDescription>A graph with two functions. f of x appears in blue while f of negative x appears in red. The red function is a mirror image of the blue function, where the mirror is placed along the diagonal line y equals x.</shortDescription>
+          </graph>
+        </stack>
+      </sideBySide>
+    
+    <p>
+      The graph of <m>f^{-1}(x)</m> is a reflection of the graph of <m>f(x)</m>. 
+    <answer name="inverserefln">
+      <label>The line of reflection is</label>
+      <choice>the horizontal (x) axis</choice>
+      <choice>the vertical (y) axis</choice>
+      <choice credit="1">another line</choice>
+    </answer>
+    </p>
+
+    </cascade>
+  </section>
+
+    
+</cascade>
