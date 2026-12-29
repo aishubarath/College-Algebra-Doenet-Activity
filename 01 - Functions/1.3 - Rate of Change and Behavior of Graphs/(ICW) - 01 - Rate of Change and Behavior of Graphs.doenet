@@ -1,4 +1,5 @@
 <document>
+  <stylePalette palette="okabeIto" />
 <title>Exploring Rate of Change and Behavior of Graphs</title>
 
 <section boxed><title>Learning Target</title>
@@ -442,7 +443,7 @@
         </cell>
 
         <cell endBorder="major">
-          <answer>
+          <answer name="ans1">
             <shortDescription>
               Average rate of change of f from
               $compareStart to $compareEndOne
@@ -452,7 +453,7 @@
         </cell>
 
         <cell>
-          <answer>
+          <answer name="ans2">
             <shortDescription>
               Average rate of change of g from
               $compareStart to $compareEndOne
@@ -470,7 +471,7 @@
         </cell>
 
         <cell endBorder="major">
-          <answer>
+          <answer name="ans3">
             <shortDescription>
               Average rate of change of f from
               $compareStart to $compareEndTwo
@@ -480,7 +481,7 @@
         </cell>
 
         <cell>
-          <answer>
+          <answer name="ans4">
             <shortDescription>
               Average rate of change of g from
               $compareStart to $compareEndTwo
@@ -498,7 +499,7 @@
         </cell>
 
         <cell endBorder="major">
-          <answer>
+          <answer name="ans5">
             <shortDescription>
               Average rate of change of f from
               $compareStart to $compareEndThree
@@ -508,7 +509,7 @@
         </cell>
 
         <cell>
-          <answer>
+          <answer name="ans6">
             <shortDescription>
               Average rate of change of g from
               $compareStart to $compareEndThree
@@ -526,7 +527,7 @@
         </cell>
 
         <cell endBorder="major">
-          <answer>
+          <answer name="ans7">
             <shortDescription>
               Average rate of change of f from
               $compareStart to $compareEndFour
@@ -536,7 +537,7 @@
         </cell>
 
         <cell>
-          <answer>
+          <answer name="ans8">
             <shortDescription>
               Average rate of change of g from
               $compareStart to $compareEndFour
@@ -556,7 +557,7 @@
     <title>Making Connections</title>
 
     <p>
-      <answer>
+      <answer name="ans9">
 
         <choiceInput inline>
 
@@ -573,7 +574,7 @@
 
       </answer>,
 
-      <answer>
+      <answer name="ans10">
 
         <choiceInput inline>
 
@@ -599,7 +600,7 @@
       <m>[$compareStart,$compareEndThree]</m>,
       the average rate of change of the nonlinear function is
 
-      <answer>
+      <answer name="ans11">
 
         <shortDescription>
           Average rate of change
@@ -753,28 +754,28 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans12">
         <label><m>f($arcLeft)=</m></label>
         $arcLeftOutput
       </answer>
     </p>
 
     <p>
-      <answer>
+      <answer name="ans13">
         <label><m>f($arcRight)=</m></label>
         $arcRightOutput
       </answer>
     </p>
 
     <p>
-      <answer>
+      <answer name="ans14">
         <label>Change in output:</label>
         $arcOutputChange
       </answer>
     </p>
 
     <p>
-      <answer>
+      <answer name="ans15">
         <label>Change in input:</label>
         $arcWidth
       </answer>
@@ -902,7 +903,7 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="ans16">
             <label>
               Over <m>[$tabX1,$tabX2]</m>:
             </label>
@@ -911,7 +912,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans17">
             <label>
               Over <m>[$tabX2,$tabX3]</m>:
             </label>
@@ -920,7 +921,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans18">
             <label>
               Over <m>[$tabX1,$tabX4]</m>:
             </label>
@@ -1002,14 +1003,14 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans19">
             <label><m>f(-2)=</m></label>
             2
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="ans20">
             <label><m>f(2)=</m></label>
             2
           </answer>
@@ -1027,7 +1028,7 @@
           </answer>
         </p>
 
-        <conditionalContent
+        <conditionalContent name="cc1"
           condition="$zeroAverageAnswer.creditAchieved = 1">
 
           <p>
@@ -1109,7 +1110,7 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="ans21">
 
             <label>
               Average rate of change over [-4,4]:
@@ -1121,21 +1122,21 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans22">
             <label>Decreasing interval:</label>
             (-2,1)
           </answer>
         </p>
 
         <p>
-          <answer unorderedCompare>
+          <answer name="ans23" unorderedCompare>
             <label>Increasing intervals:</label>
             (-4,-2) union (1,4)
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="ans24">
 
             <label>
               Is the function increasing throughout [-4,4]?
@@ -1219,7 +1220,7 @@
 
       </answer>
 
-      <answer>
+      <answer name="ans25">
         <choiceInput inline>
 
           <shortDescription>
@@ -1247,7 +1248,7 @@
 
     <p>
 
-      <answer>
+      <answer name="ans26">
         <choiceInput inline>
 
           <label>On average, the</label>
@@ -1259,7 +1260,7 @@
         </choiceInput>
       </answer>
 
-      <answer>
+      <answer name="ans27">
         <choiceInput inline>
 
           <label>is</label>
@@ -1273,7 +1274,7 @@
         </choiceInput>
       </answer>
 
-      <answer>
+      <answer name="ans28">
 
         <label>at a rate of</label>
 
@@ -1286,7 +1287,7 @@
 
       </answer>
 
-      <answer>
+      <answer name="ans29">
         <choiceInput inline>
 
           <shortDescription>
@@ -1397,7 +1398,7 @@
 
       </answer>
 
-      <answer>
+      <answer name="ans30">
         <choiceInput inline>
 
           <shortDescription>
@@ -1427,7 +1428,7 @@
 
     <p>
 
-      <answer>
+      <answer name="ans31">
         <choiceInput inline>
 
           <label>On average, the</label>
@@ -1439,7 +1440,7 @@
         </choiceInput>
       </answer>
 
-      <answer>
+      <answer name="ans32">
         <choiceInput inline>
 
           <label>are</label>
@@ -1453,7 +1454,7 @@
         </choiceInput>
       </answer>
 
-      <answer>
+      <answer name="ans33">
 
         <label>at a rate of</label>
 
@@ -1468,7 +1469,7 @@
 
       </answer>
 
-      <answer>
+      <answer name="ans34">
         <choiceInput inline>
 
           <shortDescription>
@@ -1773,7 +1774,7 @@
 
       <p>
 
-        <answer>
+        <answer name="ans35">
           <choiceInput inline>
 
             <label>
@@ -1795,7 +1796,7 @@
 
       <p>
 
-        <answer>
+        <answer name="ans36">
           <choiceInput inline>
 
             <label>
@@ -1817,7 +1818,7 @@
 
       <p>
 
-        <answer>
+        <answer name="ans37">
           <choiceInput inline>
 
             <label>
@@ -1839,7 +1840,7 @@
 
       <p>
 
-        <answer>
+        <answer name="ans38">
           <choiceInput inline>
 
             <label>
@@ -1894,7 +1895,7 @@
   </aside>
 
     <p>
-      <answer>
+      <answer name="ans39">
 
         <label>Increasing interval(s):</label>
         <description>Use the union symbol when more than one interval is required.</description>
@@ -1906,7 +1907,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans40">
 
         <label>Decreasing interval(s):</label>
  <description>Use the union symbol when more than one interval is required.</description>
@@ -1916,7 +1917,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans41">
 
         <label>Constant interval(s):</label>
  <description>Use the union symbol when more than one interval is required.</description>
@@ -1935,7 +1936,7 @@
     </p>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans42" unorderedCompare>
 
         <label>
           At which <m>x</m>-values is <m>f(x)=0</m>?
@@ -1954,7 +1955,7 @@
     </p>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans43" unorderedCompare>
 
         <label><m>x</m>-intercepts of  <m>f</m>:</label>
 
@@ -1973,7 +1974,7 @@
 
     <p>
 
-      <answer>
+      <answer name="ans44">
         <choiceInput inline>
 
           <label>
@@ -1992,7 +1993,7 @@
 
     <p>
 
-      <answer>
+      <answer name="ans45">
         <choiceInput inline>
 
           <label>
@@ -2011,7 +2012,7 @@
 
     <p>
 
-      <answer>
+      <answer name="ans46">
         <choiceInput inline>
 
           <label>
@@ -2061,7 +2062,7 @@
   </aside>
 
     <p>
-      <answer>
+      <answer name="ans47">
 
         <label>
           Positive interval(s), where <m>f(x)>0</m>:
@@ -2073,7 +2074,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans48">
 
         <label>
           Negative interval(s), where <m>f(x)&lt;0</m>:
@@ -2086,7 +2087,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans49">
 
         <label>
           Where is  <m>f</m> increasing and positive?
@@ -2098,7 +2099,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans50">
 
         <label>
           Where is  <m>f</m> increasing and negative?
@@ -2111,7 +2112,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans51">
 
         <label>
           Where is <m>f</m> decreasing and positive?
@@ -2123,7 +2124,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans52">
 
         <label>
           Where is  <m>f</m> decreasing and negative?
@@ -2135,7 +2136,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans53">
 
         <label>
           Where is  <m>f</m> constant and positive?
@@ -2254,7 +2255,7 @@
       </p>
 
       <p>
-        <answer unorderedCompare>
+        <answer name="ans54" unorderedCompare>
 
           <label><m>x</m>-values:</label>
 
@@ -2273,7 +2274,7 @@
       </p>
 
       <p>
-        <answer unorderedCompare>
+        <answer name="ans55" unorderedCompare>
 
           <label><m>x</m>-values:</label>
 
@@ -2287,7 +2288,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="ans56">
 
           <label>Highest output on the entire graph:</label>
 
@@ -2297,7 +2298,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="ans57">
 
           <label>Lowest output on the entire graph:</label>
 
@@ -2347,7 +2348,7 @@
   </aside>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans58" unorderedCompare>
 
         <label>Local maximum value(s):</label>
 
@@ -2361,7 +2362,7 @@
     </p>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans59" unorderedCompare>
 
         <label>Local minimum value(s):</label>
 
@@ -2375,7 +2376,7 @@
     </p>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans60" unorderedCompare>
 
         <label>Local maximum point(s):</label>
 
@@ -2390,7 +2391,7 @@
     </p>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans61" unorderedCompare>
 
         <label>Local minimum point(s):</label>
 
@@ -2405,7 +2406,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans62">
 
         <label>Absolute maximum value:</label>
 
@@ -2415,7 +2416,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans63">
 
         <label>
           <m>x</m>-value where the absolute maximum occurs:
@@ -2427,7 +2428,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans64">
 
         <label>Absolute minimum value:</label>
 
@@ -2437,7 +2438,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans65">
 
         <label>
           <m>x</m>-value where the absolute minimum occurs:
@@ -2549,21 +2550,21 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="ans66">
             <label>Domain of  <m>f</m>:</label>
             [$pracX1,$pracX6]
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="ans67">
             <label>Range of  <m>f</m>:</label>
             [$pracY6,$pracY2]
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="ans68">
             <label>Increasing interval(s):</label>
 
             ($pracX1,$pracX2) union
@@ -2573,7 +2574,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans69">
             <label>Decreasing interval(s):</label>
 
             ($pracX2,$pracX3) union
@@ -2583,7 +2584,7 @@
         </p>
 
         <p>
-          <answer unorderedCompare>
+          <answer name="ans70" unorderedCompare>
 
             <label>Local maximum point(s):</label>
 
@@ -2597,7 +2598,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans71">
 
             <label>Local minimum point:</label>
 
@@ -2611,14 +2612,14 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans72">
             <label>Absolute maximum value:</label>
             $pracY2
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="ans73">
             <label>Absolute minimum value:</label>
             $pracY6
           </answer>
@@ -2634,7 +2635,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans74">
 
         <label>
           Over <m>[$pracX1,$pracX2]</m>:
@@ -2646,7 +2647,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans75">
 
         <label>
           Over <m>[$pracX2,$pracX3]</m>:
@@ -2658,7 +2659,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans76">
 
         <label>
           Over <m>[$pracX1,$pracX6]</m>:
@@ -2737,7 +2738,7 @@
     <stack>
 
       <p>
-        <answer>
+        <answer name="ans77">
 
           <label>Relative maximum point:</label>
 
@@ -2751,7 +2752,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="ans78">
 
           <label>Relative minimum point:</label>
 
@@ -2765,7 +2766,7 @@
       </p>
 
       <p>
-        <answer type="text">
+        <answer name="ans79" type="text">
 
           <label>Absolute maximum value:</label>
 
@@ -2780,7 +2781,7 @@
       </p>
 
       <p>
-        <answer type="text">
+        <answer name="ans80" type="text">
 
           <label>Absolute minimum value:</label>
 
@@ -2920,7 +2921,7 @@
     <stack>
 
       <p>
-        <answer>
+        <answer name="ans81">
 
           <label>Relative maximum point:</label>
 
@@ -2934,7 +2935,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="ans82">
 
           <label>Relative minimum point:</label>
 
@@ -2948,7 +2949,7 @@
       </p>
 
       <p>
-        <answer type="text">
+        <answer name="ans83" type="text">
 
           <label>Absolute maximum value:</label>
 
@@ -2963,7 +2964,7 @@
       </p>
 
       <p>
-        <answer type="text">
+        <answer name="ans84" type="text">
 
           <label>Absolute minimum value:</label>
 

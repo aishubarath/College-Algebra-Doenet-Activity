@@ -1,5 +1,6 @@
 
 <document>
+  <stylePalette palette="okabeIto" />
   <title>Functions and Function Notation</title>
 
   <section boxed>
@@ -21,7 +22,7 @@
 
     <p>Suppose you purchase three notebooks. Determine the total cost.</p>
 
-    <p><answer><label>Total cost in dollars:</label><math simplify>$price*3</math></answer></p>
+    <p><answer name="ans1"><label>Total cost in dollars:</label><math simplify>$price*3</math></answer></p>
 
     <p>What would happen to the total cost if you purchased a different number of notebooks?</p>
 
@@ -86,12 +87,12 @@
     <stack>
       <me>y=3x+5</me>
 
-      <p><answer type="text">
+      <p><answer name="ans2" type="text">
         <label>Independent variable:</label>
         x
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans3" type="text">
         <label>Dependent variable:</label>
         y
       </answer></p>
@@ -100,12 +101,12 @@
     <stack>
       <me>h=-16t^2+64t+5</me>
 
-      <p><answer type="text">
+      <p><answer name="ans4" type="text">
         <label>Independent variable:</label>
         t
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans5" type="text">
         <label>Dependent variable:</label>
         h
       </answer></p>
@@ -116,12 +117,12 @@
     <stack>
       <me>25n+10=C</me>
 
-      <p><answer type="text">
+      <p><answer name="ans6" type="text">
         <label>Independent variable:</label>
         n
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans7" type="text">
         <label>Dependent variable:</label>
         C
       </answer></p>
@@ -130,12 +131,12 @@
     <stack>
       <me>P=500(1.05)^t</me>
 
-      <p><answer type="text">
+      <p><answer name="ans8" type="text">
         <label>Independent variable:</label>
         t
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans9" type="text">
         <label>Dependent variable:</label>
         P
       </answer></p>
@@ -146,12 +147,12 @@
     <stack>
       <me>A=\pi r^2</me>
 
-      <p><answer type="text">
+      <p><answer name="ans10" type="text">
         <label>Independent variable:</label>
         r
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans11" type="text">
         <label>Dependent variable:</label>
         A
       </answer></p>
@@ -160,12 +161,12 @@
     <stack>
       <me>\frac{120}{s}=t</me>
 
-      <p><answer type="text">
+      <p><answer name="ans12" type="text">
         <label>Independent variable:</label>
         s
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans13" type="text">
         <label>Dependent variable:</label>
         t
       </answer></p>
@@ -176,12 +177,12 @@
     <stack>
       <me>d=|x-5|</me>
 
-      <p><answer type="text">
+      <p><answer name="ans14" type="text">
         <label>Independent variable:</label>
         x
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans15" type="text">
         <label>Dependent variable:</label>
         d
       </answer></p>
@@ -192,12 +193,12 @@
 
       <p>Assume g is a fixed constant.</p>
 
-      <p><answer type="text">
+      <p><answer name="ans16" type="text">
         <label>Independent variable:</label>
         h
       </answer></p>
 
-      <p><answer type="text">
+      <p><answer name="ans17" type="text">
         <label>Dependent variable:</label>
         v
       </answer></p>
@@ -255,24 +256,24 @@
 
     <sideBySide widths="48% 48%">
       <stack>
-        <p><answer type="text">
+        <p><answer name="ans18" type="text">
           <label>Function name:</label>
           C
         </answer></p>
 
-        <p><answer type="text">
+        <p><answer name="ans19" type="text">
           <label>Input variable:</label>
           n
         </answer></p>
       </stack>
 
       <stack>
-        <p><answer>
+        <p><answer name="ans20">
           <label>Output in function notation:</label>
           C(n)
         </answer></p>
 
-        <p><answer>
+        <p><answer name="ans21">
           <label>Mathematical rule:</label>
           <math>$price n</math>
         </answer></p>
@@ -345,7 +346,7 @@
     <me>C(5)</me>
 
     <p>
-      <answer>
+      <answer name="ans22">
         <label>Determine the output:</label>
         <math simplify>$price*5</math>
       </answer>
@@ -359,7 +360,7 @@
     <me>C(n)=<number>$price*8</number></me>
 
     <p>
-      <answer>
+      <answer name="ans23">
         <label>Determine the input:</label>
         8
       </answer>
@@ -505,7 +506,7 @@
 
     <p>$notationError.feedbacks</p>
 
-    <p><answer>
+    <p><answer name="ans24">
       <label>Determine the correct value of <m>f(2)</m>:</label>
       7
     </answer></p>
@@ -757,7 +758,7 @@
     </answer>
 
     <p>$q3.feedbacks</p>
-    <conditionalContent condition="$q3.creditAchieved = 1">
+    <conditionalContent name="cc1" condition="$q3.creditAchieved = 1">
     <aside boxed>
       <title>Definition of a Function</title>
 
@@ -951,7 +952,7 @@
     <math>$b</math>
   </answer>
 
-  <conditionalContent condition="$missingOutput.creditAchieved = 1">
+  <conditionalContent name="cc2" condition="$missingOutput.creditAchieved = 1">
 
   <p>Now consider adding another ordered pair to the relation  <m>(4,m)</m>.</p>
 
@@ -1110,7 +1111,7 @@
 
 <p>$q4.feedbacks</p>
 
-<conditionalContent condition="$q4.creditAchieved = 1">
+<conditionalContent name="cc3" condition="$q4.creditAchieved = 1">
 
   <aside boxed>
     <title>Vertical Line Test</title>

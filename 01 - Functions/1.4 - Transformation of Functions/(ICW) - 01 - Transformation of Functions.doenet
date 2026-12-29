@@ -1,3 +1,4 @@
+<stylePalette palette="okabeIto" />
 <setup>
   <selectFromSequence name="t0" from="-3" to="-1"/>
   <selectFromSequence name="t1" from="2" to="4"/>
@@ -96,7 +97,7 @@
       <answer unorderedCompare matchPartial name="fgraph">
         <award>
           <when>
-            <list type="math">$A $B $C $D $E</list> = <list type="math">(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)</list>
+            <mathList>$A $B $C $D $E</mathList> = <mathList>(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)</mathList>
           </when>
         </award>
       </answer>
@@ -145,7 +146,7 @@
         </mathInput>
       </p>
   
-      <answer>
+      <answer name="ans1">
         <award>
           <when>
             $gm1 = $gy0 and 
@@ -178,7 +179,7 @@
       <answer unorderedCompare matchPartial name="ggraph">
         <award>
           <when>
-            <list type="math">$a $b $c $d $e</list> = <list type="math">($gx0,$gy0) ($gx1,$gy1) ($gx2,$gy2) ($gx3,$gy3) ($gx4,$gy4)</list>
+            <mathList>$a $b $c $d $e</mathList> = <mathList>($gx0,$gy0) ($gx1,$gy1) ($gx2,$gy2) ($gx3,$gy3) ($gx4,$gy4)</mathList>
           </when>
         </award>
       </answer>
@@ -187,7 +188,7 @@
         To help you visualize the geometry better, we've drawn in the curves for <m>f</m> and <m>g</m> on this graph. 
       </p>
 
-      <answer>
+      <answer name="ans2">
         <label>What best describes the relationship between the graphs of <m>f</m> and <m>g</m>?</label>
         <choice credit="1">The graph of <m>g</m> is obtained by shifting the graph of <m>f</m>.</choice>
         <choice>The graph of <m>g</m> is obtained by stretching the graph of <m>f</m>.</choice>
@@ -274,12 +275,12 @@
       <div sectionWideCheckWork>
         <p>
           The graph of <m>f(x+k)</m> is a 
-          <answer inline>
+          <answer name="ans3" inline>
             <shortDescription>First blank in the sentence "f of (x plus k) is a blank blank of the graph of f of x"</shortDescription>
             <choice credit="1">horizontal</choice>
             <choice>vertical</choice>
           </answer>
-          <answer inline>
+          <answer name="ans4" inline>
             <shortDescription>Second blank in the sentence "f of (x plus k) is a blank blank of the graph of f of x"</shortDescription>
             <choice credit="1">shift</choice>
             <choice>stretch/compression</choice>
@@ -288,7 +289,7 @@
         </p>
         <p>
           When the value of <m>k</m> is positive, the graph of <m>f(x+k)</m> is 
-          <answer inline>
+          <answer name="ans5" inline>
             <shortDescription>Blank in the sentence "when the value of k is positive the graph of f of (x plus k) is blank the graph of f of x"</shortDescription>
             <choice>to the right of</choice>
             <choice credit="1">to the left of</choice>
@@ -299,7 +300,7 @@
         </p>
         <p>
           When the value of <m>k</m> is negative, the graph of <m>f(x+k)</m> is 
-          <answer inline>
+          <answer name="ans6" inline>
             <shortDescription>Blank in the sentence "when the value of k is negative the graph of f of (x plus k) is blank the graph of f of x"</shortDescription>
             <choice credit="1">to the right of</choice>
             <choice>to the left of</choice>
@@ -313,7 +314,7 @@
     
       <p>
         In summary, the graph of <m>f(x+k)</m> is obtained by 
-        <answer >
+        <answer name="ans7" >
           <shortDescription>The graph of f of (x plus k) is obtained by</shortDescription>
           <choice>shifting the graph of <m>f(x)</m> to the right by <m>k</m> units </choice>
           <choice credit="1">shifting the graph of <m>f(x)</m> to the left by <m>k</m> units </choice>
@@ -390,12 +391,12 @@
       <div sectionWideCheckWork>
         <p>
           The graph of <m>f(x)+k</m> is a 
-          <answer inline>
+          <answer name="ans8" inline>
             <shortDescription>First blank in the sentence "(f of x) plus k is a blank blank of the graph of f of x"</shortDescription>
             <choice>horizontal</choice>
             <choice credit="1">vertical</choice>
           </answer>
-          <answer inline>
+          <answer name="ans9" inline>
             <shortDescription>Second blank in the sentence "(f of x) plus k is a blank blank of the graph of f of x"</shortDescription>
             <choice credit="1">shift</choice>
             <choice>stretch/compression</choice>
@@ -404,7 +405,7 @@
         </p>
         <p>
           When the value of <m>k</m> is positive, the graph of <m>f(x)+k</m> is 
-          <answer inline>
+          <answer name="ans10" inline>
             <shortDescription>Blank in the sentence "when the value of k is positive the graph of (f of x) plus k is blank the graph of f of x"</shortDescription>
             <choice>to the right of</choice>
             <choice>to the left of</choice>
@@ -415,7 +416,7 @@
         </p>
         <p>
           When the value of <m>k</m> is negative, the graph of <m>f(x)+k</m> is 
-          <answer inline>
+          <answer name="ans11" inline>
             <shortDescription>Blank in the sentence "when the value of k is negative the graph of (f of x) plus k is blank the graph of f of x"</shortDescription>
             <choice>to the right of</choice>
             <choice>to the left of</choice>
@@ -429,7 +430,7 @@
     
       <p>
         In summary, the graph of <m>f(x)+k</m> is obtained by 
-        <answer >
+        <answer name="ans12" >
           <shortDescription>The graph of (f of x) plus k is obtained by </shortDescription>
           <choice>shifting the graph of <m>f(x)</m> to the right by <m>k</m> units </choice>
           <choice>shifting the graph of <m>f(x)</m> to the left by <m>k</m> units </choice>
@@ -455,7 +456,7 @@
           <shortDescription>A graph with two functions. The function g of x is to the left of the function f of x.</shortDescription>
         </graph>
   
-        <answer>
+        <answer name="ans13">
           <label>In the graph above, the function <m>g(x)</m> is a transformation of <m>f(x)</m>. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
           <choice><m>g(x) = f(x)+$exShift</m></choice>
           <choice><m>g(x) = f(x)-$exShift</m></choice>
@@ -466,7 +467,7 @@
 
       <problem noAutoTitle>
   
-        <answer>
+        <answer name="ans14">
           <label>The graph of <m>g(x)</m> is obtained by shifting the graph of <m>f(x)</m> down by $downShift units. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
           <choice><m>g(x) = f(x)+$downShift</m></choice>
           <choice credit="1"><m>g(x) = f(x)-$downShift</m></choice>
@@ -539,7 +540,7 @@
 
   </graph>
 
-  <answer>
+  <answer name="ans15">
 
     <shortDescription>
       Check the vertical translation of the parabola.
@@ -653,12 +654,12 @@
       <div sectionWideCheckWork>
         <p>
           The graph of <m>f(kx)</m> is a 
-          <answer inline>
+          <answer name="ans16" inline>
             <shortDescription>First blank in the sentence "the graph of f of (k times x) is a blank blank of the graph of f of x"</shortDescription>
             <choice credit="1">horizontal</choice>
             <choice>vertical</choice>
           </answer>
-          <answer inline>
+          <answer name="ans17" inline>
             <shortDescription>Second blank in the sentence "the graph of f of (k times x) is a blank blank of the graph of f of x"</shortDescription>
             <choice>shift</choice>
             <choice credit="1">stretch/compression</choice>
@@ -667,7 +668,7 @@
         </p>
         <p>
           When the value of <m>k</m> is greater than 1, the graph of <m>f(kx)</m> is 
-          <answer inline>
+          <answer name="ans18" inline>
             <shortDescription>Blank in the sentence "when the value of k is greater than 1, the graph of f of (k times x) is blank than the graph of f of x"</shortDescription>
             <choice>wider</choice>
             <choice credit="1">narrower</choice>
@@ -678,7 +679,7 @@
         </p>
         <p>
           When the value of <m>k</m> is less than 1, the graph of <m>f(kx)</m> is 
-          <answer inline>
+          <answer name="ans19" inline>
             <shortDescription>Blank in the sentence "when the value of k is less than 1, the graph of f of (k times x) is blank than the graph of f of x"</shortDescription>
             <choice credit="1">wider</choice>
             <choice>narrower</choice>
@@ -692,7 +693,7 @@
     
       <p>
         In summary, the graph of <m>f(kx)</m> is obtained by 
-        <answer >
+        <answer name="ans20" >
           <shortDescription>
             The graph of f of (k times x) is obtained by
           </shortDescription>
@@ -769,12 +770,12 @@
       <div sectionWideCheckWork>
         <p>
           The graph of <m>kf(x)</m> is a 
-          <answer inline>
+          <answer name="ans21" inline>
             <shortDescription>First blank in the sentence "the graph of k times (f of x) is a blank blank of the graph of f of x"</shortDescription>
             <choice>horizontal</choice>
             <choice credit="1">vertical</choice>
           </answer>
-          <answer inline>
+          <answer name="ans22" inline>
             <shortDescription>Second blank in the sentence "the graph of k times (f of x) is a blank blank of the graph of f of x"</shortDescription>
             <choice>shift</choice>
             <choice credit="1">stretch/compression</choice>
@@ -783,7 +784,7 @@
         </p>
         <p>
           When the value of <m>k</m> is greater than 1, the graph of <m>kf(x)</m> is 
-          <answer inline>
+          <answer name="ans23" inline>
             <shortDescription>Blank in the sentence "when the value of k is greater than 1, the graph of k times (f of x) is blank than the graph of f of x"</shortDescription>
             <choice>wider</choice>
             <choice>narrower</choice>
@@ -794,7 +795,7 @@
         </p>
         <p>
           When the value of <m>k</m> is less than 1, the graph of <m>kf(x)</m> is 
-          <answer inline>
+          <answer name="ans24" inline>
             <shortDescription>Blank in the sentence "when the value of k is less than 1, the graph of k times (f of x) is blank than the graph of f of x"</shortDescription>
             <choice>wider</choice>
             <choice>narrower</choice>
@@ -808,7 +809,7 @@
     
       <p>
         In summary, the graph of <m>kf(x)</m> is obtained by 
-        <answer >
+        <answer name="ans25" >
           <shortDescription>The graph of k times (f of x) is obtained by</shortDescription>
           <choice>stretching the graph of <m>f(x)</m> horizontally by a factor of <m>k</m> </choice>
           <choice>compressing the graph of <m>f(x)</m> horizontally by a factor of <m>k</m> </choice>
@@ -837,7 +838,7 @@
           <shortDescription>A graph with two functions. The function g of x is a vertical stretch f of x.</shortDescription>
         </graph>
   
-        <answer>
+        <answer name="ans26">
           <label>In the graph above, the function <m>g(x)</m> is a transformation of <m>f(x)</m>. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
           <choice credit="1"><m>g(x) = $stretch f(x)</m></choice>
           <choice><m>g(x) = \frac{1}{$stretch} f(x)</m></choice>
@@ -848,7 +849,7 @@
 
       <problem noAutoTitle>
   
-        <answer>
+        <answer name="ans27">
           <label>The graph of <m>g(x)</m> is obtained by stretching the graph of <m>f(x)</m> horizontally by a factor of $horizontalStretch. Choose the equation that shows the relationship between <m>f</m> and <m>g</m>.</label>
           <choice credit="0"><m>g(x) = $horizontalStretch f(x)</m></choice>
           <choice><m>g(x) = \frac{1}{$horizontalStretch} f(x)</m></choice>
@@ -942,7 +943,7 @@
 
 </graph>
 
-  <answer>
+  <answer name="ans28">
 
     <shortDescription>
       Check the graph of the vertically scaled function.
@@ -1086,7 +1087,7 @@
           </mathInput>
         </p>
     
-        <answer>
+        <answer name="ans29">
           <award>
             <when>
               $hm4 = $t4 and
@@ -1119,7 +1120,7 @@
         <answer unorderedCompare matchPartial name="hgraph">
           <award>
             <when>
-              <list type="math">(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</list>
+              <mathList>(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</mathList>
             </when>
           </award>
         </answer>
@@ -1128,7 +1129,7 @@
           To help you visualize the geometry better, we've drawn in the curves for <m>f</m> and <m>h</m> on this graph. 
         </p>
 
-      <answer>
+      <answer name="ans30">
         <label>What best describes the relationship between the graphs of <m>f</m> and <m>h</m>?</label>
         <choice>The graph of <m>h</m> is obtained by shifting the graph of <m>f</m>.</choice>
         <choice>The graph of <m>h</m> is obtained by stretching the graph of <m>f</m>.</choice>
@@ -1207,7 +1208,7 @@
       <div sectionWideCheckWork>
         <p>
           The graph of <m>f(-x)</m> is a 
-          <answer inline>
+          <answer name="ans31" inline>
             <shortDescription>Blank in the sentence "f of negative x is a blank reflection of the graph of f of x"</shortDescription>
             <choice credit="1">horizontal</choice>
             <choice>vertical</choice>
@@ -1217,7 +1218,7 @@
         </p>
         <p>
           The line of reflection is
-          <answer inline>
+          <answer name="ans32" inline>
             <shortDescription>Blank in the sentence "The line of reflection is blank"</shortDescription>
             <choice>the horizontal (x) axis</choice>
             <choice credit="1">the vertical (y) axis</choice>
@@ -1229,7 +1230,7 @@
     
       <p>
         In summary, the graph of <m>f(-x)</m> is obtained by 
-        <answer >
+        <answer name="ans33" >
           <shortDescription>The graph of f of negative x is obtained by</shortDescription>
           <choice credit="1">reflecting the graph of <m>f(x)</m> across the <m>y</m>-axis </choice>
           <choice>reflecting the graph of <m>f(x)</m> across the <m>x</m>-axis </choice>
@@ -1294,7 +1295,7 @@
       <div sectionWideCheckWork>
         <p>
           The graph of <m>-f(x)</m> is a 
-          <answer inline>
+          <answer name="ans34" inline>
             <shortDescription>Blank in the sentence "negative f of x is a blank reflection of the graph of f of x"</shortDescription>
             <choice>horizontal</choice>
             <choice credit="1">vertical</choice>
@@ -1304,7 +1305,7 @@
         </p>
         <p>
           The line of reflection is
-          <answer inline>
+          <answer name="ans35" inline>
             <shortDescription>Blank in the sentence "The line of reflection is blank"</shortDescription>
             <choice credit="1">the horizontal (x) axis</choice>
             <choice>the vertical (y) axis</choice>
@@ -1316,7 +1317,7 @@
     
       <p>
         In summary, the graph of <m>-f(x)</m> is obtained by 
-        <answer >
+        <answer name="ans36" >
           <shortDescription>The graph of negative f of x is obtained by</shortDescription>
           <choice>reflecting the graph of <m>f(x)</m> across the <m>y</m>-axis </choice>
           <choice credit="1">reflecting the graph of <m>f(x)</m> across the <m>x</m>-axis </choice>
@@ -1463,21 +1464,21 @@
       </graph>
 
       <p>
-        <answer>
+        <answer name="ans37">
           <label><m>f(2)=</m></label>
           $symEvenY
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="ans38">
           <label><m>f(-2)=</m></label>
           $symEvenY
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="ans39">
           <label><m>f(-x)=</m></label>
           $symEvenFormula
         </answer>
@@ -1570,21 +1571,21 @@
       </graph>
 
       <p>
-        <answer>
+        <answer name="ans40">
           <label><m>g(2)=</m></label>
           $symOddY
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="ans41">
           <label><m>g(-2)=</m></label>
           -$symOddY
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="ans42">
           <label><m>g(-x)=</m></label>
           -x^3+$symOddK*x
         </answer>
@@ -1696,20 +1697,20 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans43">
         <label><m>h(-x)=</m></label>
         -$symNeitherA*x+$symNeitherB
       </answer>
     </p>
 
     <p>
-      <answer>
+      <answer name="ans44">
         <label><m>-h(x)=</m></label>
         -$symNeitherA*x-$symNeitherB
       </answer>
     </p>
 
-    <answer shuffleOrder>
+    <answer name="ans45" shuffleOrder>
 
       <label>
         Classify the function using your results.
@@ -1729,7 +1730,7 @@
   <section boxed>
     <title>Review questions</title>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans46" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that involve shifting.</label>
       <choice credit="1"><m>f(x+k)</m></choice>
       <choice credit="1"><m>f(x)+k</m></choice>
@@ -1739,7 +1740,7 @@
       <choice><m>-f(x)</m></choice>
     </answer>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans47" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that involve stretching or compression.</label>
       <choice><m>f(x+k)</m></choice>
       <choice><m>f(x)+k</m></choice>
@@ -1749,7 +1750,7 @@
       <choice><m>-f(x)</m></choice>
     </answer>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans48" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that involve reflections.</label>
       <choice><m>f(x+k)</m></choice>
       <choice><m>f(x)+k</m></choice>
@@ -1759,7 +1760,7 @@
       <choice credit="1"><m>-f(x)</m></choice>
     </answer>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans49" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that involve horizontal movement.</label>
       <choice credit="1"><m>f(x+k)</m></choice>
       <choice><m>f(x)+k</m></choice>
@@ -1769,7 +1770,7 @@
       <choice><m>-f(x)</m></choice>
     </answer>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans50" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that involve vertical movement.</label>
       <choice><m>f(x+k)</m></choice>
       <choice credit="1"><m>f(x)+k</m></choice>
@@ -1779,7 +1780,7 @@
       <choice credit="1"><m>-f(x)</m></choice>
     </answer>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans51" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that leave the <m>x</m>-intercepts in the same place.</label>
       <choice><m>f(x+k)</m></choice>
       <choice><m>f(x)+k</m></choice>
@@ -1789,7 +1790,7 @@
       <choice credit="1"><m>-f(x)</m></choice>
     </answer>
 
-    <answer selectMultiple matchPartial>
+    <answer name="ans52" selectMultiple matchPartial>
       <label>Choose the transformations of <m>f(x)</m> that leave the <m>y</m>-intercepts in the same place.</label>
       <choice><m>f(x+k)</m></choice>
       <choice><m>f(x)+k</m></choice>
