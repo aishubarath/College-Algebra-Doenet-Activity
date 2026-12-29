@@ -269,8 +269,8 @@
 
       <stack>
         <p><answer name="ans20">
-          <label>Output in function notation:</label>
-          C(n)
+          <mathInput functionSymbols="C"><label>Output in function notation:</label></mathInput>
+          <award><math functionSymbols="C">C(n)</math></award>
         </answer></p>
 
         <p><answer name="ans21">
