@@ -1,4 +1,5 @@
 <document>
+  <stylePalette palette="okabeIto" />
   <title>Linear Functions</title>
 <section boxed><title>Learning Target</title>
   <p>
@@ -177,7 +178,7 @@
 
         <cell endBorder="major">
 
-          <answer>
+          <answer name="ans1">
 
             <shortDescription>
               Slope when point B is above point A
@@ -191,7 +192,7 @@
 
         <cell>
 
-          <answer>
+          <answer name="ans2">
 
             <choiceInput inline>
 
@@ -219,7 +220,7 @@
 
         <cell endBorder="major">
 
-          <answer>
+          <answer name="ans3">
 
             <shortDescription>
               Slope when A and B have equal outputs
@@ -233,7 +234,7 @@
 
         <cell>
 
-          <answer>
+          <answer name="ans4">
 
             <choiceInput inline>
 
@@ -261,7 +262,7 @@
 
         <cell endBorder="major">
 
-          <answer>
+          <answer name="ans5">
 
             <shortDescription>
               Slope when point B is below point A
@@ -275,7 +276,7 @@
 
         <cell>
 
-          <answer>
+          <answer name="ans6">
 
             <choiceInput inline>
 
@@ -298,7 +299,7 @@
     </tabular>
 
     <p>
-      <answer>
+      <answer name="ans7">
 
         <label>
           What is the <m>y</m>-intercept of every line
@@ -448,7 +449,7 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="ans8">
 
             <label>
               Rate of change over [-2,0]:
@@ -460,7 +461,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans9">
 
             <label>
               Rate of change over [1,3]:
@@ -472,7 +473,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans10">
 
             <label><m>f(0)=</m></label>
 
@@ -482,7 +483,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="ans11">
 
             <choiceInput inline>
 
@@ -666,7 +667,7 @@
 
       </answer>
 
-      <answer>
+      <answer name="ans12">
         <choiceInput inline>
 
           <shortDescription>
@@ -684,7 +685,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans13">
 
         <choiceInput inline>
 
@@ -704,7 +705,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans14">
 
         <label>Initial booking fee in dollars:</label>
 
@@ -714,7 +715,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans15">
 
         <choiceInput inline>
 
@@ -744,7 +745,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans16">
 
         <label>
           Cost of traveling $rideTargetMiles miles:
@@ -755,7 +756,7 @@
       </answer>
     </p>
 
-    <conditionalContent
+    <conditionalContent name="cc1"
       condition="$rideEquationAnswer.creditAchieved = 1">
 
       <sideBySide widths="48% 48%">
@@ -817,7 +818,7 @@
           <me>C(x)=$rideFormula</me>
 
           <p>
-            <answer>
+            <answer name="ans17">
 
               <label>Domain in context:</label>
 
@@ -903,7 +904,7 @@
 
     <p>
 
-      <answer symbolicEquality
+      <answer name="ans18" symbolicEquality
         simplifyOnCompare="numbersPreserveOrder">
 
         <label>
@@ -931,7 +932,7 @@
       </answer>
     </p>
 
-    <conditionalContent
+    <conditionalContent name="cc2"
       condition="$lineBuildEquationAnswer.creditAchieved = 1">
 
       <p>
@@ -1021,7 +1022,7 @@
           <me>f(x)=$lineBuildFormula</me>
 
           <p>
-            <answer>
+            <answer name="ans19">
 
               <label>y-intercept:</label>
 
@@ -1035,7 +1036,7 @@
           </p>
 
           <p>
-            <answer>
+            <answer name="ans20">
 
               <label>x-intercept:</label>
 
@@ -1126,7 +1127,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans21">
 
         <label>Rewrite the equation in slope-intercept form <m>y=</m></label>
 
@@ -1136,7 +1137,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans22">
 
         <label>Slope:</label>
 
@@ -1146,7 +1147,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans23">
 
         <label><m>y</m>-intercept:</label>
 
@@ -1310,7 +1311,7 @@
       </answer>
 
       <p>
-        <answer>
+        <answer name="ans24">
 
           <label>Slope of the parallel line:</label>
 
@@ -1341,7 +1342,7 @@
       </answer>
 
       <p>
-        <answer>
+        <answer name="ans25">
 
           <label>Slope of the perpendicular line:</label>
 
@@ -1351,7 +1352,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="ans26">
 
           <label>
             Product of the slopes of the perpendicular lines:
@@ -1362,7 +1363,7 @@
         </answer>
       </p>
        <p>
-      <answer>
+      <answer name="ans27">
 
         <choiceInput inline>
 
@@ -1381,7 +1382,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans28">
 
         <choiceInput inline>
 
@@ -1492,7 +1493,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans29">
 
         <label>Slope of the given line:</label>
 
@@ -1502,7 +1503,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans30">
 
         <label>Slope of the requested line:</label>
 
@@ -1616,7 +1617,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans31">
 
         <label>Slope of the given line:</label>
 
@@ -1626,7 +1627,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="ans32">
 
         <label>Slope of the requested line:</label>
 
@@ -1755,7 +1756,7 @@
   </p>
 
   <p>
-    <answer>
+    <answer name="ans33">
 
       <choiceInput inline>
 
@@ -1771,7 +1772,7 @@
   </p>
 
   <p>
-    <answer>
+    <answer name="ans34">
 
       <choiceInput inline>
 
@@ -1787,7 +1788,7 @@
   </p>
 
   <p>
-    <answer>
+    <answer name="ans35">
 
       <choiceInput inline>
 
