@@ -414,6 +414,7 @@
         </answer>
       </p>
 
+      <p>Drag A and B to build the first piece, and C and D to build the second piece. Click A or C to switch it between open and closed.</p>
       <graph
         size="medium"
         xMin="-8" xMax="8"
@@ -588,6 +589,7 @@
         \end{cases}
       </me>
 
+      <p>Drag the endpoints: AB is the first piece, CD the second, and EF the third. Click an endpoint to switch it between open and closed.</p>
       <graph
         size="medium"
         xMin="-7" xMax="7"
@@ -884,6 +886,7 @@
       </p>
 
 
+      <p>Drag A and P to build the first piece, and B and Q to build the second piece. Click A or B to switch it between open and closed.</p>
       <graph
         size="medium"
         xMin="-8" xMax="8"
