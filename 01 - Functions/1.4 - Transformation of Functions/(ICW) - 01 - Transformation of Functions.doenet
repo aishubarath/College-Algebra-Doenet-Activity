@@ -1120,7 +1120,7 @@
         <answer unorderedCompare matchPartial name="hgraph">
           <award>
             <when>
-              <mathList>(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</mathList>
+              <mathList>$v $w $x $y $z</mathList> = <mathList>(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</mathList>
             </when>
           </award>
         </answer>
