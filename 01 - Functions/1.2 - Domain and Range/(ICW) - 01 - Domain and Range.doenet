@@ -1560,6 +1560,9 @@
              $p2PracticeNegative &lt; x &lt;= $p2PracticePositive
           </math>
         </award>
+        <award symbolicEquality>
+          <math>$p2PracticePositive >= x > $p2PracticeNegative</math>
+        </award>
 
       </answer>
 
@@ -1662,6 +1665,9 @@
         <award symbolicEquality>
           <math>x != $p2PracticeNegative</math>
         </award>
+        <award symbolicEquality>
+          <math>$p2PracticeNegative != x</math>
+        </award>
 
       </answer>
 
@@ -1669,8 +1675,8 @@
 
         <label>Interval notation:</label>
 
-        <award symbolicEquality>
-          <math>
+        <award>
+          <math createIntervals>
             (-infinity,$p2PracticeNegative)
             union
             ($p2PracticeNegative,infinity)
@@ -1708,6 +1714,9 @@
             $p2PracticeNegative &lt;= x
             &lt; $p2PracticePositive
           </math>
+        </award>
+        <award symbolicEquality>
+          <math>$p2PracticePositive > x >= $p2PracticeNegative</math>
         </award>
 
       </answer>
@@ -1803,6 +1812,9 @@
             <award symbolicEquality>
               <math>x >= $p2RestrictionBoundary</math>
             </award>
+            <award symbolicEquality>
+              <math>$p2RestrictionBoundary &lt;= x</math>
+            </award>
 
           </answer>
         </p>
@@ -1864,6 +1876,9 @@
 
             <award symbolicEquality>
               <math>x>$p2RestrictionBoundary</math>
+            </award>
+            <award symbolicEquality>
+              <math>$p2RestrictionBoundary &lt; x</math>
             </award>
 
           </answer>
@@ -2009,6 +2024,9 @@
           <math format="latex">
             x\ne $p2RestrictionBoundary
           </math>
+        </award>
+        <award symbolicEquality>
+          <math>$p2RestrictionBoundary != x</math>
         </award>
 
       </answer>
@@ -2910,8 +2928,8 @@
           </shortDescription>
         </mathInput>
 
-        <award symbolicEquality>
-          <math format="latex">
+        <award>
+          <math format="latex" createIntervals>
             [$p3g3a,$p3g3b]\cup($p3g3c,$p3g3d]
           </math>
         </award>
@@ -2926,8 +2944,8 @@
           </shortDescription>
         </mathInput>
 
-        <award symbolicEquality>
-          <math format="latex">
+        <award>
+          <math format="latex" createIntervals>
             [$p3g3p,$p3g3q]\cup($p3g3r,$p3g3s]
           </math>
         </award>
@@ -3130,8 +3148,8 @@
           </shortDescription>
         </mathInput>
 
-        <award symbolicEquality>
-          <math format="latex">
+        <award>
+          <math format="latex" createIntervals>
             (-\infty,$p3g4h)\cup($p3g4h,\infty)
           </math>
         </award>
@@ -3146,8 +3164,8 @@
           </shortDescription>
         </mathInput>
 
-        <award symbolicEquality>
-          <math format="latex">
+        <award>
+          <math format="latex" createIntervals>
             (-\infty,$p3g4k)\cup($p3g4k,\infty)
           </math>
         </award>
