@@ -1,0 +1,1817 @@
+<document>
+  <title>Linear Functions</title>
+<section boxed><title>Learning Target</title>
+  <p>
+  I can represent, construct, and interpret linear functions using their rates of change, graphs, equations, and relationships to other lines.
+  </p>
+</section>
+  <cascade>
+<section>
+
+  <title>Exploring Slope and Function Behavior</title>
+
+  <setup>
+
+    <selectFromSequence name="exploreLinB"
+      from="-2" to="2"/>
+
+    <number name="exploreUpper">
+      $exploreLinB+4
+    </number>
+
+    <number name="exploreLower">
+      $exploreLinB-4
+    </number>
+
+  </setup>
+
+  <p>
+    In the previous activity, we discovered that a
+    linear function has a constant rate of change.
+    Let us investigate how this rate of change affects
+    the equation and graph of a linear function.
+  </p>
+
+  <p>
+    Drag point B upward and downward.
+    Observe the slope, equation, and behavior of the line.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        name="exploreLinearGraph"
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A line passing through a fixed point A
+          on the y-axis and a movable point B.
+          Moving point B vertically changes the slope
+          while the y-intercept remains unchanged.
+        </shortDescription>
+
+        <point
+          name="exploreLinPointA"
+          coords="(0,$exploreLinB)"
+          fixed
+          styleNumber="2">
+
+          <label>A</label>
+
+        </point>
+
+        <lineSegment
+          name="exploreLinTrack"
+          endpoints="(2,-6) (2,6)"
+          draggable="false"
+          hide/>
+
+        <point
+          name="exploreLinPointB"
+          coords="(2,3)"
+          draggable="true"
+          styleNumber="3">
+
+          <label>B</label>
+
+          <constrainTo>$exploreLinTrack</constrainTo>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <line
+          name="exploreLinLine"
+          through="$exploreLinPointA $exploreLinPointB"
+          draggable="false"
+          styleNumber="1"/>
+
+        <lineSegment
+          endpoints="$exploreLinPointA (2,$exploreLinB)"
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="2"/>
+
+        <lineSegment
+          endpoints="(2,$exploreLinB) $exploreLinPointB"
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="3"/>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <math name="exploreLinRise" simplify hide>
+        $exploreLinPointB.y-$exploreLinPointA.y
+      </math>
+
+      <math name="exploreLinSlope" simplify hide>
+        $exploreLinRise/2
+      </math>
+
+      <math name="exploreLinFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $exploreLinSlope*x+$exploreLinB
+
+      </math>
+
+      <p>Current coordinates:
+
+      <me>A=$exploreLinPointA</me>
+
+      <me>B=$exploreLinPointB</me> </p>
+
+      <p>Change in input:  <m>\Delta x=2</m></p>
+
+      <p>Change in output:  <m>\Delta y=$exploreLinRise</m></p>
+<setup>
+      <p>Current slope:  <m>
+        m=\frac{$exploreLinRise}{2}=$exploreLinSlope
+      </m></p>
+</setup>
+      <p>Current equation:  <m>f(x)=$exploreLinFormula</m></p>
+
+    </stack>
+
+  </sideBySide>
+
+  <problem noAutoTitle>
+
+    <p>
+      Move point B to each of the following coordinates.
+      Complete the table using your observations.
+    </p>
+
+    <tabular
+      topBorder="major"
+      bottomBorder="major"
+      startBorder="major"
+      endBorder="major">
+
+      <row bottomBorder="major">
+
+        <cell endBorder="major">Point B</cell>
+
+        <cell endBorder="major">Slope</cell>
+
+        <cell>Function behavior</cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+          <m>(2,$exploreUpper)</m>
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+
+            <shortDescription>
+              Slope when point B is above point A
+            </shortDescription>
+
+            2
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer>
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Behavior when point B is above point A
+              </shortDescription>
+
+              <choice credit="1">Increasing</choice>
+              <choice>Decreasing</choice>
+              <choice>Constant</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+          <m>(2,$exploreLinB)</m>
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+
+            <shortDescription>
+              Slope when A and B have equal outputs
+            </shortDescription>
+
+            0
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer>
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Behavior when A and B have equal outputs
+              </shortDescription>
+
+              <choice>Increasing</choice>
+              <choice>Decreasing</choice>
+              <choice credit="1">Constant</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="major">
+          <m>(2,$exploreLower)</m>
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+
+            <shortDescription>
+              Slope when point B is below point A
+            </shortDescription>
+
+            -2
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer>
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Behavior when point B is below point A
+              </shortDescription>
+
+              <choice>Increasing</choice>
+              <choice credit="1">Decreasing</choice>
+              <choice>Constant</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      <answer>
+
+        <label>
+          What is the <m>y</m>-intercept of every line
+          in this exploration?
+        </label>
+
+        <description>
+          Enter the intercept as an ordered pair.
+        </description>
+
+        (0,$exploreLinB)
+
+      </answer>
+    </p>
+
+
+  </problem>
+
+  <aside>
+
+    <title>Slope-Intercept Form</title>
+
+    <p>
+      A linear function can be represented by
+    </p>
+
+    <me>f(x)=mx+b</me>
+
+    <p>
+      The coefficient <m>m</m> represents the constant
+      rate of change, and <m>b</m> represents the initial
+      output or <m>y</m>-intercept.
+    </p>
+
+    <ul>
+      <li>
+        If <m>m>0</m>, the function is increasing.
+      </li>
+
+      <li>
+        If <m>m&lt;0</m>, the function is decreasing.
+      </li>
+
+      <li>
+        If <m>m=0</m>, the function is constant.
+      </li>
+    </ul>
+
+  </aside>
+
+
+  <problem boxed><title>Connecting Representations of Linear Functions</title>
+
+    <setup>
+
+      <selectFromSequence name="linTableM"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="linTableB"
+        from="-4" to="4"/>
+
+      <number name="linTableY1">
+        -2*$linTableM+$linTableB
+      </number>
+
+      <number name="linTableY2">
+        $linTableB
+      </number>
+
+      <number name="linTableY3">
+        $linTableM+$linTableB
+      </number>
+
+      <number name="linTableY4">
+        3*$linTableM+$linTableB
+      </number>
+
+      <number name="linTablePositiveCredit">
+        (1+abs($linTableM)/$linTableM)/2
+      </number>
+
+      <number name="linTableNegativeCredit">
+        1-$linTablePositiveCredit
+      </number>
+
+      <math name="linTableFormula"
+        simplify="numbersPreserveOrder">
+
+        $linTableM*x+$linTableB
+
+      </math>
+
+    </setup>
+
+    <p>
+      The following table represents a linear function f.
+      Determine its equation using the relationship
+      between the inputs and outputs.
+    </p>
+
+    <sideBySide widths="36% 60%">
+
+      <stack>
+
+        <tabular
+          topBorder="major"
+          bottomBorder="major"
+          startBorder="major"
+          endBorder="major">
+
+          <row bottomBorder="major">
+
+            <cell endBorder="major">
+              <m>x</m>
+            </cell>
+
+            <cell>
+              <m>f(x)</m>
+            </cell>
+
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="major">-2</cell>
+            <cell>$linTableY1</cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="major">0</cell>
+            <cell>$linTableY2</cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="major">1</cell>
+            <cell>$linTableY3</cell>
+          </row>
+
+          <row>
+            <cell endBorder="major">3</cell>
+            <cell>$linTableY4</cell>
+          </row>
+
+        </tabular>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          <answer>
+
+            <label>
+              Rate of change over [-2,0]:
+            </label>
+
+            $linTableM
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label>
+              Rate of change over [1,3]:
+            </label>
+
+            $linTableM
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label><m>f(0)=</m></label>
+
+            $linTableB
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <choiceInput inline>
+
+              <label>The function is</label>
+
+              <choice credit="$linTablePositiveCredit">
+                increasing
+              </choice>
+
+              <choice credit="$linTableNegativeCredit">
+                decreasing
+              </choice>
+
+              <choice>constant</choice>
+
+            </choiceInput>
+
+          </answer>.
+        </p>
+
+        <p>
+          <answer name="linTableEquationAnswer">
+
+            <label><m>f(x)=</m></label>
+
+            $linTableFormula
+
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+    <conditionalContent
+      condition="$linTableEquationAnswer.creditAchieved = 1">
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-6" xMax="6"
+            yMin="-15" yMax="15"
+            grid="1 1"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              The linear function determined from the table.
+              The four original ordered pairs are shown
+              on the graph of the function.
+            </shortDescription>
+
+            <function styleNumber="1">
+              $linTableFormula
+            </function>
+
+            <point fixed coords="(-2,$linTableY1)"
+              styleNumber="2"/>
+
+            <point fixed coords="(0,$linTableY2)"
+              styleNumber="2"/>
+
+            <point fixed coords="(1,$linTableY3)"
+              styleNumber="2"/>
+
+            <point fixed coords="(3,$linTableY4)"
+              styleNumber="2"/>
+
+          </graph>
+
+        </stack>
+
+        <stack>
+
+          <me>f(x)=$linTableFormula</me>
+
+          <p>
+            The constant rate of change determines
+            the slope of the graph.
+          </p>
+
+          <p>
+            The value of <m>f(0)</m> determines where
+            the graph intersects the y-axis.
+          </p>
+
+          <p>
+            Think and discuss:
+            Why do we need more than the rate of change
+            to determine a unique linear function?
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+  </problem>
+
+  <problem boxed> <title>Interpreting Linear Functions in Context</title>
+
+    <setup>
+
+      <selectFromSequence name="rideBaseFee"
+        from="4" to="8"/>
+
+      <selectFromSequence name="rideRateCents"
+        from="125" to="275" step="25"/>
+
+      <selectFromSequence name="rideMilesOne"
+        from="2" to="5"/>
+
+      <selectFromSequence name="rideDistanceChange"
+        from="3" to="6"/>
+
+      <number name="rideRate"
+        displayDecimals="2" padZeros="true">
+
+        $rideRateCents/100
+
+      </number>
+
+      <number name="rideMilesTwo">
+        $rideMilesOne+$rideDistanceChange
+      </number>
+
+      <number name="rideCostOne"
+        displayDecimals="2" padZeros="true">
+
+        $rideBaseFee+$rideRate*$rideMilesOne
+
+      </number>
+
+      <number name="rideCostTwo"
+        displayDecimals="2" padZeros="true">
+
+        $rideBaseFee+$rideRate*$rideMilesTwo
+
+      </number>
+
+      <number name="rideTargetMiles">
+        $rideMilesTwo+4
+      </number>
+
+      <number name="rideTargetCost"
+        displayDecimals="2" padZeros="true">
+
+        $rideBaseFee+$rideRate*$rideTargetMiles
+
+      </number>
+
+      <math name="rideFormula"
+        simplify="numbersPreserveOrder">
+
+        $rideRate*x+$rideBaseFee
+
+      </math>
+
+    </setup>
+
+    <p>
+      A rideshare company charges an initial booking fee
+      and a constant amount for each mile traveled.
+      A ride of $rideMilesOne miles costs
+      $<text>$rideCostOne</text>,
+      while a ride of $rideMilesTwo miles costs
+      $<text>$rideCostTwo</text>.
+      Assume the same pricing model applies to both rides.
+    </p>
+
+    <p>
+      Let <m>C(x)</m> represent the total cost in dollars
+      of traveling x miles.
+    </p>
+
+    <p>
+      <answer name="rideRateAnswer">
+
+        <label>Rate of change:</label>
+
+        $rideRate
+
+      </answer>
+
+      <answer>
+        <choiceInput inline>
+
+          <shortDescription>
+            Units of the rideshare rate of change
+          </shortDescription>
+
+          <choice>dollars</choice>
+          <choice>miles</choice>
+          <choice credit="1">dollars per mile</choice>
+          <choice>miles per dollar</choice>
+
+        </choiceInput>
+      </answer>
+
+    </p>
+
+    <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>The slope represents the</label>
+
+          <choice>initial booking fee</choice>
+
+          <choice credit="1">
+            additional cost per mile traveled
+          </choice>
+
+          <choice>total distance traveled</choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Initial booking fee in dollars:</label>
+
+        $rideBaseFee
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>The y-intercept represents the</label>
+
+          <choice credit="1">
+            cost before traveling any miles
+          </choice>
+
+          <choice>cost of each additional mile</choice>
+
+          <choice>maximum possible cost</choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+    <p>
+      <answer name="rideEquationAnswer">
+
+        <label><m>C(x)=</m></label>
+
+        $rideFormula
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>
+          Cost of traveling $rideTargetMiles miles:
+        </label>
+
+        $rideTargetCost
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$rideEquationAnswer.creditAchieved = 1">
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-1" xMax="17"
+            yMin="-2" yMax="55"
+            grid="1 5"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              A linear rideshare cost model with
+              nonnegative distances. The graph begins
+              at the initial booking fee and increases
+              at a constant rate per mile.
+            </shortDescription>
+
+            <xLabel>Distance (miles)</xLabel>
+
+            <yLabel>Cost (dollars)</yLabel>
+
+            <function
+              domain="[0,infinity)"
+              styleNumber="1">
+
+              $rideFormula
+
+            </function>
+
+            <point
+              coords="(0,$rideBaseFee)"
+              fixed
+              styleNumber="2"/>
+
+            <point
+              coords="($rideMilesOne,$rideCostOne)"
+              fixed
+              styleNumber="2"/>
+
+            <point
+              coords="($rideMilesTwo,$rideCostTwo)"
+              fixed
+              styleNumber="2"/>
+
+          </graph>
+
+        </stack>
+
+        <stack>
+
+          <p>
+            The linear model is
+          </p>
+
+          <me>C(x)=$rideFormula</me>
+
+          <p>
+            <answer>
+
+              <label>Domain in context:</label>
+
+              <description>
+                Assume all nonnegative travel distances
+                are permitted. Use interval notation.
+              </description>
+
+              [0,infinity)
+
+            </answer>
+
+          </p>
+
+          <p>
+            Think and discuss:
+            Why does the mathematical expression allow
+            negative inputs, even though negative distances
+            are inappropriate in this context?
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+  </problem>
+
+  <problem boxed><title>Constructing a Linear Function</title>
+
+    <setup>
+
+      <selectFromSequence name="lineBuildM"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="lineBuildB"
+        from="-3" to="3"/>
+
+      <selectFromSequence name="lineBuildX1"
+        from="-3" to="-1"/>
+
+      <selectFromSequence name="lineBuildX2"
+        from="1" to="3"/>
+
+      <number name="lineBuildY1">
+        $lineBuildM*$lineBuildX1+$lineBuildB
+      </number>
+
+      <number name="lineBuildY2">
+        $lineBuildM*$lineBuildX2+$lineBuildB
+      </number>
+
+      <math name="lineBuildFormula"
+        simplify="numbersPreserveOrder">
+
+        $lineBuildM*x+$lineBuildB
+
+      </math>
+
+      <math name="lineBuildPointSlope"
+        simplify="numbersPreserveOrder">
+
+        $lineBuildM*(x-$lineBuildX1)
+
+      </math>
+
+    </setup>
+
+    <p>
+      A linear function passes through the points <m>($lineBuildX1,$lineBuildY1)</m> and <m>($lineBuildX2,$lineBuildY2)</m>.
+    </p>
+
+    <p>
+      <answer name="lineBuildSlopeAnswer">
+
+        <label>Slope:</label>
+
+        $lineBuildM
+
+      </answer>
+    </p>
+
+    <p>
+      Determine the point-slope form using the first
+      given point.
+    </p>
+
+    <p>
+
+      <answer symbolicEquality
+        simplifyOnCompare="numbersPreserveOrder">
+
+        <label>
+          <m>
+            <math simplify="numbersPreserveOrder">
+              y-$lineBuildY1
+            </math>
+            =
+          </m>
+        </label>
+
+        $lineBuildPointSlope
+
+      </answer>
+
+    </p>
+
+    <p>
+      <answer name="lineBuildEquationAnswer">
+
+        <label>Write the equation in slope-intercept form <m>y=</m></label>
+
+        $lineBuildFormula
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$lineBuildEquationAnswer.creditAchieved = 1">
+
+      <p>
+        Drag points P and Q to construct the graph
+        of the linear function.
+      </p>
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-7" xMax="7"
+            yMin="-10" yMax="10"
+            grid="1 1"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              A coordinate plane with two draggable
+              points P and Q. Moving either point
+              changes the line passing through them.
+              Construct the graph of the linear function.
+            </shortDescription>
+
+            <point name="lineBuildP"
+              coords="(-1,0)"
+              styleNumber="2">
+
+              <label>P</label>
+
+              <constrainToGrid/>
+
+            </point>
+
+            <point name="lineBuildQ"
+              coords="(1,0)"
+              styleNumber="2">
+
+              <label>Q</label>
+
+              <constrainToGrid/>
+
+            </point>
+
+            <line
+              through="$lineBuildP $lineBuildQ"
+              draggable="false"
+              styleNumber="1"/>
+
+          </graph>
+
+          <answer name="lineBuildGraphAnswer">
+
+            <shortDescription>
+              Submit the constructed graph
+              of the linear function
+            </shortDescription>
+
+            <award referencesAreResponses>
+
+              <when>
+
+                $lineBuildP.x != $lineBuildQ.x
+
+                and
+
+                $lineBuildP.y =
+                $lineBuildM*$lineBuildP.x+$lineBuildB
+
+                and
+
+                $lineBuildQ.y =
+                $lineBuildM*$lineBuildQ.x+$lineBuildB
+
+              </when>
+
+            </award>
+
+          </answer>
+
+        </stack>
+
+        <stack>
+
+          <me>f(x)=$lineBuildFormula</me>
+
+          <p>
+            <answer>
+
+              <label>y-intercept:</label>
+
+              <description>
+                Enter the intercept as an ordered pair.
+              </description>
+
+              (0,$lineBuildB)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer>
+
+              <label>x-intercept:</label>
+
+              <description>
+                Enter the exact intercept as an ordered pair.
+              </description>
+
+              (-$lineBuildB/$lineBuildM,0)
+
+            </answer>
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Forms of Linear Equations</title>
+
+    <p>Slope-intercept form:</p>
+
+    <me>y=mx+b</me>
+
+    <p>Point-slope form:</p>
+
+    <me>y-y_1=m(x-x_1)</me>
+
+    <p>Standard form:</p>
+
+    <me>Ax+By=C</me>
+
+    <p>
+      These forms can represent the same line.
+      The choice of form depends on the information
+      provided and the mathematical task.
+    </p>
+
+  </aside>
+
+  <problem boxed><title>Linear Equation</title>
+
+    <setup>
+
+      <selectFromSequence name="standardLinM"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="standardLinB"
+        from="-4" to="4"/>
+
+      <selectFromSequence name="standardLinFactor"
+        from="2" to="3"/>
+
+      <number name="standardLinA">
+        -$standardLinFactor*$standardLinM
+      </number>
+
+      <number name="standardLinC">
+        $standardLinFactor*$standardLinB
+      </number>
+
+      <math name="standardLinLeft"
+        simplify="numbersPreserveOrder">
+
+        $standardLinA*x+$standardLinFactor*y
+
+      </math>
+
+      <math name="standardLinFormula"
+        simplify="numbersPreserveOrder">
+
+        $standardLinM*x+$standardLinB
+
+      </math>
+
+    </setup>
+
+    <p>
+      Consider the equation:  <m>$standardLinLeft=$standardLinC</m>
+    </p>
+
+    <p>
+      
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Rewrite the equation in slope-intercept form <m>y=</m></label>
+
+        $standardLinFormula
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Slope:</label>
+
+        $standardLinM
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label><m>y</m>-intercept:</label>
+
+        <description>
+          Enter the intercept as an ordered pair.
+        </description>
+
+        (0,$standardLinB)
+
+      </answer>
+    </p>
+
+  </problem>
+
+</section>
+  <section>
+
+  <title>Exploring Parallel and Perpendicular Lines</title>
+
+  <setup>
+
+    <selectFromSequence name="relationLinM"
+      from="-2" to="2" exclude="-1 0 1"/>
+
+    <selectFromSequence name="relationLinB"
+      from="-1" to="1"/>
+
+    <number name="relationOtherB">
+      $relationLinB+2
+    </number>
+
+    <math name="relationBaseFormula"
+      simplify="numbersPreserveOrder">
+
+      $relationLinM*x+$relationLinB
+
+    </math>
+
+    <math name="relationPerpSlope" simplify>
+      -1/$relationLinM
+    </math>
+
+  </setup>
+
+  <p>
+    The graph contains a fixed line <m>f</m> and a movable line g.
+    Drag point P upward and downward to change the slope
+    of line g.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Two lines on the same coordinate plane.
+          Line f remains fixed.
+          Line g passes through a fixed y-intercept
+          and a movable point P.
+          Dragging P vertically changes the slope
+          of line g.
+        </shortDescription>
+
+        <function
+          name="relationFixedLine"
+          styleNumber="1">
+
+          $relationBaseFormula
+
+          <label>f</label>
+
+        </function>
+
+        <point name="relationAnchor"
+          coords="(0,$relationOtherB)"
+          fixed
+          styleNumber="2"/>
+
+        <lineSegment
+          name="relationTrack"
+          endpoints="(2,-7) (2,7)"
+          draggable="false"
+          hide/>
+
+        <point name="relationPoint"
+          coords="(2,0)"
+          styleNumber="3">
+
+          <label>P</label>
+
+          <constrainTo>$relationTrack</constrainTo>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <line name="relationMovableLine"
+          through="$relationAnchor $relationPoint"
+          draggable="false"
+          styleNumber="2">
+
+          <label>g</label>
+
+        </line>
+
+      </graph>
+
+      <math name="relationCurrentSlope"
+        simplify hide>
+
+        ($relationPoint.y-$relationOtherB)/2
+
+      </math>
+
+      <math name="relationCurrentFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $relationCurrentSlope*x+$relationOtherB
+
+      </math>
+
+      <me>f(x)=$relationBaseFormula</me>
+
+      <me>g(x)=$relationCurrentFormula</me>
+
+      <me>m_f=$relationLinM</me>
+
+      <me>m_g=$relationCurrentSlope</me>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Move P until the two lines appear parallel.
+      </p>
+
+      <answer name="relationParallelCheck">
+
+        <shortDescription>
+          Submit the parallel line construction
+        </shortDescription>
+
+        <award referencesAreResponses>
+
+          <when>
+            $relationCurrentSlope = $relationLinM
+          </when>
+
+        </award>
+
+      </answer>
+
+      <p>
+        <answer>
+
+          <label>Slope of the parallel line:</label>
+
+          $relationLinM
+
+        </answer>
+      </p>
+
+      <p>
+        Now move P until the two lines intersect
+        at a right angle.
+      </p>
+
+      <answer name="relationPerpendicularCheck">
+
+        <shortDescription>
+          Submit the perpendicular line construction
+        </shortDescription>
+
+        <award referencesAreResponses>
+
+          <when>
+            $relationCurrentSlope*$relationLinM = -1
+          </when>
+
+        </award>
+
+      </answer>
+
+      <p>
+        <answer>
+
+          <label>Slope of the perpendicular line:</label>
+
+          $relationPerpSlope
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>
+            Product of the slopes of the perpendicular lines:
+          </label>
+
+          -1
+
+        </answer>
+      </p>
+       <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>
+            Distinct parallel nonvertical lines have
+          </label>
+
+          <choice credit="1">equal slopes</choice>
+          <choice>opposite slopes</choice>
+          <choice>reciprocal slopes</choice>
+          <choice>negative reciprocal slopes</choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+    <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>
+            Perpendicular lines with defined nonzero slopes have
+          </label>
+
+          <choice>equal slopes</choice>
+          <choice>opposite slopes</choice>
+          <choice>reciprocal slopes</choice>
+          <choice credit="1">negative reciprocal slopes</choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <aside>
+
+    <title>Relationships Between Lines</title>
+
+    <p>
+      Distinct nonvertical lines are parallel when
+      their slopes are equal.
+    </p>
+
+    <me>m_1=m_2</me>
+
+    <p>
+      Two lines with defined nonzero slopes
+      are perpendicular when
+    </p>
+
+    <me>m_1m_2=-1</me>
+
+    <p>
+      Equivalently, their slopes are negative reciprocals.
+    </p>
+
+    <me>m_2=-\frac{1}{m_1}</me>
+
+    <p>
+      Horizontal and vertical lines form a special case:
+      they are perpendicular to each other, even though
+      a vertical line has an undefined slope.
+    </p>
+
+  </aside>
+
+</section>
+  
+<problems boxed>
+  <title>Writing Equations of Parallel and Perpendicular Lines</title>
+  <problem>
+    <setup>
+
+      <selectFromSequence name="parallelM"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="parallelBaseB"
+        from="-3" to="3"/>
+
+      <selectFromSequence name="parallelShift"
+        from="-4" to="4" exclude="0"/>
+
+      <selectFromSequence name="parallelPointX"
+        from="-2" to="2" exclude="0"/>
+
+      <number name="parallelNewB">
+        $parallelBaseB+$parallelShift
+      </number>
+
+      <number name="parallelPointY">
+        $parallelM*$parallelPointX+$parallelNewB
+      </number>
+
+      <math name="parallelStandardLeft"
+        simplify="numbersPreserveOrder">
+
+        -$parallelM*x+y
+
+      </math>
+
+      <math name="parallelBaseFormula"
+        simplify="numbersPreserveOrder">
+
+        $parallelM*x+$parallelBaseB
+
+      </math>
+
+      <math name="parallelNewFormula"
+        simplify="numbersPreserveOrder">
+
+        $parallelM*x+$parallelNewB
+
+      </math>
+
+    </setup>
+
+    <p>
+      Write the equation of a line that is parallel
+      to the line  <m>$parallelStandardLeft=$parallelBaseB</m> and passes through the point
+      <m>($parallelPointX,$parallelPointY)</m>.
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Slope of the given line:</label>
+
+        $parallelM
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Slope of the requested line:</label>
+
+        $parallelM
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="parallelEquationAnswer">
+
+        <label>Write the equation in slope-intercept form <m>y=</m></label>
+
+        $parallelNewFormula
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$parallelEquationAnswer.creditAchieved = 1">
+
+      <graph
+        size="medium"
+        xMin="-7" xMax="7"
+        yMin="-12" yMax="12"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Two distinct parallel lines having the same
+          slope and different y-intercepts.
+          The specified point lies on the constructed line.
+        </shortDescription>
+
+        <function styleNumber="1">
+          $parallelBaseFormula
+        </function>
+
+        <function styleNumber="2">
+          $parallelNewFormula
+        </function>
+
+        <point
+          coords="($parallelPointX,$parallelPointY)"
+          fixed
+          styleNumber="2"/>
+
+      </graph>
+
+    </conditionalContent>
+
+  </problem>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="perpBaseM"
+        from="-3" to="3" exclude="-1 0 1"/>
+
+      <selectFromSequence name="perpBaseB"
+        from="-3" to="3"/>
+
+      <selectFromSequence name="perpPointFactor"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="perpNewB"
+        from="-3" to="3"/>
+
+      <number name="perpPointX">
+        $perpBaseM*$perpPointFactor
+      </number>
+
+      <number name="perpPointY">
+        -$perpPointFactor+$perpNewB
+      </number>
+
+      <math name="perpNewM" simplify>
+        -1/$perpBaseM
+      </math>
+
+      <math name="perpStandardLeft"
+        simplify="numbersPreserveOrder">
+
+        -$perpBaseM*x+y
+
+      </math>
+
+      <math name="perpBaseFormula"
+        simplify="numbersPreserveOrder">
+
+        $perpBaseM*x+$perpBaseB
+
+      </math>
+
+      <math name="perpNewFormula"
+        simplify="numbersPreserveOrder">
+
+        $perpNewM*x+$perpNewB
+
+      </math>
+
+    </setup>
+
+    <p>
+      Write the equation of a line that is perpendicular
+      to the line  <m>$perpStandardLeft=$perpBaseB</m> and passes through the point
+      <m>($perpPointX,$perpPointY)</m>.
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Slope of the given line:</label>
+
+        $perpBaseM
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Slope of the requested line:</label>
+
+        $perpNewM
+
+      </answer>
+    </p>
+
+    <p>
+      Write your equation in slope-intercept form.
+    </p>
+
+    <p>
+      <answer name="perpEquationAnswer">
+
+        <label><m>y=</m></label>
+
+        $perpNewFormula
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$perpEquationAnswer.creditAchieved = 1">
+
+      <graph
+        size="medium"
+        xMin="-8" xMax="8"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Two perpendicular lines intersecting
+          at a right angle. The specified point
+          lies on the constructed perpendicular line.
+        </shortDescription>
+
+        <function styleNumber="1">
+          $perpBaseFormula
+        </function>
+
+        <function styleNumber="2">
+          $perpNewFormula
+        </function>
+
+        <point
+          coords="($perpPointX,$perpPointY)"
+          fixed
+          styleNumber="2"/>
+
+      </graph>
+
+    </conditionalContent>
+
+  </problem>
+</problems>
+  
+  <problem boxed>
+
+  <title>Classifying Relationships Between Lines</title>
+
+  <setup>
+
+    <selectFromSequence name="classLinM"
+      from="2" to="4"/>
+
+    <selectFromSequence name="classLinB"
+      from="-3" to="3"/>
+
+    <number name="classLinB2">
+      $classLinB+2
+    </number>
+
+    <math name="classLinF"
+      simplify="numbersPreserveOrder">
+
+      $classLinM*x+$classLinB
+
+    </math>
+
+    <math name="classLinG"
+      simplify="numbersPreserveOrder">
+
+      $classLinM*x+$classLinB2
+
+    </math>
+
+    <math name="classLinH"
+      simplify="numbersPreserveOrder">
+
+      -x/$classLinM+$classLinB2
+
+    </math>
+
+    <math name="classLinP"
+      simplify="numbersPreserveOrder">
+
+      -$classLinM*x+$classLinB
+
+    </math>
+
+  </setup>
+
+  <p>
+    Consider the four linear functions.
+  </p>
+
+  <md>
+
+    <mrow>f(x)&amp;=$classLinF</mrow>
+
+    <mrow>g(x)&amp;=$classLinG</mrow>
+
+    <mrow>h(x)&amp;=$classLinH</mrow>
+
+    <mrow>p(x)&amp;=$classLinP</mrow>
+
+  </md>
+
+  <p>
+    Determine the relationship between each pair
+    of lines.
+  </p>
+
+  <p>
+    <answer>
+
+      <choiceInput inline>
+
+        <label>The graphs of <m>f</m> and <m>g</m> are</label>
+
+        <choice credit="1">parallel</choice>
+        <choice>perpendicular</choice>
+        <choice>neither</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+  <p>
+    <answer>
+
+      <choiceInput inline>
+
+        <label>The graphs of <m>f</m> and <m>h</m> are</label>
+
+        <choice>parallel</choice>
+        <choice credit="1">perpendicular</choice>
+        <choice>neither</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+  <p>
+    <answer>
+
+      <choiceInput inline>
+
+        <label>The graphs of <m>f</m> and <m>p</m> are</label>
+
+        <choice>parallel</choice>
+        <choice>perpendicular</choice>
+        <choice credit="1">neither</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+</problem>
+  </cascade>
+</document>
