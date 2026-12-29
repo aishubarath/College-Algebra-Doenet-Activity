@@ -1,0 +1,2537 @@
+<document>
+  <stylePalette palette="okabeIto" />
+<title>Piecewise-Defined Functions</title>
+
+<section boxed>
+
+  <title>Learning Target</title>
+
+  <p>
+    I can graph piecewise-defined functions by
+    selecting the appropriate function rule for
+    each interval and correctly representing
+    included and excluded endpoints.
+  </p>
+
+</section>
+
+<section boxed>
+
+  <title>One Function, Different Rules</title>
+
+  <setup>
+
+    <selectFromSequence name="pwIntroH"
+      from="-2" to="2" exclude="0"/>
+
+    <selectFromSequence name="pwIntroL"
+      from="-2" to="0"/>
+
+    <selectFromSequence name="pwIntroR"
+      from="2" to="4"/>
+
+    <number name="pwIntroB">
+      $pwIntroL-$pwIntroH
+    </number>
+
+    <math name="pwIntroExpression"
+      simplify="numbersPreserveOrder">
+      x+$pwIntroB
+    </math>
+
+    <number name="pwIntroBefore">
+      $pwIntroH-1
+    </number>
+
+    <number name="pwIntroAfter">
+      $pwIntroH+1
+    </number>
+
+  </setup>
+
+  <p>
+    Consider a function that uses different rules
+    depending on the value of x.
+  </p>
+
+  <me>
+    f(x)=
+    \begin{cases}
+      $pwIntroExpression,
+      &amp; x &lt; $pwIntroH\\
+      $pwIntroR,
+      &amp; x\ge $pwIntroH
+    \end{cases}
+  </me>
+
+  <p>
+    Drag point T along the <m>x</m>-axis and observe
+    how point P moves along the function.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A piecewise function consisting of a
+          rising linear branch on the left and
+          a horizontal branch on the right.
+          The left branch has an open endpoint
+          and the right branch has a closed endpoint.
+          Moving point T changes the input and
+          corresponding position of point P.
+        </shortDescription>
+
+        <piecewiseFunction
+          name="pwIntroFunction"
+          symbolic="false"
+          styleNumber="1">
+
+          <function domain="(-infinity,$pwIntroH)">
+            x+$pwIntroB
+          </function>
+
+          <function domain="[$pwIntroH,infinity)">
+            $pwIntroR
+          </function>
+
+        </piecewiseFunction>
+
+        <endpoint
+          coords="($pwIntroH,$pwIntroL)"
+          open
+          fixed
+          styleNumber="1"/>
+
+        <endpoint
+          coords="($pwIntroH,$pwIntroR)"
+          fixed
+          styleNumber="1"/>
+
+        <line
+          draggable="false"
+          lineStyle="dashed"
+          styleNumber="3">
+
+          x=$pwIntroH
+
+        </line>
+
+        <lineSegment name="pwIntroTrack"
+  endpoints="(-6,0) (6,0)"
+  draggable="false"
+  hide/>
+
+<point name="pwIntroControl"
+  coords="(-4,0)"
+  draggable="true"
+  fixed="false"
+  layer="5"
+  styleNumber="3">
+
+  <label>T</label>
+
+  <constrainTo>$pwIntroTrack</constrainTo>
+
+  <constrainToGrid/>
+
+</point>
+
+        <point name="pwIntroPoint"
+          coords="($pwIntroControl.x,
+          $$pwIntroFunction($pwIntroControl.x))"
+          fixed
+          styleNumber="2">
+
+          <label>P</label>
+
+        </point>
+
+        <lineSegment
+          endpoints="$pwIntroControl $pwIntroPoint"
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="3"/>
+
+      </graph>
+
+        <conditionalContent>
+
+          <case
+            condition="$pwIntroControl.x &lt; $pwIntroH">
+
+            <m>f(x)=$pwIntroExpression</m>
+
+          </case>
+
+          <else>
+
+            <m>f(x)=$pwIntroR</m>
+
+          </else>
+
+        </conditionalContent>
+      
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Evaluate the function at the following inputs.
+      </p>
+
+      <p>
+        <answer name="pwIntroBeforeAnswer">
+
+          <label><m>f($pwIntroBefore)=</m></label>
+
+          $pwIntroL-1
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="pwIntroBoundaryAnswer">
+
+          <label><m>f($pwIntroH)=</m></label>
+
+          $pwIntroR
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="pwIntroAfterAnswer">
+
+          <label><m>f($pwIntroAfter)=</m></label>
+
+          $pwIntroR
+
+        </answer>
+      </p>
+
+      <p>
+        At <m>x=$pwIntroH</m>, which rule
+        determines the function value?
+      </p>
+
+      <answer name="pwIntroRuleAnswer">
+
+        <choiceInput inline>
+
+          <shortDescription>
+            Function rule used at the boundary.
+          </shortDescription>
+
+          <choice>The first rule</choice>
+
+          <choice credit="1">The second rule</choice>
+
+          <choice>Both rules</choice>
+
+          <choice>Neither rule</choice>
+
+        </choiceInput>
+
+      </answer>
+
+      <p>
+        <answer name="pwIntroContinuityAnswer">
+
+          <choiceInput inline>
+
+            <label>The graph is</label>
+
+            <choice>continuous</choice>
+
+            <choice credit="1">discontinuous</choice>
+
+          </choiceInput>
+
+        </answer>
+
+        at <m>x=$pwIntroH</m>.
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <aside>
+
+    <title>Piecewise Functions</title>
+
+    <p>
+      A piecewise-defined function uses different
+      expressions on different portions of its domain.
+      The expression determines the shape of the graph,
+      while the inequality determines where that
+      expression applies.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">Inequality</cell>
+        <cell endBorder="minor">Direction</cell>
+        <cell>Endpoint</cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor"><m>x&lt;a</m></cell>
+        <cell endBorder="minor">Left</cell>
+        <cell>Open</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor"><m>x\le a</m></cell>
+        <cell endBorder="minor">Left</cell>
+        <cell>Closed</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor"><m>x&gt;a</m></cell>
+        <cell endBorder="minor">Right</cell>
+        <cell>Open</cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor"><m>x\ge a</m></cell>
+        <cell endBorder="minor">Right</cell>
+        <cell>Closed</cell>
+      </row>
+
+    </tabular>
+
+  </aside>
+
+</section>
+  
+  <problems boxed>
+
+    <title>Constructing Piecewise Graphs</title>
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="pwTwoH"
+          from="-2" to="2"/>
+
+        <selectFromSequence name="pwTwoM1"
+          from="1" to="2"/>
+
+        <selectFromSequence name="pwTwoM2"
+          from="-2" to="-1"/>
+
+        <selectFromSequence name="pwTwoY1"
+          from="-3" to="-1"/>
+
+        <selectFromSequence name="pwTwoY2"
+          from="1" to="3"/>
+
+        <number name="pwTwoB1">
+          $pwTwoY1-$pwTwoM1*$pwTwoH
+        </number>
+
+        <number name="pwTwoB2">
+          $pwTwoY2-$pwTwoM2*$pwTwoH
+        </number>
+
+        <math name="pwTwoF1"
+          simplify="numbersPreserveOrder">
+          $pwTwoM1*x+$pwTwoB1
+        </math>
+
+        <math name="pwTwoF2"
+          simplify="numbersPreserveOrder">
+          $pwTwoM2*x+$pwTwoB2
+        </math>
+
+      </setup>
+
+      <p>
+        Construct the graph of the following
+        piecewise-defined function.
+      </p>
+
+      <me>
+        f(x)=
+        \begin{cases}
+          $pwTwoF1, &amp; x\le $pwTwoH\\
+          $pwTwoF2, &amp; x&gt;$pwTwoH
+        \end{cases}
+      </me>
+
+      <p>
+        Determine the boundary point for each
+        function rule.
+      </p>
+
+      <p>
+        <answer name="pwTwoLeftBoundaryAnswer">
+
+          <label>Boundary point of the first piece:</label>
+
+          <description>
+            Enter an ordered pair (x,y).
+          </description>
+
+          ($pwTwoH,$pwTwoY1)
+
+        </answer>
+      </p>
+
+      <p>
+         <answer name="pwTwoRightBoundaryAnswer">
+
+          <label>Boundary point of the second piece:</label>
+
+          <description>
+            Enter an ordered pair (x,y).
+          </description>
+
+          ($pwTwoH,$pwTwoY2)
+
+        </answer>
+      </p>
+
+      <graph
+        size="medium"
+        xMin="-8" xMax="8"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Two adjustable rays. The first ray
+          starts at endpoint A and passes through B.
+          The second ray starts at endpoint C and
+          passes through D.
+          Drag the four points to construct the graph.
+          Click A and C to toggle their inclusion.
+        </shortDescription>
+
+        <endpoint name="pwTwoA"
+          coords="(-1,4)"
+          styleNumber="1"
+          markerStyle="circle"
+          switchable
+          open>
+
+          <label>A</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <point name="pwTwoP"
+          coords="(-4,4)"
+          styleNumber="1">
+
+          <label>B</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <ray
+          endpoint="$pwTwoA"
+          through="$pwTwoP"
+          draggable="false"
+          styleNumber="1"/>
+
+        <endpoint name="pwTwoC"
+          coords="(1,-4)"
+          styleNumber="2"
+          markerStyle="circle"
+          switchable>
+
+          <label>C</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <point name="pwTwoQ"
+          coords="(4,-4)"
+          styleNumber="2">
+
+          <label>D</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <ray
+          endpoint="$pwTwoC"
+          through="$pwTwoQ"
+          draggable="false"
+          styleNumber="2"/>
+
+      </graph>
+
+      <answer name="pwTwoGraphAnswer">
+
+        <shortDescription>
+          Check the placement, slopes, directions,
+          and endpoint inclusion of both rays.
+        </shortDescription>
+
+        <award>
+
+          <when>
+
+            $pwTwoA.x=$pwTwoH
+            and $pwTwoA.y=$pwTwoY1
+
+            and $pwTwoP.x&lt;$pwTwoH
+            and $pwTwoP.y=
+            $pwTwoM1*$pwTwoP.x+$pwTwoB1
+
+            and not $pwTwoA.open
+
+            and $pwTwoC.x=$pwTwoH
+            and $pwTwoC.y=$pwTwoY2
+
+            and $pwTwoQ.x&gt;$pwTwoH
+            and $pwTwoQ.y=
+            $pwTwoM2*$pwTwoQ.x+$pwTwoB2
+
+            and $pwTwoC.open
+
+          </when>
+
+        </award>
+
+      </answer>
+
+    </problem>
+        <problem>
+
+      <setup>
+
+        <selectFromSequence name="pwThreeH1"
+          from="-3" to="-1"/>
+
+        <selectFromSequence name="pwThreeH2"
+          from="1" to="3"/>
+
+        <selectFromSequence name="pwThreeY1"
+          from="2" to="3"/>
+
+        <selectFromSequence name="pwThreeY2"
+          from="-2" to="-1"/>
+
+        <selectFromSequence name="pwThreeY3"
+          from="3" to="4"/>
+
+        <number name="pwThreeB1">
+          $pwThreeY1-$pwThreeH1
+        </number>
+
+        <number name="pwThreeB3">
+          $pwThreeY3+$pwThreeH2
+        </number>
+
+        <number name="pwThreeStartY">
+          -5+$pwThreeB1
+        </number>
+
+        <number name="pwThreeEndY">
+          -5+$pwThreeB3
+        </number>
+
+        <math name="pwThreeF1"
+          simplify="numbersPreserveOrder">
+          x+$pwThreeB1
+        </math>
+
+        <math name="pwThreeF3"
+          simplify="numbersPreserveOrder">
+          -x+$pwThreeB3
+        </math>
+
+      </setup>
+
+      <p>Construct the graph of the function.</p>
+
+      <me>
+        f(x)=
+        \begin{cases}
+          $pwThreeF1,
+          &amp; -5\le x&lt;$pwThreeH1\\
+          $pwThreeY2,
+          &amp; $pwThreeH1\le x&lt;$pwThreeH2\\
+          $pwThreeF3,
+          &amp; $pwThreeH2\le x\le5
+        \end{cases}
+      </me>
+
+      <graph
+        size="medium"
+        xMin="-7" xMax="7"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Three adjustable line segments.
+          Segment AB represents the first rule,
+          segment CD represents the second rule,
+          and segment EF represents the third rule.
+          Each endpoint can be dragged and
+          switched between open and closed.
+        </shortDescription>
+
+        <endpoint name="pwThreeA"
+          coords="(-6,5)"
+          styleNumber="1"
+          markerStyle="circle"
+          switchable
+          open>
+
+          <label>A</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <endpoint name="pwThreeB"
+          coords="(-4,5)"
+          styleNumber="1"
+          markerStyle="circle"
+          switchable>
+
+          <label>B</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <lineSegment
+          endpoints="$pwThreeA $pwThreeB"
+          draggable="false"
+          styleNumber="1"/>
+
+        <endpoint name="pwThreeC"
+          coords="(-2,3)"
+          styleNumber="2"
+          markerStyle="circle"
+          switchable
+          open>
+
+          <label>C</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <endpoint name="pwThreeD"
+          coords="(1,3)"
+          styleNumber="2"
+          markerStyle="circle"
+          switchable>
+
+          <label>D</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <lineSegment
+          endpoints="$pwThreeC $pwThreeD"
+          draggable="false"
+          styleNumber="2"/>
+
+        <endpoint name="pwThreeE"
+          coords="(3,5)"
+          styleNumber="3"
+          markerStyle="circle"
+          switchable
+          open>
+
+          <label>E</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <endpoint name="pwThreeF"
+          coords="(6,5)"
+          styleNumber="3"
+          markerStyle="circle"
+          switchable
+          open>
+
+          <label>F</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <lineSegment
+          endpoints="$pwThreeE $pwThreeF"
+          draggable="false"
+          styleNumber="3"/>
+
+      </graph>
+
+      <answer name="pwThreeGraphAnswer">
+
+        <shortDescription>
+          Check all six endpoint coordinates
+          and their open or closed states.
+        </shortDescription>
+
+        <award>
+
+          <when>
+
+            $pwThreeA.x=-5
+            and $pwThreeA.y=$pwThreeStartY
+            and not $pwThreeA.open
+
+            and $pwThreeB.x=$pwThreeH1
+            and $pwThreeB.y=$pwThreeY1
+            and $pwThreeB.open
+
+            and $pwThreeC.x=$pwThreeH1
+            and $pwThreeC.y=$pwThreeY2
+            and not $pwThreeC.open
+
+            and $pwThreeD.x=$pwThreeH2
+            and $pwThreeD.y=$pwThreeY2
+            and $pwThreeD.open
+
+            and $pwThreeE.x=$pwThreeH2
+            and $pwThreeE.y=$pwThreeY3
+            and not $pwThreeE.open
+
+            and $pwThreeF.x=5
+            and $pwThreeF.y=$pwThreeEndY
+            and not $pwThreeF.open
+
+          </when>
+
+        </award>
+
+      </answer>
+
+      <p>
+        <answer name="pwThreeDomainAnswer">
+
+          <label>Domain of the entire function:</label>
+
+          <description>
+            Enter your answer in interval notation.
+          </description>
+
+          [-5,5]
+
+        </answer>
+      </p>
+    </problem>
+        <problem>
+
+      <setup>
+
+        <selectFromSequence name="pwMixedH"
+          from="-1" to="2"/>
+
+        <selectFromSequence name="pwMixedK"
+          from="-3" to="-1"/>
+
+        <selectFromSequence name="pwMixedCoefficient"
+          from="-1" to="1" exclude="0"/>
+
+        <selectFromSequence name="pwMixedSlope"
+          from="-2" to="2" exclude="0"/>
+
+        <number name="pwMixedRightY">
+          $pwMixedK+4
+        </number>
+
+        <number name="pwMixedB">
+          $pwMixedRightY-$pwMixedSlope*$pwMixedH
+        </number>
+
+        <math name="pwMixedShift"
+          simplify="numbersPreserveOrder">
+          x-$pwMixedH
+        </math>
+
+        <math name="pwMixedQuadratic"
+          simplify="numbersPreserveOrder">
+          $pwMixedCoefficient*$pwMixedShift^2+$pwMixedK
+        </math>
+
+        <math name="pwMixedLinear"
+          simplify="numbersPreserveOrder">
+          $pwMixedSlope*x+$pwMixedB
+        </math>
+
+        <boolean name="pwMixedInvalid">
+          $pwMixedP.x=$pwMixedA.x
+        </boolean>
+
+      </setup>
+
+      <p>
+        Construct the graph of the following
+        piecewise-defined function.
+      </p>
+
+      <me>
+        f(x)=
+        \begin{cases}
+          $pwMixedQuadratic, &amp; x&lt;$pwMixedH\\
+          $pwMixedLinear, &amp; x\ge $pwMixedH
+        \end{cases}
+      </me>
+
+      <p>
+        Identify the parent function corresponding
+        to each rule.
+      </p>
+
+      <p>
+        <answer name="pwMixedFirstTypeAnswer">
+
+          <choiceInput inline>
+
+            <label>First piece:</label>
+
+            <choice>Linear</choice>
+            <choice credit="1">Quadratic</choice>
+            <choice>Absolute value</choice>
+            <choice>Exponential</choice>
+
+          </choiceInput>
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="pwMixedSecondTypeAnswer">
+
+          <choiceInput inline>
+
+            <label>Second piece:</label>
+
+            <choice credit="1">Linear</choice>
+            <choice>Quadratic</choice>
+            <choice>Absolute value</choice>
+            <choice>Exponential</choice>
+
+          </choiceInput>
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="pwMixedQuadraticBoundaryAnswer">
+
+          <label>
+            Boundary point of the quadratic piece:
+          </label>
+
+          <description>
+            Enter an ordered pair (x,y).
+          </description>
+
+          ($pwMixedH,$pwMixedK)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="pwMixedLinearBoundaryAnswer">
+
+          <label>
+            Boundary point of the linear piece:
+          </label>
+
+          <description>
+            Enter an ordered pair (x,y).
+          </description>
+
+          ($pwMixedH,$pwMixedRightY)
+
+        </answer>
+      </p>
+
+
+      <graph
+        size="medium"
+        xMin="-8" xMax="8"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An adjustable quadratic branch and
+          an adjustable linear ray.
+          Endpoint A determines the vertex and
+          boundary of the quadratic branch.
+          Point P determines the orientation
+          and vertical scale of the quadratic branch.
+          Endpoint B and point Q determine the linear ray.
+          Endpoints A and B can be switched between
+          open and closed.
+        </shortDescription>
+
+        <endpoint name="pwMixedA"
+          coords="(-2,1)"
+          styleNumber="1"
+          markerStyle="circle"
+          switchable>
+
+          <label>A</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <point name="pwMixedP"
+          coords="(-4,5)"
+          styleNumber="1">
+
+          <label>P</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <function
+          domain="(-infinity,$pwMixedA.x)"
+          hide="$pwMixedInvalid"
+          styleNumber="1">
+
+          (($pwMixedP.y-$pwMixedA.y)/
+          ($pwMixedP.x-$pwMixedA.x)^2)
+          *(x-$pwMixedA.x)^2+$pwMixedA.y
+
+        </function>
+
+        <endpoint name="pwMixedEndB"
+          coords="(1,-3)"
+          styleNumber="2"
+          markerStyle="circle"
+          switchable
+          open>
+
+          <label>B</label>
+
+          <constrainToGrid/>
+
+        </endpoint>
+
+        <point name="pwMixedQ"
+          coords="(4,-3)"
+          styleNumber="2">
+
+          <label>Q</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <ray
+          endpoint="$pwMixedEndB"
+          through="$pwMixedQ"
+          draggable="false"
+          styleNumber="2"/>
+
+      </graph>
+
+      <answer name="pwMixedGraphAnswer">
+
+        <shortDescription>
+          Check the quadratic and linear branches,
+          including their boundary points,
+          orientation, and endpoint inclusion.
+        </shortDescription>
+
+        <award>
+
+          <when>
+
+            $pwMixedA.x=$pwMixedH
+            and $pwMixedA.y=$pwMixedK
+
+            and $pwMixedA.open
+
+            and $pwMixedP.x&lt;$pwMixedH
+
+            and $pwMixedP.y=
+            $pwMixedCoefficient*
+            ($pwMixedP.x-$pwMixedH)^2+$pwMixedK
+
+            and $pwMixedEndB.x=$pwMixedH
+            and $pwMixedEndB.y=$pwMixedRightY
+
+            and not $pwMixedEndB.open
+
+            and $pwMixedQ.x&gt;$pwMixedH
+
+            and $pwMixedQ.y=
+            $pwMixedSlope*$pwMixedQ.x+$pwMixedB
+
+          </when>
+
+        </award>
+
+      </answer>
+
+      <p>
+        <answer name="pwMixedBoundaryValueAnswer">
+
+          <label><m>f($pwMixedH)=</m></label>
+
+          $pwMixedRightY
+
+        </answer>
+      </p>
+
+    </problem>
+
+  </problems>
+ 
+<section boxed>
+
+  <title>Connecting Absolute Value and Piecewise Functions</title>
+
+  <p>
+    An absolute value function is an example of a
+    piecewise-defined function because its algebraic
+    rule depends on the sign of the expression
+    inside the absolute value symbol.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="medium"
+        xMin="-6" xMax="6"
+        yMin="-2" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A V-shaped absolute value graph with vertex
+          at the origin. The left branch has slope
+          negative one, and the right branch has
+          slope positive one.
+        </shortDescription>
+
+        <function
+          domain="(-infinity,0)"
+          styleNumber="1">
+          -x
+        </function>
+
+        <function
+          domain="[0,infinity)"
+          styleNumber="2">
+          x
+        </function>
+
+        <point coords="(0,0)"
+          fixed styleNumber="2"/>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Consider the parent absolute value function.
+      </p>
+
+      <me>f(x)=|x|</me>
+
+      <p>
+        <answer name="absPieceParentNegativeValueAnswer">
+          <label><m>f(-3)=</m></label>
+          3
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absPieceParentZeroValueAnswer">
+          <label><m>f(0)=</m></label>
+          0
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absPieceParentPositiveValueAnswer">
+          <label><m>f(3)=</m></label>
+          3
+        </answer>
+      </p>
+
+      <p>
+        Determine the algebraic rule for each branch.
+      </p>
+
+      <p>
+        <answer name="absPieceParentLeft">
+
+          <label>Rule when <m>x&lt;0</m>:</label>
+
+          -x
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="absPieceParentRight">
+
+          <label>Rule when <m>x\geq0</m>:</label>
+
+          x
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <conditionalContent
+    condition="$absPieceParentLeft.creditAchieved = 1
+    and $absPieceParentRight.creditAchieved = 1">
+
+    <p>
+      The absolute value function can therefore
+      be written without the absolute value symbol
+      using two algebraic rules.
+    </p>
+
+    <me>
+      |x|=
+      \begin{cases}
+      -x, &amp; x&lt;0\\
+      x, &amp; x\geq0
+      \end{cases}
+    </me>
+
+  </conditionalContent>
+
+
+  <aside>
+
+    <title>Absolute Value as Piecewise Function</title>
+
+    <p>
+      The expression inside the absolute value
+      determines which rule applies.
+    </p>
+
+    <me>
+      |u|=
+      \begin{cases}
+      -u, &amp; u&lt;0\\
+      u, &amp; u\geq0
+      \end{cases}
+    </me>
+
+    <p>
+      If the expression is negative, its opposite
+      is used. If the expression is nonnegative,
+      the expression remains unchanged.
+    </p>
+
+  </aside>
+
+
+  <problems boxed>
+
+    <title>Rewriting Absolute Value Functions</title>
+
+    <introduction>
+
+      <p>
+        Rewrite each absolute value function as
+        a piecewise-defined function without
+        using absolute value symbols.
+      </p>
+
+    </introduction>
+
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="absPieceH1"
+          from="-4" to="4" exclude="0"/>
+
+        <math name="absPieceInner1"
+          simplify="numbersPreserveOrder">
+          x-$absPieceH1
+        </math>
+
+        <math name="absPieceLeft1"
+          expand simplify="numbersPreserveOrder">
+          -(x-$absPieceH1)
+        </math>
+
+      </setup>
+
+      <p>
+        Consider the function:
+        <m>f(x)=|$absPieceInner1|</m>.
+      </p>
+
+      <p>
+        First determine where the expression inside
+        the absolute value equals zero.
+      </p>
+
+      <p>
+        <answer name="absPieceBoundary1">
+          <label><m>x=</m></label>
+          $absPieceH1
+        </answer>
+      </p>
+
+      <conditionalContent
+        condition="$absPieceBoundary1.creditAchieved = 1">
+
+        <p>
+          Complete the piecewise representation.
+        </p>
+
+        <p>
+          <answer name="absPieceLeftAnswer1"
+            symbolicEquality
+            simplifyOnCompare="full">
+
+            <label>
+              Rule when <m>x&lt;$absPieceH1</m>:
+            </label>
+
+            $absPieceLeft1
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="absPieceRightAnswer1"
+            symbolicEquality
+            simplifyOnCompare="full">
+
+            <label>
+              Rule when <m>x\geq$absPieceH1</m>:
+            </label>
+
+            $absPieceInner1
+
+          </answer>
+        </p>
+
+        <conditionalContent
+          condition="$absPieceLeftAnswer1.creditAchieved = 1
+          and $absPieceRightAnswer1.creditAchieved = 1">
+
+          <sideBySide widths="48% 48%">
+
+            <stack>
+
+              <me>
+                f(x)=
+                \begin{cases}
+                $absPieceLeft1, &amp; x&lt;$absPieceH1\\
+                $absPieceInner1, &amp; x\geq$absPieceH1
+                \end{cases}
+              </me>
+
+            </stack>
+
+            <stack>
+
+              <graph
+                size="small"
+                xMin="-8" xMax="8"
+                yMin="-2" yMax="10"
+                grid="1 1"
+                fixAxes="true"
+                showNavigation="false">
+
+                <shortDescription>
+                  A translated absolute value function
+                  represented using two linear branches
+                  that meet at ($absPieceH1,0).
+                </shortDescription>
+
+                <function
+                  domain="(-infinity,$absPieceH1)"
+                  styleNumber="1">
+                  $absPieceLeft1
+                </function>
+
+                <function
+                  domain="[$absPieceH1,infinity)"
+                  styleNumber="2">
+                  $absPieceInner1
+                </function>
+
+                <point
+                  coords="($absPieceH1,0)"
+                  fixed styleNumber="2"/>
+
+              </graph>
+
+            </stack>
+
+          </sideBySide>
+
+        </conditionalContent>
+
+      </conditionalContent>
+
+    </problem>
+
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="absPieceA2"
+          from="-3" to="3" exclude="0"/>
+
+        <selectFromSequence name="absPieceH2"
+          from="-3" to="3" exclude="0"/>
+
+        <selectFromSequence name="absPieceK2"
+          from="-3" to="3" exclude="0"/>
+
+        <math name="absPieceFormula2"
+          simplify="numbersPreserveOrder">
+
+          $absPieceA2*abs(x-$absPieceH2)+$absPieceK2
+
+        </math>
+
+        <math name="absPieceLeft2"
+          expand simplify="numbersPreserveOrder">
+
+          -$absPieceA2*(x-$absPieceH2)+$absPieceK2
+
+        </math>
+
+        <math name="absPieceRight2"
+          expand simplify="numbersPreserveOrder">
+
+          $absPieceA2*(x-$absPieceH2)+$absPieceK2
+
+        </math>
+
+      </setup>
+
+      <p>
+        Consider the transformed absolute value function:
+      </p>
+
+      <me>g(x)=$absPieceFormula2</me>
+
+      <p>
+        Determine the boundary separating
+        the two algebraic rules.
+      </p>
+
+      <p>
+        <answer name="absPieceBoundary2">
+          <label><m>x=</m></label>
+          $absPieceH2
+        </answer>
+      </p>
+
+      <conditionalContent
+        condition="$absPieceBoundary2.creditAchieved = 1">
+
+        <p>
+          Rewrite the function without absolute
+          value symbols and simplify each rule.
+        </p>
+
+        <p>
+          <answer name="absPieceLeftAnswer2"
+            symbolicEquality
+            simplifyOnCompare="full">
+
+            <label>
+              Rule when <m>x&lt;$absPieceH2</m>:
+            </label>
+
+            $absPieceLeft2
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="absPieceRightAnswer2"
+            symbolicEquality
+            simplifyOnCompare="full">
+
+            <label>
+              Rule when <m>x\geq$absPieceH2</m>:
+            </label>
+
+            $absPieceRight2
+
+          </answer>
+        </p>
+
+        <conditionalContent
+          condition="$absPieceLeftAnswer2.creditAchieved = 1
+          and $absPieceRightAnswer2.creditAchieved = 1">
+
+          <sideBySide widths="48% 48%">
+
+            <stack>
+
+              <me>
+                g(x)=
+                \begin{cases}
+                $absPieceLeft2, &amp; x&lt;$absPieceH2\\
+                $absPieceRight2, &amp; x\geq$absPieceH2
+                \end{cases}
+              </me>
+
+            </stack>
+
+            <stack>
+
+              <graph
+                size="small"
+                xMin="-8" xMax="8"
+                yMin="-10" yMax="10"
+                grid="1 1"
+                fixAxes="true"
+                showNavigation="false">
+
+                <shortDescription>
+                  A transformed absolute value function
+                  consisting of two linear branches
+                  meeting at
+                  ($absPieceH2,$absPieceK2).
+                </shortDescription>
+
+                <function
+                  domain="(-infinity,$absPieceH2)"
+                  styleNumber="1">
+                  $absPieceLeft2
+                </function>
+
+                <function
+                  domain="[$absPieceH2,infinity)"
+                  styleNumber="2">
+                  $absPieceRight2
+                </function>
+
+                <point
+                  coords="($absPieceH2,$absPieceK2)"
+                  fixed styleNumber="2"/>
+
+              </graph>
+
+            </stack>
+
+          </sideBySide>
+
+        </conditionalContent>
+
+      </conditionalContent>
+
+    </problem>
+<problem>
+
+  <setup>
+
+    <selectFromSequence name="absPieceA3"
+      from="2" to="4"/>
+
+    <selectFromSequence name="absPieceH3"
+      from="-4" to="4" exclude="0"/>
+
+    <selectFromSequence name="absPieceK3"
+      from="-3" to="3" exclude="0"/>
+
+    <number name="absPieceB3">
+      -$absPieceA3*$absPieceH3
+    </number>
+
+    <math name="absPieceInner3"
+      simplify="numbersPreserveOrder">
+
+      $absPieceA3*x+$absPieceB3
+
+    </math>
+
+    <math name="absPieceFormula3"
+      simplify="numbersPreserveOrder">
+
+      abs($absPieceInner3)+$absPieceK3
+
+    </math>
+
+    <math name="absPieceLeft3"
+      expand simplify="numbersPreserveOrder">
+
+      -($absPieceInner3)+$absPieceK3
+
+    </math>
+
+    <math name="absPieceRight3"
+      expand simplify="numbersPreserveOrder">
+
+      $absPieceInner3+$absPieceK3
+
+    </math>
+
+  </setup>
+
+  <p>
+    Consider the absolute value function:
+    <m>h(x)=$absPieceFormula3</m>.
+  </p>
+
+  <p>
+    Determine the boundary separating the
+    two algebraic rules.
+  </p>
+
+  <p>
+    <answer name="absPieceBoundary3">
+
+      <label><m>x=</m></label>
+
+      $absPieceH3
+
+    </answer>
+  </p>
+
+  <conditionalContent
+    condition="$absPieceBoundary3.creditAchieved = 1">
+
+    <p>
+      Rewrite the function as a piecewise-defined
+      function using the following conditions.
+      Simplify each algebraic rule.
+    </p>
+
+    <p>
+      <answer name="absPieceLeftAnswer3"
+        symbolicEquality
+        simplifyOnCompare="full">
+
+        <label>
+          Rule when <m>x\leq$absPieceH3</m>:
+        </label>
+
+        $absPieceLeft3
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="absPieceRightAnswer3"
+        symbolicEquality
+        simplifyOnCompare="full">
+
+        <label>
+          Rule when <m>x>$absPieceH3</m>:
+        </label>
+
+        $absPieceRight3
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$absPieceLeftAnswer3.creditAchieved = 1
+      and $absPieceRightAnswer3.creditAchieved = 1">
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <me>
+            h(x)=
+            \begin{cases}
+            $absPieceLeft3, &amp; x\leq$absPieceH3\\
+            $absPieceRight3, &amp; x>$absPieceH3
+            \end{cases}
+          </me>
+
+        </stack>
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-7" xMax="7"
+            yMin="-5" yMax="12"
+            grid="1 1"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              An absolute value function consisting
+              of two linear branches meeting at
+              ($absPieceH3,$absPieceK3).
+            </shortDescription>
+
+            <function
+              domain="(-infinity,$absPieceH3]"
+              styleNumber="1">
+
+              $absPieceLeft3
+
+            </function>
+
+            <function
+              domain="($absPieceH3,infinity)"
+              styleNumber="2">
+
+              $absPieceRight3
+
+            </function>
+
+            <point
+              coords="($absPieceH3,$absPieceK3)"
+              fixed styleNumber="1"/>
+
+          </graph>
+
+        </stack>
+
+      </sideBySide>
+
+      <p>
+        In the previous problems, the equality symbol
+        was assigned to the right branch. In this
+        problem, it is assigned to the left branch.
+        Does this change the function?
+      </p>
+
+      <p>
+        Substitute <m>x=$absPieceH3</m> into both
+        algebraic expressions, regardless of their
+        assigned domain restrictions.
+      </p>
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <p>Left branch expression:</p>
+
+          <me>$absPieceLeft3</me>
+
+          <p>
+            <answer name="absPieceLeftBoundaryValue">
+
+              <label>Result:</label>
+
+              $absPieceK3
+
+            </answer>
+          </p>
+
+        </stack>
+
+        <stack>
+
+          <p>Right branch expression:</p>
+
+          <me>$absPieceRight3</me>
+
+          <p>
+            <answer name="absPieceRightBoundaryValue">
+
+              <label>Result:</label>
+
+              $absPieceK3
+
+            </answer>
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+      <conditionalContent
+        condition="$absPieceLeftBoundaryValue.creditAchieved = 1
+        and $absPieceRightBoundaryValue.creditAchieved = 1">
+
+        <answer name="absPieceEqualityCheck">
+
+          <label>
+            Can the equality symbol be assigned
+            to either branch without changing
+            the function?
+          </label>
+
+          <choice credit="1">Yes</choice>
+
+          <choice>No</choice>
+
+        </answer>
+
+        <conditionalContent
+          condition="$absPieceEqualityCheck.creditAchieved = 1">
+
+          <p>
+            Both algebraic expressions produce the
+            same output at the boundary. Therefore,
+            the equality symbol can be included
+            in either branch without changing
+            the function.
+          </p>
+
+          <p>
+            The following two piecewise representations
+            define exactly the same function.
+          </p>
+
+          <sideBySide widths="48% 48%">
+
+            <stack>
+
+              <me>
+                h(x)=
+                \begin{cases}
+                $absPieceLeft3, &amp; x\leq$absPieceH3\\
+                $absPieceRight3, &amp; x>$absPieceH3
+                \end{cases}
+              </me>
+
+            </stack>
+
+            <stack>
+
+              <me>
+                h(x)=
+                \begin{cases}
+                $absPieceLeft3, &amp; x&lt;$absPieceH3\\
+                $absPieceRight3, &amp; x\geq$absPieceH3
+                \end{cases}
+              </me>
+
+            </stack>
+
+          </sideBySide>
+
+          <p>
+            Can an absolute value function also
+            be represented using three rules?
+          </p>
+
+          <p>
+            Instead of assigning the boundary to
+            either branch, we can define its
+            output separately.
+          </p>
+
+          <me>
+            h(x)=
+            \begin{cases}
+            $absPieceLeft3, &amp; x&lt;$absPieceH3\\
+            $absPieceK3, &amp; x=$absPieceH3\\
+            $absPieceRight3, &amp; x>$absPieceH3
+            \end{cases}
+          </me>
+
+          <p>
+            All three representations define the
+            same function, have the same domain,
+            and produce the same graph.
+          </p>
+
+          <p>
+            In general, the transformed absolute
+            value function can be represented as:
+          </p>
+
+          <me>
+            a|x-h|+k=
+            \begin{cases}
+            -a(x-h)+k, &amp; x&lt;h\\
+            k, &amp; x=h\\
+            a(x-h)+k, &amp; x>h
+            \end{cases}
+          </me>
+
+          <p>
+            The middle rule can be combined with
+            either adjacent branch because both
+            expressions produce the same output
+            at the boundary.
+          </p>
+
+
+        </conditionalContent>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </conditionalContent>
+
+</problem>
+  </problems>
+
+
+</section>
+  <problems boxed>
+
+    <title>Real-World Applications of Piecewise Functions</title>
+    
+    <problem>
+
+      <title>Bicycle Rental</title>
+
+      <setup>
+
+        <selectFromSequence name="rentalBase"
+          from="8" to="12"/>
+
+        <selectFromSequence name="rentalHours"
+          from="2" to="4"/>
+
+        <selectFromSequence name="rentalRate"
+          from="3" to="5"/>
+
+        <selectFromSequence name="rentalExtra"
+          from="2" to="4"/>
+
+        <number name="rentalTestTime">
+          $rentalHours+$rentalExtra
+        </number>
+
+        <number name="rentalTestCost">
+          $rentalBase+$rentalRate*$rentalExtra
+        </number>
+
+        <number name="rentalBudget">
+          $rentalBase+5*$rentalRate
+        </number>
+
+        <number name="rentalMaxTime">
+          $rentalHours+5
+        </number>
+
+      </setup>
+
+      <p>
+        A bicycle rental shop charges a flat fee
+        of $rentalBase dollars for rentals lasting
+        up to $rentalHours hours. After that,
+        customers are charged an additional
+        $rentalRate dollars per hour.
+        Additional rental time is prorated
+        for partial hours.
+      </p>
+
+      <p>
+        Let <m>t</m> represent the rental duration in hours
+        and <m>C(t)</m> represent the total cost
+        in dollars.
+      </p>
+
+      <p>
+        Determine the total cost in each situation.
+      </p>
+
+      <p>
+        <answer name="rentalOneHourAnswer">
+
+          <label>Renting the bicycle for one hour:</label>
+
+          $rentalBase
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="rentalBaseHoursAnswer">
+
+          <label>
+            Renting the bicycle for
+            $rentalHours hours:
+          </label>
+
+          $rentalBase
+
+        </answer>
+      </p>
+
+      <p>
+      <answer name="rentalTestCostAnswer">
+
+          <label>
+            Renting the bicycle for
+            $rentalTestTime hours:
+          </label>
+
+          $rentalTestCost
+
+        </answer>
+      </p>
+
+      <p>
+        Construct a piecewise-defined function
+        representing the total rental cost.
+      </p>
+
+      <p>
+        <answer symbolicEquality name="rentalFirstRuleAnswer">
+
+          <label>
+            <m>C(t)=</m> for
+            <m>0&lt;t\le $rentalHours</m>
+          </label>
+
+          $rentalBase
+
+        </answer>
+      </p>
+
+      <p>
+        <answer symbolicEquality name="rentalSecondRuleAnswer">
+
+          <label>
+            <m>C(t)=</m> for
+            <m>t&gt;$rentalHours</m>
+          </label>
+
+          $rentalBase+$rentalRate*(t-$rentalHours)
+
+        </answer>
+      </p>
+
+      <p>
+        A customer has a budget of
+        $rentalBudget dollars.
+      </p>
+
+      <p>
+        <answer name="rentalMaxTimeAnswer">
+
+          <label>
+            Maximum rental duration in hours:
+          </label>
+
+          $rentalMaxTime
+
+        </answer>
+      </p>
+
+      <p>
+         <answer name="rentalContinuityAnswer">
+
+          <choiceInput inline>
+
+            <label>
+              At <m>t=$rentalHours</m>,
+              the cost function is
+            </label>
+
+            <choice credit="1">continuous</choice>
+
+            <choice>discontinuous</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <title>Shipping Charges</title>
+
+      <setup>
+
+        <selectFromSequence name="shippingBoundary"
+          from="2" to="4"/>
+
+        <selectFromSequence name="shippingExtraWeight"
+          from="4" to="6"/>
+
+        <selectFromSequence name="shippingPriceOne"
+          from="4" to="6"/>
+
+        <selectFromSequence name="shippingIncrease"
+          from="3" to="5"/>
+
+        <number name="shippingMaxWeight">
+          $shippingBoundary+$shippingExtraWeight
+        </number>
+
+        <number name="shippingPriceTwo">
+          $shippingPriceOne+$shippingIncrease
+        </number>
+
+        <number name="shippingTestWeight">
+          $shippingBoundary+0.1
+        </number>
+
+      </setup>
+
+      <p>
+        A student sells handmade products online.
+        A shipping company charges
+        $shippingPriceOne dollars to ship packages
+        weighing up to $shippingBoundary pounds.
+        Packages weighing more than
+        $shippingBoundary pounds, but no more than
+        $shippingMaxWeight pounds, cost
+        $shippingPriceTwo dollars to ship.
+      </p>
+
+      <p>
+        Let w represent the weight of a package
+        in pounds and <m>S(w)</m> represent the
+        shipping cost in dollars.
+      </p>
+
+      <p>
+        Write the piecewise-defined function
+        representing the shipping cost.
+      </p>
+
+      <p>
+         <answer name="shippingFirstRuleAnswer">
+
+          <label>
+            <m>S(w)=</m> for
+            <m>0&lt;w\le $shippingBoundary</m>
+          </label>
+
+          $shippingPriceOne
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="shippingSecondRuleAnswer">
+
+          <label>
+            <m>S(w)=</m> for
+            <m>$shippingBoundary&lt;w\le
+            $shippingMaxWeight</m>
+          </label>
+
+          $shippingPriceTwo
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="shippingDomainAnswer">
+
+          <label>
+            Domain of the shipping cost function:
+          </label>
+
+          <description>
+            Use interval notation.
+          </description>
+
+          (0,$shippingMaxWeight]
+
+        </answer>
+      </p>
+
+      <p>
+        Determine the shipping cost for packages
+        with the following weights.
+      </p>
+
+      <p>
+         <answer name="shippingBoundaryValueAnswer">
+
+          <label>
+            <m>S($shippingBoundary)=</m>
+          </label>
+
+          $shippingPriceOne
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="shippingTestCostAnswer">
+
+          <label>
+            <m>S($shippingTestWeight)=</m>
+          </label>
+
+          $shippingPriceTwo
+
+        </answer>
+      </p>
+
+
+      <p>
+        <answer name="shippingIncreaseAnswer">
+
+          <label>
+            Amount by which the shipping cost
+            suddenly increases:
+          </label>
+
+          $shippingIncrease
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="shippingContinuityAnswer">
+
+          <choiceInput inline>
+
+            <label>
+              At <m>w=$shippingBoundary</m>,
+              the shipping cost function is
+            </label>
+
+            <choice>continuous</choice>
+
+            <choice credit="1">discontinuous</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <title>Filling and Draining a Water Tank</title>
+
+      <setup>
+
+        <selectFromSequence name="tankFillTime"
+          from="2" to="4"/>
+
+        <selectFromSequence name="tankWaitTime"
+          from="1" to="3"/>
+
+        <selectFromSequence name="tankRate"
+          from="2" to="3"/>
+
+        <number name="tankMaximum">
+          $tankRate*$tankFillTime
+        </number>
+
+        <number name="tankDrainStart">
+          $tankFillTime+$tankWaitTime
+        </number>
+
+        <number name="tankEndTime">
+          2*$tankFillTime+$tankWaitTime
+        </number>
+
+        <math name="tankHalfVolume" simplify>
+          $tankMaximum/2
+        </math>
+
+        <math name="tankHalfFirst" simplify>
+          $tankFillTime/2
+        </math>
+
+        <math name="tankHalfSecond" simplify>
+          $tankEndTime-$tankFillTime/2
+        </math>
+
+      </setup>
+
+      <p>
+        During a science experiment, an initially
+        empty water tank is filled at a constant
+        rate of $tankRate gallons per minute for
+        $tankFillTime minutes. The water level
+        remains unchanged for the next
+        $tankWaitTime minutes. The tank is then
+        drained at a constant rate of
+        $tankRate gallons per minute until it is empty.
+      </p>
+
+      <p>
+        Let <m>t</m> represent the elapsed time in minutes
+        and <m>V(t)</m> represent the volume of water
+        in the tank in gallons.
+      </p>
+
+      <p>
+        <answer name="tankMaximumAnswer">
+
+          <label>
+            Maximum volume of water in gallons:
+          </label>
+
+          $tankMaximum
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="tankDrainStartAnswer">
+
+          <label>
+            Time at which the tank begins draining:
+          </label>
+
+          $tankDrainStart
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="tankEndTimeAnswer">
+
+          <label>
+            Time at which the tank becomes empty:
+          </label>
+
+          $tankEndTime
+
+        </answer>
+      </p>
+
+      <p>
+        Construct a piecewise-defined function
+        representing the volume of water in the tank.
+      </p>
+
+      <p>
+        <answer symbolicEquality name="tankFillRuleAnswer">
+
+          <label>
+            <m>V(t)=</m> for
+            <m>0\le t\le $tankFillTime</m>
+          </label>
+
+          $tankRate*t
+
+        </answer>
+      </p>
+
+      <p>
+       <answer symbolicEquality name="tankConstantRuleAnswer">
+
+          <label>
+            <m>V(t)=</m> for
+
+            <m>$tankFillTime&lt;t\le
+            $tankDrainStart</m>
+          </label>
+
+          $tankMaximum
+
+        </answer>
+      </p>
+
+      <p>
+        <answer symbolicEquality name="tankDrainRuleAnswer">
+
+          <label>
+            <m>V(t)=</m> for
+
+            <m>$tankDrainStart&lt;t\le
+            $tankEndTime</m>
+          </label>
+
+          $tankMaximum-$tankRate*(t-$tankDrainStart)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="tankDomainAnswer">
+
+          <label>
+            Domain of the volume function:
+          </label>
+
+          <description>
+            Use interval notation.
+          </description>
+
+          [0,$tankEndTime]
+
+        </answer>
+      </p>
+
+      <p>
+         <answer name="tankRangeAnswer">
+
+          <label>
+            Range of the volume function:
+          </label>
+
+          <description>
+            Use interval notation.
+          </description>
+
+          [0,$tankMaximum]
+
+        </answer>
+      </p>
+
+      <p>
+        At what times does the tank contain
+        <m>$tankHalfVolume</m> gallons of water?
+      </p>
+
+      <p>
+        <answer unorderedCompare name="tankHalfVolumeTimesAnswer">
+
+          <label>Time values in minutes:</label>
+
+          <description>
+            Enter all time values separated
+            by commas.
+          </description>
+
+          $tankHalfFirst,$tankHalfSecond
+
+        </answer>
+      </p>
+
+
+    </problem>
+    <problem>
+
+  <title>Parking at Florida Atlantic University</title>
+
+  <setup>
+
+    <selectFromSequence name="fauFreeTime"
+      from="1" to="2"/>
+
+    <selectFromSequence name="fauHourlyRate"
+      from="2" to="4"/>
+
+    <selectFromSequence name="fauPaidHours"
+      from="3" to="5"/>
+
+    <number name="fauDailyMaximum">
+      $fauHourlyRate*$fauPaidHours
+    </number>
+
+    <number name="fauMaximumTime">
+      $fauFreeTime+$fauPaidHours
+    </number>
+
+    <number name="fauTestTime">
+      $fauFreeTime+2
+    </number>
+
+    <number name="fauTestCost">
+      2*$fauHourlyRate
+    </number>
+
+    <number name="fauExtendedTime">
+      $fauMaximumTime+2
+    </number>
+
+  </setup>
+
+  <p>
+    Suppose a visitor parking lot at Florida Atlantic
+    University (FAU) offers free parking for the first
+    $fauFreeTime hour(s). After the free parking period,
+    visitors are charged $fauHourlyRate dollars per
+    additional hour, with a maximum daily charge
+    of $fauDailyMaximum dollars.
+    Partial hours are prorated.
+  </p>
+
+  <p>
+    Let <m>t</m> represent the number of hours a visitor
+    parks during a single day and <m>C(t)</m>
+    represents the total parking cost in dollars.
+    Assume <m>0\le t\le24</m>.
+  </p>
+
+  <p>
+    Determine the parking cost for each of
+    the following durations.
+  </p>
+
+  <p>
+    <answer name="fauFreeParkingAnswer">
+
+      <label>
+        Parking for $fauFreeTime hour(s):
+      </label>
+
+      0
+
+    </answer>
+  </p>
+
+  <p>
+     <answer name="fauTestCostAnswer">
+
+      <label>
+        Parking for $fauTestTime hours:
+      </label>
+
+      $fauTestCost
+
+    </answer>
+  </p>
+
+  <p>
+    <answer name="fauExtendedCostAnswer">
+
+      <label>
+        Parking for $fauExtendedTime hours:
+      </label>
+
+      $fauDailyMaximum
+
+    </answer>
+  </p>
+
+  <p>
+    Determine when the parking cost first
+    reaches the maximum daily charge.
+  </p>
+
+  <p>
+    <answer name="fauMaximumTimeAnswer">
+
+      <label>Parking duration in hours:</label>
+
+      $fauMaximumTime
+
+    </answer>
+  </p>
+
+  <p>
+    Construct a piecewise-defined function
+    representing the parking cost.
+  </p>
+
+  <p>
+    <answer symbolicEquality name="fauFirstRuleAnswer">
+
+      <label>
+        <m>C(t)=</m> for
+        <m>0\le t\le $fauFreeTime</m>
+      </label>
+
+      0
+
+    </answer>
+  </p>
+
+  <p>
+    <answer symbolicEquality name="fauSecondRuleAnswer">
+
+      <label>
+        <m>C(t)=</m> for
+        <m>$fauFreeTime&lt;t\le $fauMaximumTime</m>
+      </label>
+
+      $fauHourlyRate*(t-$fauFreeTime)
+
+    </answer>
+  </p>
+
+  <p>
+     <answer symbolicEquality name="fauThirdRuleAnswer">
+
+      <label>
+        <m>C(t)=</m> for
+        <m>$fauMaximumTime&lt;t\le24</m>
+      </label>
+
+      $fauDailyMaximum
+
+    </answer>
+  </p>
+
+  <p>
+    <answer name="fauRangeAnswer">
+
+      <label>Range of the parking cost function:</label>
+
+      <description>
+        Enter your answer using interval notation.
+      </description>
+
+      [0,$fauDailyMaximum]
+
+    </answer>
+  </p>
+
+  <p>
+    <answer name="fauContinuityAnswer">
+
+      <choiceInput inline>
+
+        <label>
+          The parking cost function over its entire
+          domain is
+        </label>
+
+        <choice credit="1">continuous</choice>
+
+        <choice>discontinuous</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+
+</problem>
+
+  </problems>
+
+
+</document>
