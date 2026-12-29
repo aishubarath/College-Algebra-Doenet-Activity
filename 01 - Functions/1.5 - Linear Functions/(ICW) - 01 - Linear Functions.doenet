@@ -572,11 +572,6 @@
             the graph intersects the y-axis.
           </p>
 
-          <p>
-            Think and discuss:
-            Why do we need more than the rate of change
-            to determine a unique linear function?
-          </p>
 
         </stack>
 
@@ -827,8 +822,8 @@
               <label>Domain in context:</label>
 
               <description>
-                Assume all nonnegative travel distances
-                are permitted. Use interval notation.
+                Use interval notation. To enter the infinity symbol,
+                type <c>infinity</c>.
               </description>
 
               [0,infinity)
@@ -837,12 +832,7 @@
 
           </p>
 
-          <p>
-            Think and discuss:
-            Why does the mathematical expression allow
-            negative inputs, even though negative distances
-            are inappropriate in this context?
-          </p>
+          
 
         </stack>
 
