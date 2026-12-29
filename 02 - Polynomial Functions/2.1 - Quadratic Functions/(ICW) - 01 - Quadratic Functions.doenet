@@ -1,0 +1,3166 @@
+<document>
+  <stylePalette palette="okabeIto" />
+  <title>Exploring Quadratic Functions</title>
+<section boxed>
+  <title>Learning Target</title>
+  <p>
+    I can analyze quadratic functions using algebraic
+    and graphical representations and determine and
+    interpret their maximum or minimum values in
+    mathematical and real-world situations.
+  </p>
+</section>
+  
+
+
+<section>
+
+  <title>Exploring the Structure of a Parabola</title>
+
+  <p>
+    Recall the parent quadratic function
+    <m>f(x)=x^2</m>.
+    Its graph is called a parabola.
+  </p>
+
+  <p>
+    Investigate how transformations change the graph
+    of a quadratic function represented by
+    <m>g(x)=a(x-h)^2+k</m>, where <m>a\ne0</m>.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-9" yMax="9"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The parent quadratic function and a transformed
+          quadratic function. Point V is draggable and
+          controls the vertex of the transformed parabola.
+          A dashed vertical line represents its axis
+          of symmetry.
+        </shortDescription>
+
+        <function
+          styleNumber="1"
+          lineStyle="dashed">
+
+          x^2
+
+        </function>
+
+        <point name="quadExploreV"
+          coords="(2,-3)"
+          draggable="true"
+          styleNumber="2">
+
+          <label>V</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <function styleNumber="2">
+
+          $quadExploreA*(x-$quadExploreV.x)^2
+          +$quadExploreV.y
+
+        </function>
+
+        <line
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="3">
+
+          x=$quadExploreV.x
+
+        </line>
+
+      </graph>
+
+      <p>
+        The dashed parabola represents the parent function.
+        The other parabola represents the transformed function.
+      </p>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Drag point V to change the vertex.
+      </p>
+
+      <p>
+        Change the value of a to investigate the direction
+        of opening and the shape of the parabola.
+        Use nonzero values.
+      </p>
+
+      <mathInput name="quadExploreA" prefill="1">
+
+        <label><m>a=</m></label>
+
+      </mathInput>
+
+      <math name="quadExploreFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $quadExploreA*(x-$quadExploreV.x)^2
+        +$quadExploreV.y
+
+      </math>
+
+      <p>Current equation:  <m>g(x)=$quadExploreFormula</m></p>
+
+      <p>Current vertex:  <m>V=$quadExploreV</m></p>
+
+      <p>Current axis of symmetry: <m>x=$quadExploreV.x</m></p>
+
+      <conditionalContent
+        condition="$quadExploreA > 0">
+
+        <p>
+          The parabola opens upward and has a
+          minimum value of
+          <m>$quadExploreV.y</m>.
+        </p>
+
+      </conditionalContent>
+
+      <conditionalContent
+        condition="$quadExploreA &lt; 0">
+
+        <p>
+          The parabola opens downward and has a
+          maximum value of
+          <m>$quadExploreV.y</m>.
+        </p>
+
+      </conditionalContent>
+
+      <conditionalContent
+        condition="$quadExploreA = 0">
+
+        <p>
+          When a is zero, the function is constant
+          rather than quadratic.
+        </p>
+
+      </conditionalContent>
+
+    </stack>
+
+  </sideBySide>
+
+  <problem noAutoTitle>
+
+    <p>
+      Keep the vertex in the same location.
+      Change a to each of the following values
+      and record your observations.
+    </p>
+
+    <tabular
+      topBorder="major"
+      bottomBorder="major"
+      startBorder="major"
+      endBorder="major">
+
+      <row bottomBorder="major">
+
+        <cell endBorder="major"><m>a</m></cell>
+
+        <cell endBorder="major">
+          Direction of opening
+        </cell>
+
+        <cell>Type of extremum</cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">2</cell>
+
+        <cell endBorder="major">
+
+          <answer name="quadPositiveTwoOpening">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Direction of opening when a equals 2
+              </shortDescription>
+
+              <choice credit="1">Upward</choice>
+              <choice>Downward</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="quadPositiveTwoExtremum">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Type of extremum when a equals 2
+              </shortDescription>
+
+              <choice>Maximum</choice>
+              <choice credit="1">Minimum</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+          <m>\frac12</m>
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer name="quadPositiveHalfOpening">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Direction of opening when a equals one half
+              </shortDescription>
+
+              <choice credit="1">Upward</choice>
+              <choice>Downward</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+           <answer name="quadPositiveHalfExtremum">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Type of extremum when a equals one half
+              </shortDescription>
+
+              <choice>Maximum</choice>
+              <choice credit="1">Minimum</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">-2</cell>
+
+        <cell endBorder="major">
+
+          <answer name="quadNegativeTwoOpening">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Direction of opening when a equals negative 2
+              </shortDescription>
+
+              <choice>Upward</choice>
+              <choice credit="1">Downward</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="quadNegativeTwoExtremum">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Type of extremum when a equals negative 2
+              </shortDescription>
+
+              <choice credit="1">Maximum</choice>
+              <choice>Minimum</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="major">
+          <m>-\frac12</m>
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer name="quadNegativeHalfOpening">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Direction of opening when a equals
+                negative one half
+              </shortDescription>
+
+              <choice>Upward</choice>
+              <choice credit="1">Downward</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="quadNegativeHalfExtremum">
+
+            <choiceInput inline>
+
+              <shortDescription>
+                Type of extremum when a equals
+                negative one half
+              </shortDescription>
+
+              <choice credit="1">Maximum</choice>
+              <choice>Minimum</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    
+  </problem>
+
+  <aside>
+
+    <title>Vertex Form of a Quadratic Function</title>
+
+    <me>f(x)=a(x-h)^2+k,\quad a\ne0</me>
+
+    <ul>
+
+      <li>Vertex: <m>(h,k)</m>.</li>
+
+      <li>Axis of symmetry: <m>x=h</m>.</li>
+
+      <li>
+        When <m>a>0</m>, the parabola opens upward
+        and has an absolute minimum value of k.
+      </li>
+
+      <li>
+        When <m>a&lt;0</m>, the parabola opens downward
+        and has an absolute maximum value of k.
+      </li>
+
+      <li>
+        The absolute value of a determines the
+        vertical stretch or compression.
+      </li>
+
+    </ul>
+
+  </aside>
+
+</section>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+  </ul>
+
+</aside>
+  <problem boxed><title>Analyzing the Characteristics of a Parabola</title>
+
+    <setup>
+
+      <selectFromSequence name="quadReadA"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="quadReadH"
+        from="-2" to="2"/>
+
+      <selectFromSequence name="quadReadDistance"
+        from="1" to="2"/>
+
+      <number name="quadReadK">
+        -$quadReadA*$quadReadDistance^2
+      </number>
+
+      <number name="quadReadRootOne">
+        $quadReadH-$quadReadDistance
+      </number>
+
+      <number name="quadReadRootTwo">
+        $quadReadH+$quadReadDistance
+      </number>
+
+      <number name="quadReadYIntercept">
+        $quadReadA*$quadReadH^2+$quadReadK
+      </number>
+
+      <math name="quadReadFormula"
+        simplify="numbersPreserveOrder">
+
+        $quadReadA*(x-$quadReadH)^2+$quadReadK
+
+      </math>
+
+    </setup>
+
+    <p>
+      Use the graph of the quadratic function f
+      to identify its characteristics.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          name="quadCharacteristicsGraph"
+          size="small"
+          xMin="-7" xMax="7"
+          yMin="-10" yMax="10"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A parabola with vertex
+            ($quadReadH,$quadReadK).
+            The graph intersects the x-axis at
+            ($quadReadRootOne,0) and
+            ($quadReadRootTwo,0).
+            Its y-intercept is
+            (0,$quadReadYIntercept).
+            The parabola continues indefinitely.
+          </shortDescription>
+
+          <function styleNumber="1">
+
+            $quadReadFormula
+
+          </function>
+
+        </graph>
+ <p>
+          <answer name="quadReadVertexAnswer">
+
+            <label>Vertex:</label>
+
+            <description>
+              Enter your answer as an ordered pair.
+            </description>
+
+            ($quadReadH,$quadReadK)
+
+          </answer>
+        </p>
+         <p>
+          <answer name="quadReadAxisAnswer">
+
+            <label>Axis of symmetry:</label>
+
+            <description>
+              Enter the equation of the vertical line.
+            </description>
+
+            x=$quadReadH
+
+          </answer>
+        </p>
+      </stack>
+
+      <stack>
+
+
+        <p>
+          <answer unorderedCompare name="quadReadXInterceptsAnswer">
+
+            <label><m>x</m>-intercepts:</label>
+
+            <description>
+              Enter the intercepts as ordered pairs
+              separated by commas.
+            </description>
+
+            ($quadReadRootOne,0),
+            ($quadReadRootTwo,0)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="quadReadYInterceptAnswer">
+
+            <label><m>y</m>-intercept:</label>
+
+            <description>
+              Enter your answer as an ordered pair.
+            </description>
+
+            (0,$quadReadYIntercept)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="quadReadDomainAnswer">
+
+            <label>Domain:</label>
+<description>
+        Enter your answer using interval notation.
+      </description>
+            (-infinity,infinity)
+
+          </answer>
+        </p>
+
+        <conditionalContent condition="$quadReadA > 0">
+
+          <p>
+            <answer name="quadReadUpwardRangeAnswer">
+
+              <label>Range:</label>
+ <description>
+            Enter your answer using interval notation.
+          </description>
+              [$quadReadK,infinity)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadReadUpwardIncreasingAnswer">
+
+              <label>Increasing interval:</label>
+ <description>
+            Enter your answer using interval notation.
+          </description>
+              ($quadReadH,infinity)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadReadUpwardDecreasingAnswer">
+
+              <label>Decreasing interval:</label>
+ <description>
+            Enter your answer using interval notation.
+          </description>
+              (-infinity,$quadReadH)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadReadUpwardExtremumAnswer">
+
+              <choiceInput inline>
+
+                <label>The vertex represents an absolute</label>
+
+                <choice>maximum</choice>
+
+                <choice credit="1">minimum</choice>
+
+              </choiceInput>
+
+            </answer>.
+          </p>
+
+        </conditionalContent>
+
+        <conditionalContent condition="$quadReadA &lt; 0">
+
+          <p>
+            <answer name="quadReadDownwardRangeAnswer">
+
+              <label>Range:</label>
+
+              (-infinity,$quadReadK]
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadReadDownwardIncreasingAnswer">
+
+              <label>Increasing interval:</label>
+
+              (-infinity,$quadReadH)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadReadDownwardDecreasingAnswer">
+
+              <label>Decreasing interval:</label>
+
+              ($quadReadH,infinity)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadReadDownwardExtremumAnswer">
+
+              <choiceInput inline>
+
+                <label>The vertex represents an absolute</label>
+
+                <choice credit="1">maximum</choice>
+
+                <choice>minimum</choice>
+
+              </choiceInput>
+
+            </answer>.
+          </p>
+
+        </conditionalContent>
+
+        <p>
+           <answer name="quadReadExtremumValueAnswer">
+
+
+            <label>Maximum or minimum value:</label>
+
+            $quadReadK
+
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+   
+  </problem>
+
+  <section>
+
+  <title>Connecting Standard Form and Vertex Form</title>
+
+  <p>
+    A quadratic function can be represented in different
+    algebraic forms.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+<subsection boxed>
+      <title>Standard Form</title>
+
+      <me>f(x)=ax^2+bx+c</me>
+</subsection>
+    </stack>
+
+    <stack>
+<subsection boxed>
+      <title>Vertex Form</title>
+
+      <me>f(x)=a(x-h)^2+k</me>
+</subsection>
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    Both forms represent the same type of function,
+    but each form makes different characteristics
+    easier to identify.
+  </p>
+
+  <problem boxed>
+
+    <title>Discovering the Vertex Algebraically</title>
+
+    <setup>
+
+      <selectFromSequence name="quadCompleteH"
+        from="-4" to="4" exclude="0"/>
+
+      <selectFromSequence name="quadCompleteK"
+        from="-5" to="5" exclude="0"/>
+
+      <number name="quadCompleteB">
+        -2*$quadCompleteH
+      </number>
+
+      <number name="quadCompleteC">
+        $quadCompleteH^2+$quadCompleteK
+      </number>
+
+      <number name="quadCompleteSquareValue">
+        $quadCompleteH^2
+      </number>
+
+      <math name="quadCompleteStandard"
+        simplify="numbersPreserveOrder">
+
+        x^2+$quadCompleteB*x+$quadCompleteC
+
+      </math>
+
+      <math name="quadCompleteBinomial"
+        simplify="numbersPreserveOrder">
+
+        (x-$quadCompleteH)^2
+
+      </math>
+
+      <math name="quadCompleteVertexForm"
+        simplify="numbersPreserveOrder">
+
+        (x-$quadCompleteH)^2+$quadCompleteK
+
+      </math>
+
+    </setup>
+
+    <p>
+      Consider the quadratic function
+      <m>f(x)=$quadCompleteStandard</m>.
+    </p>
+
+    <p>
+      Determine the number that must be added
+      to the quadratic and linear terms to create
+      a perfect-square trinomial.
+    </p>
+
+    <p>
+      <answer name="quadCompleteNumberAnswer">
+
+        <label>Number needed to complete the square:</label>
+
+        $quadCompleteSquareValue
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$quadCompleteNumberAnswer.creditAchieved = 1">
+
+      <p>
+        Adding and subtracting the same number
+        preserves the value of the expression.
+      </p>
+
+      <me>
+        f(x)=
+        x^2+($quadCompleteB)x+
+        $quadCompleteSquareValue-
+        $quadCompleteSquareValue+
+        ($quadCompleteC)
+      </me>
+
+      <p>
+        Rewrite the perfect-square trinomial
+        as a squared binomial.
+      </p>
+
+      <p>
+        <answer
+          name="quadCompleteBinomialAnswer"
+          symbolicEquality
+          simplifyOnCompare="numbersPreserveOrder">
+
+          <label>Squared binomial:</label>
+
+          $quadCompleteBinomial
+
+        </answer>
+      </p>
+
+      <conditionalContent
+        condition="$quadCompleteBinomialAnswer.creditAchieved = 1">
+
+        <p>
+          Simplify the remaining constant terms.
+          Write the function in vertex form.
+        </p>
+
+        <p>
+          <answer name="quadCompleteFinalAnswer"
+            symbolicEquality
+            simplifyOnCompare="numbers">
+
+            <label><m>f(x)=</m></label>
+
+            $quadCompleteVertexForm
+
+          </answer>
+        </p>
+
+        <conditionalContent
+          condition="$quadCompleteFinalAnswer.creditAchieved = 1">
+
+          <sideBySide widths="48% 48%">
+
+            <stack>
+
+              <graph
+                size="small"
+                xMin="-8" xMax="8"
+                yMin="-8" yMax="12"
+                grid="1 1"
+                fixAxes="true"
+                showNavigation="false">
+
+                <shortDescription>
+                  Two equivalent quadratic expressions
+                  represented by the same parabola.
+                  The vertex is
+                  ($quadCompleteH,$quadCompleteK).
+                </shortDescription>
+
+                <function styleNumber="1">
+
+                  $quadCompleteStandard
+
+                </function>
+
+                <function
+                  styleNumber="2"
+                  lineStyle="dashed">
+
+                  $quadCompleteVertexForm
+
+                </function>
+
+                <point
+                  coords="($quadCompleteH,$quadCompleteK)"
+                  fixed
+                  styleNumber="3">
+
+                  <label>V</label>
+
+                </point>
+
+              </graph>
+
+            </stack>
+
+            <stack>
+
+              <me>f(x)=$quadCompleteStandard</me>
+
+              <me>f(x)=$quadCompleteVertexForm</me>
+
+              <p>
+                <answer name="quadCompleteVertexAnswer">
+
+                  <label>Vertex:</label>
+
+                  ($quadCompleteH,$quadCompleteK)
+
+                </answer>
+              </p>
+
+              <p>
+                <answer name="quadCompleteMinimumAnswer">
+
+                  <label>Minimum value:</label>
+
+                  $quadCompleteK
+
+                </answer>
+              </p>
+
+            </stack>
+
+          </sideBySide>
+
+        </conditionalContent>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Why the Vertex Formula Works</title>
+
+    <p>
+      Consider the general quadratic function
+    </p>
+
+    <me>f(x)=ax^2+bx+c</me>
+
+    <p>
+      Factor a from the quadratic and linear terms.
+    </p>
+
+    <me>
+      f(x)=a\left(x^2+\frac{b}{a}x\right)+c
+    </me>
+
+    <p>
+      Completing the square gives
+    </p>
+
+    <me>
+      f(x)=
+      a\left(x+\frac{b}{2a}\right)^2
+      +c-\frac{b^2}{4a}
+    </me>
+
+    <p>
+      Comparing this expression with vertex form
+      shows that the <m>x</m>-coordinate of the vertex is
+    </p>
+
+    <me>h=-\frac{b}{2a}</me>
+
+    <p>
+      The <m>y</m>-coordinate is the corresponding
+      function value.
+    </p>
+
+    <me>k=f\left(-\frac{b}{2a}\right)</me>
+
+    <p>
+      Therefore, the vertex of a quadratic function
+      in standard form is
+    </p>
+
+    <me>
+      \left(
+        -\frac{b}{2a},
+        f\left(-\frac{b}{2a}\right)
+      \right)
+    </me>
+
+  </aside>
+
+  <problem boxed>
+
+    <title>Determining the Vertex from Standard Form</title>
+
+    <setup>
+
+      <selectFromSequence name="quadStandardA"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="quadStandardH"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="quadStandardK"
+        from="-5" to="5"/>
+
+      <number name="quadStandardB">
+        -2*$quadStandardA*$quadStandardH
+      </number>
+
+      <number name="quadStandardC">
+        $quadStandardA*$quadStandardH^2+$quadStandardK
+      </number>
+
+      <math name="quadStandardFormula"
+        simplify="numbersPreserveOrder">
+
+        $quadStandardA*x^2+
+        $quadStandardB*x+
+        $quadStandardC
+
+      </math>
+
+      <math name="quadStandardVertexForm"
+        simplify="numbersPreserveOrder">
+
+        $quadStandardA*(x-$quadStandardH)^2
+        +$quadStandardK
+
+      </math>
+
+      <number name="quadMinCredit">
+        (1+$quadStandardA/abs($quadStandardA))/2
+      </number>
+
+      <number name="quadMaxCredit">
+        1-$quadMinCredit
+      </number>
+
+    </setup>
+
+    <p>
+      Consider the quadratic function  <m>f(x)=$quadStandardFormula</m>
+    </p>
+
+    <p>
+      Determine the vertex algebraically.
+    </p>
+
+    <p>
+      <answer name="quadStandardHAnswer">
+
+        <label><m>h=</m></label>
+
+        $quadStandardH
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="quadStandardKAnswer">
+
+        <label><m>k=f(h)=</m></label>
+
+        $quadStandardK
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="quadStandardVertexCoordinatesAnswer">
+
+        <label>Vertex:</label>
+
+        ($quadStandardH,$quadStandardK)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="quadStandardVertexAnswer"
+        symbolicEquality
+        simplifyOnCompare="numbers">
+
+        <label>Vertex form: <m>f(x)=</m></label>
+
+        $quadStandardVertexForm
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$quadStandardVertexAnswer.creditAchieved = 1">
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-7" xMax="7"
+            yMin="-10" yMax="10"
+            grid="1 1"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              A parabola corresponding to the quadratic
+              function given in standard form.
+              The vertex and axis of symmetry are displayed.
+            </shortDescription>
+
+            <function styleNumber="1">
+
+              $quadStandardVertexForm
+
+            </function>
+
+            <line
+              lineStyle="dashed"
+              draggable="false"
+              styleNumber="2">
+
+              x=$quadStandardH
+
+            </line>
+
+            <point
+              coords="($quadStandardH,$quadStandardK)"
+              fixed
+              styleNumber="2">
+
+              <label>V</label>
+
+            </point>
+
+          </graph>
+
+        </stack>
+
+        <stack>
+
+          <p>
+              <answer name="quadStandardExtremumTypeAnswer">
+
+              <choiceInput inline>
+
+                <label>The function has an absolute</label>
+
+                <choice credit="$quadMaxCredit">
+                  maximum
+                </choice>
+
+                <choice credit="$quadMinCredit">
+                  minimum
+                </choice>
+
+              </choiceInput>
+
+            </answer>.
+          </p>
+
+          <p>
+            <answer name="quadStandardExtremumValueAnswer">
+
+              <label>Maximum or minimum value:</label>
+
+              $quadStandardK
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="quadStandardExtremumInputAnswer">
+
+              <label>
+                Input where the maximum or minimum occurs:
+              </label>
+
+              $quadStandardH
+
+            </answer>
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+  </problem>
+
+</section>
+  
+  <problem boxed>
+ <title>Applying Quadratic Functions to Maximize Area</title>
+    <setup>
+
+      <selectFromSequence name="fenceQuarter"
+        from="10" to="20"/>
+
+      <number name="fenceTotal">
+        4*$fenceQuarter
+      </number>
+
+      <number name="fenceMaxWidth">
+        $fenceTotal/2
+      </number>
+
+      <number name="fenceOptimalWidth">
+        $fenceQuarter
+      </number>
+
+      <number name="fenceOptimalLength">
+        2*$fenceQuarter
+      </number>
+
+      <number name="fenceMaxArea">
+        2*$fenceQuarter^2
+      </number>
+
+      <number name="fenceGraphTop">
+        $fenceMaxArea+100
+      </number>
+
+      <number name="fenceGraphRight">
+        $fenceMaxWidth+2
+      </number>
+
+      <math name="fenceLengthFormula"
+        simplify="numbersPreserveOrder">
+
+        $fenceTotal-2*x
+
+      </math>
+
+      <math name="fenceAreaFormula"
+        simplify="numbersPreserveOrder">
+
+        -2*x^2+$fenceTotal*x
+
+      </math>
+
+    </setup>
+
+    <p>
+      A community garden has $fenceTotal feet of fencing.
+      A rectangular garden is constructed alongside an
+      existing wall, so only three sides require fencing.
+      Determine the dimensions that maximize the
+      enclosed area.
+    </p>
+
+    <p>
+      Let <m>x</m> represent the length of each side
+      perpendicular to the wall, and let y represent
+      the length of the side parallel to the wall.
+    </p>
+
+    <p>
+      Only positive lengths are permitted.
+    </p>
+
+    <p>
+        <answer name="fenceConstraintAnswer">
+
+        <label>
+          Write the fencing constraint relating <m>x</m> and <m>y</m>:
+        </label>
+
+        2*x+y=$fenceTotal
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="fenceLengthExpressionAnswer">
+
+        <label>
+          Express <m>y</m> in terms of <m>x</m>: <m>y=</m>
+        </label>
+
+        $fenceLengthFormula
+
+      </answer>
+    </p>
+
+    <p>
+      The area of the rectangle is
+      <m>A=xy</m>.
+      Write the area as a function of <m>x</m>.
+    </p>
+
+    <p>
+      <answer name="fenceAreaFunctionAnswer">
+
+        <label><m>A(x)=</m></label>
+
+        $fenceAreaFormula
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="fenceDomainAnswer">
+
+        <label>Domain of the area function in context:</label>
+
+        <description>
+          Use interval notation. Both dimensions of
+          the rectangle must be strictly positive.
+        </description>
+
+        (0,$fenceMaxWidth)
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$fenceAreaFunctionAnswer.creditAchieved = 1">
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-2" xMax="$fenceGraphRight"
+            yMin="-50" yMax="$fenceGraphTop"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              A downward-opening parabola representing
+              the area of the garden as a function
+              of its width. Its highest point represents
+              the maximum possible area.
+            </shortDescription>
+
+            <xLabel>Width (feet)</xLabel>
+
+            <yLabel>Area (square feet)</yLabel>
+
+            <function
+              domain="(0,$fenceMaxWidth)"
+              styleNumber="1">
+
+              $fenceAreaFormula
+
+            </function>
+
+          </graph>
+
+        </stack>
+
+        <stack>
+
+          <p>
+            Use the quadratic model to determine
+            the optimal dimensions.
+          </p>
+
+          <p>
+            <answer name="fenceOptimalWidthAnswer">
+
+              <label>Optimal width:</label>
+
+              $fenceOptimalWidth
+
+            </answer>
+
+            feet.
+          </p>
+
+          <p>
+            <answer name="fenceOptimalLengthAnswer">
+
+              <label>Optimal length:</label>
+
+              $fenceOptimalLength
+
+            </answer>
+
+            feet.
+          </p>
+
+          <p>
+            <answer name="fenceMaximumAnswer">
+
+              <label>Maximum enclosed area:</label>
+
+              $fenceMaxArea
+
+            </answer>
+
+            square feet.
+          </p>
+
+          <conditionalContent
+            condition="$fenceMaximumAnswer.creditAchieved = 1">
+
+            <p>
+              The vertex of the area function is
+            </p>
+
+            <me>
+              ($fenceOptimalWidth,$fenceMaxArea)
+            </me>
+
+            <p>
+              The first coordinate represents the optimal
+              width. The second coordinate represents
+              the maximum area.
+            </p>
+
+          </conditionalContent>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+
+  </problem>
+ 
+  <problem boxed>
+<title>Applying Quadratic Functions to Minimize Cost</title>
+    <setup>
+
+      <selectFromSequence name="costQuadA"
+        from="1" to="2"/>
+
+      <selectFromSequence name="costQuadH"
+        from="4" to="8"/>
+
+      <selectFromSequence name="costQuadK"
+        from="10" to="20"/>
+
+      <number name="costQuadB">
+        -2*$costQuadA*$costQuadH
+      </number>
+
+      <number name="costQuadC">
+        $costQuadA*$costQuadH^2+$costQuadK
+      </number>
+
+      <number name="costOptimalUnits">
+        100*$costQuadH
+      </number>
+
+      <number name="costGraphTop">
+        $costQuadK+80
+      </number>
+
+      <math name="costQuadFormula"
+        simplify="numbersPreserveOrder">
+
+        $costQuadA*x^2+$costQuadB*x+$costQuadC
+
+      </math>
+
+    </setup>
+
+    <p>
+      A manufacturing company estimates that its
+      average production cost per item depends on
+      the number of items produced each day.
+    </p>
+
+    <p>
+      The average cost in dollars per item is modeled by
+    </p>
+
+    <me>C(x)=$costQuadFormula</me>
+
+    <p>
+      where <m>x</m> represents production in hundreds of units
+      and <m>1\le x\le12</m>.
+    </p>
+
+    <p>
+      Determine the production level that minimizes
+      the average cost per item.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="0" xMax="13"
+          yMin="0" yMax="$costGraphTop"
+          grid="1 10"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An upward-opening parabola representing
+            average production cost over the permitted
+            production levels.
+            Its lowest point represents the minimum cost.
+          </shortDescription>
+
+          <xLabel>Production (hundreds of units)</xLabel>
+
+          <yLabel>Average cost (dollars per item)</yLabel>
+
+          <function
+            domain="[1,12]"
+            styleNumber="1">
+
+            $costQuadFormula
+
+          </function>
+
+          <point
+            coords="(1,
+            $costQuadA+$costQuadB+$costQuadC)"
+            fixed
+            styleNumber="1"/>
+
+          <point
+            coords="(12,
+            144*$costQuadA+12*$costQuadB+$costQuadC)"
+            fixed
+            styleNumber="1"/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          <answer name="costQuadMinimizingXAnswer">
+
+            <label>
+              The value of <m>x</m> that minimizes average cost:
+            </label>
+
+            $costQuadH
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="costOptimalUnitsAnswer">
+
+            <label>
+              Optimal number of items produced per day:
+            </label>
+
+            $costOptimalUnits
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="costMinimumAverageAnswer">
+
+            <label>Minimum average production cost:</label>
+
+            $costQuadK
+
+          </answer>
+
+          dollars per item.
+        </p>
+
+        <p>
+          <answer name="costBehaviorChangeAnswer">
+
+            <label>
+              At what production level does the
+              average cost stop decreasing
+              and start increasing?
+            </label>
+
+            <description>
+              Enter the actual number of items,
+              not the number of hundreds.
+            </description>
+
+            $costOptimalUnits
+
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+
+  <problem boxed>
+<title>Applying Quadratic Functions to find maximum height</title>
+  <setup>
+
+    <selectFromSequence name="projectileTime"
+      from="2" to="4"/>
+
+    <selectFromSequence name="projectileInitialHeight"
+      from="3" to="7"/>
+
+    <number name="projectileVelocity">
+
+      32*$projectileTime
+
+    </number>
+
+    <number name="projectileMaxHeight">
+
+      16*$projectileTime^2+
+      $projectileInitialHeight
+
+    </number>
+
+    <math name="projectileFormula"
+      simplify="numbersPreserveOrder">
+
+      -16*x^2+
+      $projectileVelocity*x+
+      $projectileInitialHeight
+
+    </math>
+
+  </setup>
+
+  <p>
+    A ball is launched upward. Its height in feet
+    above the ground after t seconds is modeled by
+  </p>
+
+  <me>
+    H(t)=-16t^2+$projectileVelocity t+
+    $projectileInitialHeight
+  </me>
+
+  <p>
+    Determine when the ball reaches its maximum
+    height and the maximum height it reaches.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <p>
+        <answer name="projectileMaxTimeAnswer">
+
+          <label>Time when maximum height occurs:</label>
+
+          $projectileTime
+
+        </answer>
+
+        seconds.
+      </p>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        <answer name="projectileMaximumHeightAnswer">
+
+          <label>Maximum height:</label>
+
+          $projectileMaxHeight
+
+        </answer>
+
+        feet.
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    <answer name="projectileAfterMaximumAnswer">
+
+      <choiceInput inline>
+
+        <label>
+          After reaching its maximum height,
+          the height of the ball
+        </label>
+
+        <choice>increases</choice>
+
+        <choice credit="1">decreases</choice>
+
+        <choice>remains constant</choice>
+
+      </choiceInput>
+
+    </answer> until it reaches the ground.
+  </p>
+
+</problem>
+  <problems boxed>
+    <title> Final Check Up.</title>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="a"
+        from="-4" to="4" exclude="0 1"/>
+
+      <selectFromSequence name="d"
+  from="-3" to="3"
+  exclude="0"/>
+
+<selectFromSequence name="e"
+  from="-5" to="5"
+  exclude="-3 -2 -1 0 1 2 3"/>
+
+      <number name="b">
+        $a*$e+$d
+      </number>
+
+      <number name="c">
+        $d*$e
+      </number>
+
+      <math name="expr" simplify="numbersPreserveOrder">
+        $a x^2+$b x+$c
+      </math>
+
+      <math name="factExpr" simplify="numbersPreserveOrder">
+        ($a x+$d)(x+$e)
+      </math>
+
+      <math name="r1" simplify>
+        -$d/$a
+      </math>
+
+      <math name="r2" simplify>
+        -$e
+      </math>
+
+      <function name="f">
+        $expr
+      </function>
+
+      <math name="solVx" simplify>
+        -$b/(2*$a)
+      </math>
+
+      <math name="solVy" simplify>
+        $$f($solVx)
+      </math>
+
+
+      <!-- Distractor functions -->
+
+      <function name="negf">
+        -($f.formula)
+      </function>
+
+      <function name="g">
+        ($a x-$d)(x+$e)
+      </function>
+
+      <function name="h">
+        (-$a x+$d)(x-$e)
+      </function>
+
+
+      <!-- Vertices of the distractor functions -->
+
+      <math name="negVx" simplify>
+        $solVx
+      </math>
+
+      <math name="negVy" simplify>
+        -$solVy
+      </math>
+
+      <math name="gVx" simplify>
+        ($d/$a-$e)/2
+      </math>
+
+      <math name="gVy" simplify>
+        $$g($gVx)
+      </math>
+
+      <math name="hVx" simplify>
+        -$solVx
+      </math>
+
+      <math name="hVy" simplify>
+        -$solVy
+      </math>
+
+
+      <!-- Common graph viewing window -->
+
+      <number name="xMax">8</number>
+
+      <number name="xMin">-8</number>
+
+      <number name="yMax">
+        max(10,abs($solVy)+3,abs($gVy)+3,abs($c)+3)
+      </number>
+
+      <number name="yMin">
+        -$yMax
+      </number>
+
+
+      <!-- Randomize the positions of the four graphs -->
+
+      <selectFromSequence
+        name="graphOrder"
+        from="1"
+        to="4"
+        numToSelect="4"
+        withReplacement="false"/>
+
+
+      <!-- Check whether all algebraic parts are correct -->
+
+      <boolean name="notReady">
+        not (
+          $ans_a.creditAchieved = 1
+          and $ans_b.creditAchieved = 1
+          and $ans_c.creditAchieved = 1
+          and $ans_d.creditAchieved = 1
+          and $ans_e.creditAchieved = 1
+          and $ans_f.creditAchieved = 1
+        )
+      </boolean>
+
+
+      <!-- Correct graph -->
+
+      <graph
+        name="graphA"
+        size="small"
+        xMin="$xMin" xMax="$xMax"
+        yMin="$yMin" yMax="$yMax"
+        displayXAxisTickLabels="false"
+        displayYAxisTickLabels="false"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A parabola with its vertex,
+          x-intercepts, and y-intercept marked.
+        </shortDescription>
+
+        <description>
+          A parabola that opens
+          <conditionalContent>
+            <case condition="$a > 0">upwards</case>
+            <else>downwards</else>
+          </conditionalContent>.
+          The vertex is ($solVx,$solVy).
+          The <m>y</m>-intercept is (0,$c).
+          The <m>x</m>-intercepts are ($r1,0) and ($r2,0).
+        </description>
+
+        <function styleNumber="1">
+          $f.formula
+        </function>
+
+        <point styleNumber="5"
+          coords="($r1,0)" fixed/>
+
+        <point styleNumber="5"
+          coords="($r2,0)" fixed/>
+
+        <point styleNumber="2"
+          coords="($solVx,$solVy)" fixed/>
+
+        <point styleNumber="5"
+          coords="(0,$c)" fixed/>
+
+      </graph>
+
+
+      <!-- Distractor 1: Reflection across the x-axis -->
+
+      <graph
+        name="graphB"
+        size="small"
+        xMin="$xMin" xMax="$xMax"
+        yMin="$yMin" yMax="$yMax"
+        displayXAxisTickLabels="false"
+        displayYAxisTickLabels="false"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A parabola with its vertex,
+          x-intercepts, and y-intercept marked.
+        </shortDescription>
+
+        <description>
+          A parabola that opens
+          <conditionalContent>
+            <case condition="$a > 0">downwards</case>
+            <else>upwards</else>
+          </conditionalContent>.
+          The vertex is ($negVx,$negVy).
+          The <m>y</m>-intercept is (0,<math simplify>-$c</math>).
+          The <m>x</m>-intercepts are ($r1,0) and ($r2,0).
+        </description>
+
+        <function styleNumber="1">
+          $negf.formula
+        </function>
+
+        <point styleNumber="2"
+          coords="($negVx,$negVy)" fixed/>
+
+        <point styleNumber="5"
+          coords="(0,-$c)" fixed/>
+
+        <point styleNumber="5"
+          coords="($r1,0)" fixed/>
+
+        <point styleNumber="5"
+          coords="($r2,0)" fixed/>
+
+      </graph>
+
+
+      <!-- Distractor 2: Incorrect sign of one root -->
+
+      <graph
+        name="graphC"
+        size="small"
+        xMin="$xMin" xMax="$xMax"
+        yMin="$yMin" yMax="$yMax"
+        displayXAxisTickLabels="false"
+        displayYAxisTickLabels="false"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A parabola with its vertex,
+          x-intercepts, and y-intercept marked.
+        </shortDescription>
+
+        <description>
+          A parabola that opens
+          <conditionalContent>
+            <case condition="$a > 0">upwards</case>
+            <else>downwards</else>
+          </conditionalContent>.
+          The vertex is ($gVx,$gVy).
+          The <m>y</m>-intercept is (0,<math simplify>-$c</math>).
+          The <m>x</m>-intercepts are
+          (<math simplify>$d/$a</math>,0)
+          and ($r2,0).
+        </description>
+
+        <function styleNumber="1">
+          $g.formula
+        </function>
+
+        <point styleNumber="2"
+          coords="($gVx,$gVy)" fixed/>
+
+        <point styleNumber="5"
+          coords="(0,-$c)" fixed/>
+
+        <point styleNumber="5"
+          coords="($d/$a,0)" fixed/>
+
+        <point styleNumber="5"
+          coords="(-$e,0)" fixed/>
+
+      </graph>
+
+
+      <!-- Distractor 3: Incorrect orientation and roots -->
+
+      <graph
+        name="graphD"
+        size="small"
+        xMin="$xMin" xMax="$xMax"
+        yMin="$yMin" yMax="$yMax"
+        displayXAxisTickLabels="false"
+        displayYAxisTickLabels="false"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A parabola with its vertex,
+          x-intercepts, and y-intercept marked.
+        </shortDescription>
+
+        <description>
+          A parabola that opens
+          <conditionalContent>
+            <case condition="$a > 0">downwards</case>
+            <else>upwards</else>
+          </conditionalContent>.
+          The vertex is ($hVx,$hVy).
+          The <m>y</m>-intercept is (0,<math simplify>-$c</math>).
+          The <m>x</m>-intercepts are
+          (<math simplify>$d/$a</math>,0)
+          and ($e,0).
+        </description>
+
+        <function styleNumber="1">
+          $h.formula
+        </function>
+
+        <point styleNumber="2"
+          coords="($hVx,$hVy)" fixed/>
+
+        <point styleNumber="5"
+          coords="(0,-$c)" fixed/>
+
+        <point styleNumber="5"
+          coords="($d/$a,0)" fixed/>
+
+        <point styleNumber="5"
+          coords="($e,0)" fixed/>
+
+      </graph>
+
+    </setup>
+
+
+    <p>
+      Given the quadratic function shown below,
+      determine its characteristics algebraically
+      without graphing. Then select the graph
+      that matches the function.
+    </p>
+
+    <me>f(x)=$expr</me>
+
+    <ol level="2">
+
+      <li>
+
+        <p>
+          Does the graph of the parabola open
+          upwards or downwards?
+        </p>
+
+        <answer name="ans_a">
+
+          <label>The parabola opens:</label>
+
+          <choice credit="$a > 0">Upwards</choice>
+
+          <choice credit="$a &lt; 0">Downwards</choice>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <p>
+          What is the <m>x</m>-coordinate of the vertex
+          of the parabola?
+        </p>
+
+        <answer name="ans_b">
+
+          <label><m>x=</m></label>
+
+          <description>
+            Enter an exact value.
+            Do not use decimal approximations.
+          </description>
+
+          $solVx
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <p>
+          What is the value of the function
+          at the vertex of the parabola?
+        </p>
+
+        <answer name="ans_c">
+
+          <label>Function value:</label>
+
+          <description>
+            Enter an exact value.
+            Do not use decimal approximations.
+          </description>
+
+          $solVy
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <p>
+          Find the roots of the function.
+        </p>
+
+        <answer name="ans_d" unorderedCompare>
+
+          <label>Roots:</label>
+
+          <description>
+            Enter both x-values separated by a comma.
+            Use exact values.
+          </description>
+
+          $r1,$r2
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <p>
+          What is the <m>y</m>-intercept of the parabola?
+        </p>
+
+        <answer name="ans_e">
+
+          <label><m>y</m>-intercept:</label>
+
+          <description>
+            Enter the intercept as an ordered pair (x,y).
+          </description>
+
+          (0,$c)
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <p>
+          Does the function have an absolute
+          maximum or an absolute minimum?
+          What is its value?
+        </p>
+
+        <choiceInput name="ans_f_ci" inline>
+
+          <label>The function has:</label>
+
+          <choice>An absolute maximum</choice>
+
+          <choice>An absolute minimum</choice>
+
+        </choiceInput>
+
+        <answer name="ans_f">
+
+          <mathInput name="user_maxMin">
+
+            <label>Maximum or minimum value:</label>
+
+            <description>
+              Enter the exact y-value.
+            </description>
+
+          </mathInput>
+
+          <award>
+
+            <when>
+              $ans_f_ci.selectedIndices = 1
+              and $a &lt; 0
+              and $user_maxMin = $solVy
+            </when>
+
+          </award>
+
+          <award>
+
+            <when>
+              $ans_f_ci.selectedIndices = 2
+              and $a > 0
+              and $user_maxMin = $solVy
+            </when>
+
+          </award>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <p>
+          Which graph matches the quadratic
+          function <m>f(x)=$expr</m>?
+        </p>
+
+        <conditionalContent condition="$notReady">
+
+          <p>
+            <em>
+              Complete all previous parts correctly
+              to reveal the four graphs.
+            </em>
+          </p>
+
+        </conditionalContent>
+
+
+        <conditionalContent condition="not $notReady">
+
+          <!-- First row -->
+
+          <sideBySide widths="48% 48%" vAlign="top">
+
+            <stack>
+
+              <title>Graph A</title>
+
+              <conditionalContent>
+
+                <case condition="$graphOrder[1] = 1">
+                  $graphA
+                </case>
+
+                <case condition="$graphOrder[1] = 2">
+                  $graphB
+                </case>
+
+                <case condition="$graphOrder[1] = 3">
+                  $graphC
+                </case>
+
+                <case condition="$graphOrder[1] = 4">
+                  $graphD
+                </case>
+
+              </conditionalContent>
+
+            </stack>
+
+
+            <stack>
+
+              <title>Graph B</title>
+
+              <conditionalContent>
+
+                <case condition="$graphOrder[2] = 1">
+                  $graphA
+                </case>
+
+                <case condition="$graphOrder[2] = 2">
+                  $graphB
+                </case>
+
+                <case condition="$graphOrder[2] = 3">
+                  $graphC
+                </case>
+
+                <case condition="$graphOrder[2] = 4">
+                  $graphD
+                </case>
+
+              </conditionalContent>
+
+            </stack>
+
+          </sideBySide>
+
+
+          <!-- Second row -->
+
+          <sideBySide widths="48% 48%" vAlign="top">
+
+            <stack>
+
+              <title>Graph C</title>
+
+              <conditionalContent>
+
+                <case condition="$graphOrder[3] = 1">
+                  $graphA
+                </case>
+
+                <case condition="$graphOrder[3] = 2">
+                  $graphB
+                </case>
+
+                <case condition="$graphOrder[3] = 3">
+                  $graphC
+                </case>
+
+                <case condition="$graphOrder[3] = 4">
+                  $graphD
+                </case>
+
+              </conditionalContent>
+
+            </stack>
+
+
+            <stack>
+
+              <title>Graph D</title>
+
+              <conditionalContent>
+
+                <case condition="$graphOrder[4] = 1">
+                  $graphA
+                </case>
+
+                <case condition="$graphOrder[4] = 2">
+                  $graphB
+                </case>
+
+                <case condition="$graphOrder[4] = 3">
+                  $graphC
+                </case>
+
+                <case condition="$graphOrder[4] = 4">
+                  $graphD
+                </case>
+
+              </conditionalContent>
+
+            </stack>
+
+          </sideBySide>
+
+
+          <answer name="ans_g">
+
+            <choiceInput inline>
+
+              <label>Select the graph of f:</label>
+
+              <choice credit="$graphOrder[1] = 1">
+                Graph A
+              </choice>
+
+              <choice credit="$graphOrder[2] = 1">
+                Graph B
+              </choice>
+
+              <choice credit="$graphOrder[3] = 1">
+                Graph C
+              </choice>
+
+              <choice credit="$graphOrder[4] = 1">
+                Graph D
+              </choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </conditionalContent>
+
+      </li>
+
+    </ol>
+
+  </problem>
+    <problem>
+
+  <setup>
+
+    <selectFromSequence name="intRoots"
+  from="1" to="7"
+  numToSelect="2"
+  withReplacement="false"/>
+
+<number name="intP">
+  $intRoots[1]
+</number>
+
+<number name="intQ">
+  $intRoots[2]
+</number>
+
+    <number name="intB">
+      $intP-$intQ
+    </number>
+
+    <number name="intC">
+      -$intP*$intQ
+    </number>
+
+    <number name="intWrongC">
+      -$intC
+    </number>
+
+    <number name="intNegP">
+      -$intP
+    </number>
+
+    <number name="intNegQ">
+      -$intQ
+    </number>
+
+    <math name="intFormula" simplify="numbersPreserveOrder">
+      x^2+$intB x+$intC
+    </math>
+
+  </setup>
+<p>
+  <answer shuffleOrder>
+<label>
+    The graph of the equation
+    <m>y=$intFormula</m> meets
+  </label>
+    <choice>
+      the <m>x</m>-axis at
+      <m>($intP,0),($intNegQ,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$intC)</m>.
+    </choice>
+
+    <choice credit="1">
+      the <m>x</m>-axis at
+      <m>($intNegP,0),($intQ,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$intC)</m>.
+    </choice>
+
+    <choice>
+      the <m>x</m>-axis and
+      <m>y</m>-axis at the origin.
+    </choice>
+
+    <choice>
+      neither of the coordinate axes.
+    </choice>
+
+    <choice>
+      the <m>x</m>-axis at
+      <m>($intNegP,0),($intNegQ,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$intWrongC)</m>.
+    </choice>
+
+  </answer></p>
+
+</problem>
+    <problem>
+
+  <setup>
+
+    <selectFromSequence name="finalA"
+      from="-3" to="3" exclude="0 1"/>
+
+   <selectFromSequence name="finalMagnitudes"
+  from="1" to="5"
+  numToSelect="2"
+  withReplacement="false"/>
+
+<selectFromSequence name="finalSignOne"
+  from="-1" to="1" exclude="0"/>
+
+<selectFromSequence name="finalSignTwo"
+  from="-1" to="1" exclude="0"/>
+
+<number name="finalR1">
+  $finalSignOne*$finalMagnitudes[1]
+</number>
+
+<number name="finalR2">
+  $finalSignTwo*$finalMagnitudes[2]
+</number>
+
+<number name="finalNegR1">
+  -$finalR1
+</number>
+    <number name="finalNegR2">
+      -$finalR2
+    </number>
+
+    <number name="finalB">
+      -$finalA*($finalR1+$finalR2)
+    </number>
+
+    <number name="finalC">
+      $finalA*$finalR1*$finalR2
+    </number>
+
+    <number name="finalNegC">
+      -$finalC
+    </number>
+
+    <math name="finalFormula"
+      simplify="numbersPreserveOrder">
+
+      $finalA x^2+$finalB x+$finalC
+
+    </math>
+
+  </setup>
+
+  <p>
+  <answer name="finalInterceptAnswer" shuffleOrder>
+<label> Without graphing, determine where the graph
+    of the equation <m>y=$finalFormula</m>
+    intersects the coordinate axes.</label>
+    <choice credit="1">
+      The <m>x</m>-axis at
+      <m>($finalR1,0),($finalR2,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$finalC)</m>.
+    </choice>
+
+    <choice>
+      The <m>x</m>-axis at
+      <m>($finalNegR1,0),($finalNegR2,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$finalC)</m>.
+    </choice>
+
+    <choice>
+      The <m>x</m>-axis at
+      <m>($finalR1,0),($finalR2,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$finalNegC)</m>.
+    </choice>
+
+    <choice>
+      The <m>x</m>-axis at
+      <m>($finalR1,0),($finalNegR2,0)</m>
+      and the <m>y</m>-axis at
+      <m>(0,$finalC)</m>.
+    </choice>
+
+    <choice>
+      The <m>y</m>-axis at
+      <m>(0,$finalC)</m>,
+      with no <m>x</m>-intercepts.
+    </choice>
+
+  </answer></p>
+
+</problem>
+    <problem>
+
+  <setup>
+
+    <selectFromSequence name="drawA"
+      from="-2" to="2" exclude="0"/>
+
+    <selectFromSequence name="drawH"
+      from="-2" to="2" exclude="0"/>
+
+    <selectFromSequence name="drawR"
+      from="1" to="2"/>
+
+    <number name="drawK">
+      -$drawA*$drawR^2
+    </number>
+
+    <number name="drawB">
+      -2*$drawA*$drawH
+    </number>
+
+    <number name="drawC">
+      $drawA*$drawH^2+$drawK
+    </number>
+
+    <number name="drawRootOne">
+      $drawH-$drawR
+    </number>
+
+    <number name="drawRootTwo">
+      $drawH+$drawR
+    </number>
+
+    <math name="drawStandardForm"
+      simplify="numbersPreserveOrder">
+
+      $drawA x^2+$drawB x+$drawC
+
+    </math>
+
+    <math name="drawVertexForm"
+      simplify="numbersPreserveOrder">
+
+      $drawA(x-$drawH)^2+$drawK
+
+    </math>
+
+    <function name="drawTargetFunction">
+      $drawStandardForm
+    </function>
+
+  </setup>
+
+
+  <p>Consider the quadratic function:  <m>f(x)=$drawStandardForm</m></p>
+
+  <p>
+    Determine the following characteristics algebraically,
+    and then construct the graph of the function.
+  </p>
+
+
+  <p>
+    Rewrite the function in vertex form
+    <m>f(x)=a(x-h)^2+k</m>.
+  </p>
+
+  <p>
+    <answer
+      name="drawVertexFormAnswer"
+      symbolicEquality
+      simplifyOnCompare="numbersPreserveOrder">
+
+      <label><m>f(x)=</m></label>
+
+      <description>
+        Enter the quadratic function in vertex form.
+        Do not expand the expression.
+      </description>
+
+      $drawVertexForm
+
+    </answer>
+  </p>
+
+
+  <p>
+    Determine the following characteristics
+    of the quadratic function.
+  </p>
+
+
+  <p>
+    <answer name="quadDrawVertexAnswer">
+
+      <label>Vertex:</label>
+
+      <description>
+        Enter the vertex as an ordered pair (x,y).
+      </description>
+
+      ($drawH,$drawK)
+
+    </answer>
+  </p>
+
+
+  <p>
+    <answer name="quadDrawAxisAnswer">
+
+      <label>Axis of symmetry:</label>
+
+      <description>
+        Enter the equation of the vertical line
+        in the form x equals a number.
+      </description>
+
+      x=$drawH
+
+    </answer>
+  </p>
+
+
+  <p>
+    <answer name="quadDrawOpeningAnswer">
+
+      <choiceInput inline>
+
+        <label>The parabola opens:</label>
+
+        <choice credit="$drawA > 0">Upwards</choice>
+
+        <choice credit="$drawA &lt; 0">Downwards</choice>
+
+      </choiceInput>
+
+    </answer>
+  </p>
+
+
+  <p>
+    <answer unorderedCompare name="quadDrawXInterceptsAnswer">
+
+      <label><m>x</m>-intercepts:</label>
+
+      <description>
+        Enter the intercepts as ordered pairs
+        separated by commas.
+        For example, (1,0),(3,0).
+      </description>
+
+      ($drawRootOne,0),($drawRootTwo,0)
+
+    </answer>
+  </p>
+
+
+  <p>
+    <answer name="quadDrawYInterceptAnswer">
+
+      <label><m>y</m>-intercept:</label>
+
+      <description>
+        Enter the intercept as an ordered pair (x,y).
+      </description>
+
+      (0,$drawC)
+
+    </answer>
+  </p>
+
+
+  <p>
+    <answer name="quadDrawDomainAnswer">
+
+      <label>Domain:</label>
+
+      <description>
+        Enter your answer using interval notation.
+      </description>
+
+      (-infinity,infinity)
+
+    </answer>
+  </p>
+
+
+  <conditionalContent>
+
+    <case condition="$drawA > 0">
+
+      <p>
+        <answer name="quadDrawUpwardRangeAnswer">
+
+          <label>Range:</label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          [$drawK,infinity)
+
+        </answer>
+      </p>
+
+    </case>
+
+
+    <case condition="$drawA &lt; 0">
+
+      <p>
+        <answer name="quadDrawDownwardRangeAnswer">
+
+          <label>Range:</label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          (-infinity,$drawK]
+
+        </answer>
+      </p>
+
+    </case>
+
+  </conditionalContent>
+
+
+  <hr/>
+
+
+  <p>
+    Determine whether the function has an absolute
+    maximum or an absolute minimum.
+  </p>
+
+  <p>
+    <answer name="quadDrawExtremumTypeAnswer">
+
+      <choiceInput inline>
+
+        <label>
+          The quadratic function has an absolute
+        </label>
+
+        <choice credit="$drawA &lt; 0">
+          maximum
+        </choice>
+
+        <choice credit="$drawA > 0">
+          minimum
+        </choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+
+  <p>
+     <answer name="quadDrawExtremumValueAnswer">
+
+      <label>Absolute maximum or minimum value:</label>
+
+      <description>
+        Enter the y-value of the extremum.
+      </description>
+
+      $drawK
+
+    </answer>
+  </p>
+
+
+  <p>
+    The absolute extremum occurs at
+    <answer name="quadDrawExtremumInputAnswer">
+
+      <label><m>x=</m></label>
+
+      $drawH
+
+    </answer>.
+  </p>
+
+
+  <hr/>
+
+
+  <p>
+    Determine the behavior of the quadratic function.
+    Use interval notation and open intervals.
+    Use the union symbol when more than one
+    interval is required.
+  </p>
+
+
+  <conditionalContent>
+
+    <case condition="$drawA > 0">
+
+      <p>
+        <answer name="quadDrawUpwardIncreasingAnswer">
+
+          <label>Increasing interval:</label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          ($drawH,infinity)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="quadDrawUpwardDecreasingAnswer">
+
+          <label>Decreasing interval:</label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          (-infinity,$drawH)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="quadDrawUpwardPositiveAnswer">
+
+          <label>
+            Interval(s) where <m>f(x)>0</m>:
+          </label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          (-infinity,$drawRootOne)
+          union
+          ($drawRootTwo,infinity)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="quadDrawUpwardNegativeAnswer">
+
+          <label>
+            Interval(s) where <m>f(x)&lt;0</m>:
+          </label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          ($drawRootOne,$drawRootTwo)
+
+        </answer>
+      </p>
+
+    </case>
+
+
+    <case condition="$drawA &lt; 0">
+
+      <p>
+        <answer name="quadDrawDownwardIncreasingAnswer">
+
+          <label>Increasing interval:</label>
+
+          <description>
+            Enter an open interval.
+          </description>
+
+          (-infinity,$drawH)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="quadDrawDownwardDecreasingAnswer">
+
+          <label>Decreasing interval:</label>
+
+          <description>
+            Enter an open interval.
+          </description>
+
+          ($drawH,infinity)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="quadDrawDownwardPositiveAnswer">
+
+
+          <label>
+            Interval(s) where <m>f(x)>0</m>:
+          </label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          ($drawRootOne,$drawRootTwo)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="quadDrawDownwardNegativeAnswer">
+
+          <label>
+            Interval(s) where <m>f(x)&lt;0</m>:
+          </label>
+
+          <description>
+            Enter your answer using interval notation.
+          </description>
+
+          (-infinity,$drawRootOne)
+          union
+          ($drawRootTwo,infinity)
+
+        </answer>
+      </p>
+
+    </case>
+
+  </conditionalContent>
+
+
+ 
+
+  <hr/>
+
+
+  <p>
+    Construct the graph of
+    <m>f(x)=$drawStandardForm</m>
+    using the characteristics you determined above.
+  </p>
+
+
+  <sideBySide widths="55% 41%" vAlign="top">
+
+    <stack>
+
+      <graph
+        size="medium"
+        xMin="-7" xMax="7"
+        yMin="-12" yMax="12"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A coordinate plane with a movable parabola.
+          Point V controls the vertex.
+          Point P controls another point on the parabola.
+          Drag both points to construct the graph
+          of the given quadratic function.
+        </shortDescription>
+
+        <point
+          name="drawVertex"
+          coords="(0,0)"
+          draggable="true"
+          showCoordsWhenDragging="true"
+          styleNumber="2">
+
+          <label>V</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point
+          name="drawOtherPoint"
+          coords="(3,3)"
+          draggable="true"
+          showCoordsWhenDragging="true"
+          styleNumber="3">
+
+          <label>P</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <parabola
+          name="studentParabola"
+          vertex="$drawVertex"
+          through="$drawOtherPoint"
+          draggable="false"
+          styleNumber="1"/>
+
+      </graph>
+
+      <answer name="drawGraphAnswer">
+
+        <shortDescription>
+          Check the constructed graph of the
+          quadratic function.
+        </shortDescription>
+
+        <award
+          referencesAreResponses="$drawVertex $drawOtherPoint">
+
+          <when>
+
+            $drawVertex.x = $drawH
+
+            and $drawVertex.y = $drawK
+
+            and $drawOtherPoint.x != $drawVertex.x
+
+            and $drawOtherPoint.y =
+              $$drawTargetFunction($drawOtherPoint.x)
+
+          </when>
+
+        </award>
+
+      </answer>
+
+    </stack>
+
+
+    <stack>
+
+      <p>Graph construction instructions:</p>
+
+      <ol>
+
+        <li>
+          Drag point V to the vertex of the
+          quadratic function.
+        </li>
+
+        <li>
+          Calculate another point on the parabola.
+        </li>
+
+        <li>
+          Drag point P to that point.
+        </li>
+
+        <li>
+          Verify the opening direction,
+          intercepts, and symmetry.
+        </li>
+
+        <li>
+          Submit your graph.
+        </li>
+
+      </ol>
+
+      <p>
+        Does your constructed graph agree with
+        all the characteristics you determined algebraically?
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+
+  </problems>
+    
+</document>
