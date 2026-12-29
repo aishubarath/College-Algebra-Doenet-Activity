@@ -1900,8 +1900,9 @@
         <label>Increasing interval(s):</label>
         <description>Use the union symbol when more than one interval is required.</description>
 
-        ($behaviorX1,$behaviorX2) U
-        ($behaviorX4,$behaviorX5)
+        <award><math createIntervals>
+          ($behaviorX1,$behaviorX2) union ($behaviorX4,$behaviorX5)
+        </math></award>
 
       </answer>
     </p>
