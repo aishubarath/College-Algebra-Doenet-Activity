@@ -903,7 +903,7 @@
       <stack>
 
         <p>
-          <answer name="ans16">
+          <answer name="ans16" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
             <label>
               Over <m>[$tabX1,$tabX2]</m>:
             </label>
@@ -912,7 +912,7 @@
         </p>
 
         <p>
-          <answer name="ans17">
+          <answer name="ans17" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
             <label>
               Over <m>[$tabX2,$tabX3]</m>:
             </label>
@@ -921,7 +921,7 @@
         </p>
 
         <p>
-          <answer name="ans18">
+          <answer name="ans18" allowedErrorInNumbers="0.005" allowedErrorIsAbsolute>
             <label>
               Over <m>[$tabX1,$tabX4]</m>:
             </label>
@@ -2767,7 +2767,7 @@
       </p>
 
       <p>
-        <answer name="ans79" type="text">
+        <answer name="ans79" type="text" caseInsensitiveMatch>
 
           <label>Absolute maximum value:</label>
 
@@ -2782,7 +2782,7 @@
       </p>
 
       <p>
-        <answer name="ans80" type="text">
+        <answer name="ans80" type="text" caseInsensitiveMatch>
 
           <label>Absolute minimum value:</label>
 
@@ -2950,7 +2950,7 @@
       </p>
 
       <p>
-        <answer name="ans83" type="text">
+        <answer name="ans83" type="text" caseInsensitiveMatch>
 
           <label>Absolute maximum value:</label>
 
@@ -2965,7 +2965,7 @@
       </p>
 
       <p>
-        <answer name="ans84" type="text">
+        <answer name="ans84">
 
           <label>Absolute minimum value:</label>
 
@@ -2974,7 +2974,7 @@
             absolute minimum does not exist.
           </description>
 
-          <text>$oneArrowMinY</text>
+          $oneArrowMinY
 
         </answer>
       </p>
