@@ -326,7 +326,7 @@
     </sideBySide>
 
 
-    <conditionalContent
+    <conditionalContent name="cc1"
       condition="$parentLeftSlope.creditAchieved = 1
       and $parentRightSlope.creditAchieved = 1">
 
@@ -935,8 +935,8 @@
     </p>
 
     <p>
-      <answer symbolicEquality><label>The vertex of the function is located at</label>(h,k)</answer>,
-      <answer symbolicEquality><label>and its axis of symmetry is the vertical
+      <answer name="ans1" symbolicEquality><label>The vertex of the function is located at</label>(h,k)</answer>,
+      <answer name="ans2" symbolicEquality><label>and its axis of symmetry is the vertical
       line <m>x=</m></label>h</answer>.
     </p>
     <p>
@@ -1169,7 +1169,7 @@
 
   </answer>
 
-  <conditionalContent
+  <conditionalContent name="cc2"
     condition="$graphCheck.creditAchieved = 1">
 
     <p>
@@ -1360,7 +1360,7 @@
     <p>Consider the equation: <m>|x-$equationShift|=$positiveHeight</m>.</p>
 
     <p>
-      <answer unorderedCompare>
+      <answer name="ans3" unorderedCompare>
 
         <label>Solution(s):</label>
 
@@ -1384,7 +1384,7 @@
     <p>Move C to a height of zero.</p>
 <p>Consider the equation: <m>|x-$equationShift|=0</m></p>
     <p>
-      <answer unorderedCompare>
+      <answer name="ans4" unorderedCompare>
 
         <label>Solution(s):</label>
 
@@ -1412,7 +1412,7 @@
 
  <p>Consider the equation: <m>|x-$equationShift|=$negativeHeight</m> </p>   
 
-    <answer shuffleOrder>
+    <answer name="ans5" shuffleOrder>
 
       <label>How many solutions exist?</label>
 
@@ -1588,7 +1588,7 @@
 
     </answer>
 
-    <conditionalContent
+    <conditionalContent name="cc3"
       condition="$isolateOne.creditAchieved = 1">
 
       <p>
@@ -1659,7 +1659,7 @@
 
     </answer>
 
-    <conditionalContent
+    <conditionalContent name="cc4"
       condition="$isolateTwo.creditAchieved = 1">
 
       <p>
@@ -1702,7 +1702,7 @@
 
     </answer>
 
-    <conditionalContent
+    <conditionalContent name="cc5"
       condition="$isolateThree.creditAchieved = 1">
 
       <answer shuffleOrder name="absEquationThreeSolutions">

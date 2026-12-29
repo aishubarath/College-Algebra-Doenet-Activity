@@ -1227,7 +1227,7 @@
         </answer>
       </p>
 
-      <conditionalContent
+      <conditionalContent name="cc1"
         condition="$absPieceBoundary1.creditAchieved = 1">
 
         <p>
@@ -1379,7 +1379,7 @@
         </answer>
       </p>
 
-      <conditionalContent
+      <conditionalContent name="cc2"
         condition="$absPieceBoundary2.creditAchieved = 1">
 
         <p>
@@ -1544,7 +1544,7 @@
     </answer>
   </p>
 
-  <conditionalContent
+  <conditionalContent name="cc3"
     condition="$absPieceBoundary3.creditAchieved = 1">
 
     <p>
@@ -1581,7 +1581,7 @@
       </answer>
     </p>
 
-    <conditionalContent
+    <conditionalContent name="cc4"
       condition="$absPieceLeftAnswer3.creditAchieved = 1
       and $absPieceRightAnswer3.creditAchieved = 1">
 
@@ -1694,7 +1694,7 @@
 
       </sideBySide>
 
-      <conditionalContent
+      <conditionalContent name="cc5"
         condition="$absPieceLeftBoundaryValue.creditAchieved = 1
         and $absPieceRightBoundaryValue.creditAchieved = 1">
 
