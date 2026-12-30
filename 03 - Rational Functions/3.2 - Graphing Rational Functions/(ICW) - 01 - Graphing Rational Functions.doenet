@@ -1,0 +1,1677 @@
+<document>
+<stylePalette palette="okabeIto" />
+  <title>Graphing Rational Functions Through Transformations</title>
+
+  <section boxed>
+
+    <title>Learning Target</title>
+
+    <p>
+      I can rewrite rational functions using
+      simplification and polynomial division
+      and graph them by applying transformations
+      to the parent reciprocal function.
+    </p>
+
+  </section>
+
+  <section boxed>
+
+    <title>Parent Reciprocal Function</title>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-6" xMax="6"
+          yMin="-6" yMax="6"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            The parent reciprocal function one
+            divided by x. Its branches lie in
+            quadrants one and three.
+            Both coordinate axes are asymptotes.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,0)"
+            styleNumber="1">
+            1/x
+          </function>
+
+          <function
+            domain="(0,infinity)"
+            styleNumber="1">
+            1/x
+          </function>
+
+          <point coords="(1,1)"
+            fixed styleNumber="1"/>
+
+          <point coords="(-1,-1)"
+            fixed styleNumber="1"/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <me>f(x)=\frac{1}{x}</me>
+
+        <p>
+          Recall the characteristics of the
+          parent reciprocal function.
+        </p>
+
+        <p>
+          <answer>
+
+            <label>Domain:</label>
+
+            <interval>
+              (-infinity,0) union (0,infinity)
+            </interval>
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label>Range:</label>
+
+            <interval>
+              (-infinity,0) union (0,infinity)
+            </interval>
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Vertical asymptote:</label>
+            x=0
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Horizontal asymptote:</label>
+            y=0
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </section>
+
+  <section>
+
+    <title>Exploring Transformations</title>
+
+    <p>
+      Recall the general form of a transformed
+      function.
+    </p>
+
+    <me>g(x)=af(x-h)+k</me>
+
+    <p>
+      Applying these transformations to the
+      reciprocal function gives
+    </p>
+
+    <me>
+      g(x)=\frac{a}{x-h}+k
+      \qquad a\ne0
+    </me>
+
+    <p>
+      Drag point C to explore horizontal and
+      vertical translations. Drag point P to
+      explore stretches, compressions, and
+      reflections.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-7" xMax="7"
+          yMin="-7" yMax="7"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An interactive transformed reciprocal
+            function. Point C controls the intersection
+            of the asymptotes. Point P controls
+            the orientation and scale of the graph.
+          </shortDescription>
+
+          <point name="reciprocalC"
+            coords="(0,0)"
+            styleNumber="2">
+
+            <label>C</label>
+
+            <constrainToGrid/>
+
+          </point>
+
+          <point name="reciprocalP"
+            coords="(1,1)"
+            styleNumber="3">
+
+            <label>P</label>
+
+            <constrainToGrid/>
+
+          </point>
+
+          <function
+            domain="(-infinity,$reciprocalC.x)"
+            styleNumber="1">
+
+            (($reciprocalP.x-$reciprocalC.x)*
+            ($reciprocalP.y-$reciprocalC.y))/
+            (x-$reciprocalC.x)+$reciprocalC.y
+
+          </function>
+
+          <function
+            domain="($reciprocalC.x,infinity)"
+            styleNumber="1">
+
+            (($reciprocalP.x-$reciprocalC.x)*
+            ($reciprocalP.y-$reciprocalC.y))/
+            (x-$reciprocalC.x)+$reciprocalC.y
+
+          </function>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="2">
+
+            x=$reciprocalC.x
+
+          </line>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="2">
+
+            y=$reciprocalC.y
+
+          </line>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <number name="reciprocalA" hide>
+
+          ($reciprocalP.x-$reciprocalC.x)*
+          ($reciprocalP.y-$reciprocalC.y)
+
+        </number>
+
+        <p>Current function: <m>
+          g(x)=
+          <math simplify="numbersPreserveOrder">
+            $reciprocalA/(x-$reciprocalC.x)
+            +$reciprocalC.y
+          </math>
+        </m></p>
+
+        
+
+        <p>
+          Horizontal translation:
+          <m>h=$reciprocalC.x</m>
+        </p>
+
+        <p>
+          Vertical translation:
+          <m>k=$reciprocalC.y</m>
+        </p>
+
+        <p>
+          Vertical scale factor:
+          <m>a=$reciprocalA</m>
+        </p>
+
+        <p>
+          Vertical asymptote:
+          <m>x=$reciprocalC.x</m>
+        </p>
+
+        <p>
+          Horizontal asymptote:
+          <m>y=$reciprocalC.y</m>
+        </p>
+
+        <conditionalContent
+          condition="$reciprocalA = 0">
+
+          <p>
+            Move P away from both dashed lines
+            so that a is nonzero.
+          </p>
+
+        </conditionalContent>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Think and discuss:
+      How does changing <m>h</m>, <m>k</m>, or <m>a</m> affect
+      the position and shape of the graph?
+    </p>
+
+    <aside>
+
+      <title>Characteristics from Transformation Form</title>
+
+      <me>g(x)=\frac{a}{x-h}+k</me>
+
+      <tabular
+        hAlign="center"
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor">
+
+        <row header bottomBorder="medium">
+          <cell endBorder="minor">Parameter</cell>
+          <cell>Graphical effect</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor"><m>h</m></cell>
+          <cell>
+            Horizontal translation
+          </cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor"><m>k</m></cell>
+          <cell>
+            Vertical translation
+          </cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor"><m>|a|</m></cell>
+          <cell>
+            Vertical stretch or compression
+          </cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor"><m>a&lt;0</m></cell>
+          <cell>
+            Reflection across the <m>x</m>-axis
+            before translation
+          </cell>
+        </row>
+
+        <row>
+          <cell endBorder="minor"><m>(h,k)</m></cell>
+          <cell>
+            Intersection of the asymptotes
+          </cell>
+        </row>
+
+      </tabular>
+
+      <p>
+        The vertical asymptote is <m>x=h</m>,
+        and the horizontal asymptote is <m>y=k</m>.
+      </p>
+
+    </aside>
+<setup>
+
+  <selectFromSequence name="selectedLinearH"
+    from="-3" to="3"
+    exclude="0"
+    numToSelect="3"
+    withReplacement="false"/>
+
+  <list name="linearCenters" type="number">
+    $selectedLinearH[1]
+    $selectedLinearH[2]
+    $selectedLinearH[3]
+  </list>
+
+</setup>
+<problems boxed>
+
+  <title>From Algebraic Expressions to Graphs</title>
+<repeat
+  for="$linearCenters"
+  valueName="currentLinearH"
+  type="number"
+  asList="false">
+
+<problem noAutoTitle>
+
+  
+      <setup>
+
+        <selectFromSequence name="transA"
+          from="-3" to="3" exclude="0"/>
+
+        <number name="transH">
+  $currentLinearH
+</number>
+
+        <selectFromSequence name="transK"
+          from="-3" to="3" exclude="0"/>
+
+        <selectFromSequence name="transD"
+          from="2" to="4"/>
+
+        <number name="transB">
+          $transA-$transK*$transH
+        </number>
+
+        <math name="transNumerator"
+          simplify="numbersPreserveOrder">
+
+          $transD*$transK*x+$transD*$transB
+
+        </math>
+
+        <math name="transDenominator"
+          simplify="numbersPreserveOrder">
+
+          $transD*x-$transD*$transH
+
+        </math>
+
+        <math name="transSimpleNumerator"
+          simplify="numbersPreserveOrder">
+
+          $transK*x+$transB
+
+        </math>
+
+        <math name="transSimpleDenominator"
+          simplify="numbersPreserveOrder">
+
+          x-$transH
+
+        </math>
+
+        <math name="transSimple"
+          simplify="numbersPreserveOrder">
+
+          ($transK*x+$transB)/(x-$transH)
+
+        </math>
+
+        <math name="transForm"
+          simplify="numbersPreserveOrder">
+
+          $transA/(x-$transH)+$transK
+
+        </math>
+
+      </setup>
+
+      <p>
+        Consider the rational function:  <m>
+        g(x)=\frac{$transNumerator}{$transDenominator}
+      </m>.
+      </p>
+
+      <p>
+  <answer name="transSimplifyAnswer"
+    symbolicEquality
+    simplifyOnCompare="normalizeOrder">
+
+    <label>Simplified expression:</label>
+
+    $transSimple
+
+  </answer>
+</p>
+
+<conditionalContent
+  condition="$transSimplifyAnswer.creditAchieved = 1">
+
+
+      <p>
+        Now use polynomial division to determine
+        the quotient and remainder.
+      </p>
+
+      <me>
+        \frac{$transSimpleNumerator}
+        {$transSimpleDenominator}
+      </me>
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <p>
+            <answer>
+              <label>Quotient:</label>
+              $transK
+            </answer>
+          </p>
+
+        </stack>
+
+        <stack>
+
+          <p>
+            <answer>
+              <label>Remainder:</label>
+              $transA
+            </answer>
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+      <p>
+        Rewrite your function in transformation form.
+      </p>
+
+      <me>
+        g(x)=\frac{a}{x-h}+k
+      </me>
+
+      <p>
+        <answer name="transFormAnswer"
+          symbolicEquality
+          simplifyOnCompare="full">
+
+          <label><m>g(x)=</m></label>
+
+          $transForm
+
+        </answer>
+      </p>
+
+      <conditionalContent
+        condition="$transFormAnswer.creditAchieved = 1">
+
+        <p>
+          Identify the transformation parameters.
+        </p>
+
+        <p>
+          <answer>
+            <label><m>a=</m></label>
+            $transA
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label><m>h=</m></label>
+            $transH
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label><m>k=</m></label>
+            $transK
+          </answer>
+        </p>
+
+        <p>
+          Construct the graph of your function
+          by transforming the parent reciprocal
+          function below.
+        </p>
+
+        <p>
+          Move C to the intersection of the
+          vertical and horizontal asymptotes.
+          Then move P to any point on the
+          desired reciprocal function.
+        </p>
+
+        <graph
+          size="medium"
+          xMin="-10" xMax="10"
+          yMin="-10" yMax="10"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An interactive reciprocal function
+            initially centered at the origin.
+            Move point C to position the
+            asymptotes and point P to adjust
+            the scale and orientation of the graph.
+          </shortDescription>
+
+          <point name="transCenter"
+            coords="(0,0)"
+            styleNumber="2">
+
+            <label>C</label>
+
+            <constrainToGrid/>
+
+          </point>
+
+          <point name="transCurvePoint"
+            coords="(1,1)"
+            styleNumber="3">
+
+            <label>P</label>
+
+            <constrainToGrid/>
+
+          </point>
+
+          <function
+            domain="(-infinity,$transCenter.x)"
+            styleNumber="1">
+
+            (($transCurvePoint.x-$transCenter.x)*
+            ($transCurvePoint.y-$transCenter.y))/
+            (x-$transCenter.x)+$transCenter.y
+
+          </function>
+
+          <function
+            domain="($transCenter.x,infinity)"
+            styleNumber="1">
+
+            (($transCurvePoint.x-$transCenter.x)*
+            ($transCurvePoint.y-$transCenter.y))/
+            (x-$transCenter.x)+$transCenter.y
+
+          </function>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="2">
+
+            x=$transCenter.x
+
+          </line>
+
+          <line
+            lineStyle="dashed"
+            draggable="false"
+            styleNumber="2">
+
+            y=$transCenter.y
+
+          </line>
+
+        </graph>
+
+        <answer name="transGraphAnswer">
+
+          <shortDescription>
+            Check the graphical construction
+            of the transformed reciprocal function.
+          </shortDescription>
+
+          <award>
+
+            <when>
+
+              $transCenter.x = $transH
+
+              and $transCenter.y = $transK
+
+              and
+
+              ($transCurvePoint.x-$transCenter.x)*
+              ($transCurvePoint.y-$transCenter.y)
+              = $transA
+
+            </when>
+
+          </award>
+
+       </answer>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+</problem>
+
+</repeat>
+  </problems>
+
+<setup>
+
+  <selectFromSequence name="selectedQuadraticH"
+    from="-3" to="3"
+    exclude="0"
+    numToSelect="3"
+    withReplacement="false"/>
+
+  <list name="quadraticCenters" type="number">
+  $selectedQuadraticH[1]
+  $selectedQuadraticH[2]
+  $selectedQuadraticH[3]
+</list>
+
+</setup>
+<problems boxed>
+
+  <title>Exploring Rational Functions with Holes</title>
+<repeat
+  for="$quadraticCenters"
+  valueName="currentQuadraticH"
+  type="number"
+  asList="false">
+
+<problem noAutoTitle>
+
+  <setup>
+
+    <selectFromSequence name="quadHoleA"
+      from="-4" to="4"
+      step="2"
+      exclude="0"/>
+
+    <number name="quadHoleH">
+  $currentQuadraticH
+</number>
+
+    <selectFromSequence name="quadHoleK"
+      from="-3" to="3"
+      exclude="0"/>
+
+    <selectFromSequence name="quadHoleOffset"
+      from="-1" to="2"
+      exclude="0 1"/>
+
+    <number name="quadHoleX">
+      $quadHoleH+$quadHoleOffset
+    </number>
+
+    <number name="quadHoleB">
+      $quadHoleA-$quadHoleK*$quadHoleH
+    </number>
+
+    <number name="quadHoleNumB">
+      $quadHoleB-$quadHoleK*$quadHoleX
+    </number>
+
+    <number name="quadHoleNumC">
+      -$quadHoleB*$quadHoleX
+    </number>
+
+    <number name="quadHoleDenB">
+      -($quadHoleH+$quadHoleX)
+    </number>
+
+    <number name="quadHoleDenC">
+      $quadHoleH*$quadHoleX
+    </number>
+
+    <math name="quadHoleNumerator"
+      simplify="numbersPreserveOrder">
+      $quadHoleK x^2+$quadHoleNumB x+$quadHoleNumC
+    </math>
+
+    <math name="quadHoleDenominator"
+      simplify="numbersPreserveOrder">
+      x^2+$quadHoleDenB x+$quadHoleDenC
+    </math>
+
+    <math name="quadHoleSimpleNum"
+      simplify="numbersPreserveOrder">
+      $quadHoleK x+$quadHoleB
+    </math>
+
+    <math name="quadHoleSimpleDen"
+      simplify="numbersPreserveOrder">
+      x-$quadHoleH
+    </math>
+
+    <math name="quadHoleSimplified"
+      simplify="numbersPreserveOrder">
+      ($quadHoleK x+$quadHoleB)/(x-$quadHoleH)
+    </math>
+
+    <math name="quadHoleTransformed"
+      simplify="numbersPreserveOrder">
+      $quadHoleA/(x-$quadHoleH)+$quadHoleK
+    </math>
+
+    <number name="quadHoleY">
+      $quadHoleA/($quadHoleX-$quadHoleH)
+      +$quadHoleK
+    </number>
+
+    <min name="quadHoleLeft">
+      $quadHoleX $quadHoleH
+    </min>
+
+    <max name="quadHoleRight">
+      $quadHoleX $quadHoleH
+    </max>
+
+  </setup>
+
+  <p>Consider the rational function:  <m>
+    g(x)=
+    \frac{$quadHoleNumerator}{$quadHoleDenominator}
+  </m>.</p>
+
+
+  <p>
+    <answer>
+
+      <label>Domain:</label>
+
+      <description>
+        Enter your answer using interval notation.
+      </description>
+
+        (-infinity,$quadHoleLeft)
+        U ($quadHoleLeft,$quadHoleRight)
+        U ($quadHoleRight,infinity)
+      
+
+    </answer>
+  </p>
+
+  <p>
+    <answer name="quadHoleSimplifyAnswer"
+      symbolicEquality
+      simplifyOnCompare="full">
+
+      <label>Simplified expression:</label>
+
+      $quadHoleSimplified
+
+    </answer>
+  </p>
+
+  <conditionalContent
+    condition="$quadHoleSimplifyAnswer.creditAchieved = 1">
+
+    <p>
+      Use polynomial division to determine
+      the quotient and remainder.
+    </p>
+
+    <me>
+      \frac{$quadHoleSimpleNum}{$quadHoleSimpleDen}
+    </me>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <p>
+          <answer>
+            <label>Quotient:</label>
+            $quadHoleK
+          </answer>
+        </p>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          <answer>
+            <label>Remainder:</label>
+            $quadHoleA
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Rewrite the simplified rational expression
+      in transformation form.
+    </p>
+
+    <me>
+      g(x)=\frac{a}{x-h}+k
+    </me>
+
+    <p>
+      <answer name="quadHoleTransAnswer"
+        symbolicEquality
+        simplifyOnCompare="full">
+
+        <label><m>g(x)=</m></label>
+
+        $quadHoleTransformed
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$quadHoleTransAnswer.creditAchieved = 1">
+
+      <p>Identify the transformation parameters.</p>
+
+      <p>
+        <answer>
+          <label><m>a=</m></label>
+          $quadHoleA
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label><m>h=</m></label>
+          $quadHoleH
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label><m>k=</m></label>
+          $quadHoleK
+        </answer>
+      </p>
+
+      <p>
+        Return to the original domain restrictions.
+        Determine which excluded input produces
+        a removable discontinuity.
+      </p>
+
+      <p>
+        <answer>
+          <label><m>x</m>-coordinate of the hole:</label>
+          $quadHoleX
+        </answer>
+      </p>
+
+      <p>
+        Evaluate the simplified expression
+        at this excluded input to determine
+        the coordinates of the hole.
+      </p>
+
+      <p>
+        <answer name="quadHoleCoordinateAnswer">
+
+          <label>Coordinates of the hole:</label>
+
+          <description>
+            Enter your answer as an ordered pair (x,y).
+          </description>
+
+          ($quadHoleX,$quadHoleY)
+
+        </answer>
+      </p>
+
+      <p>
+        Construct the graph of the 
+        rational function.
+      </p>
+
+
+      <min name="studentHoleLeft" hide>
+        $quadHoleCenter.x $quadHoleMarker.x
+      </min>
+
+      <max name="studentHoleRight" hide>
+        $quadHoleCenter.x $quadHoleMarker.x
+      </max>
+
+      <math name="studentReciprocalFormula" hide>
+
+        (($quadHolePoint.x-$quadHoleCenter.x)*
+        ($quadHolePoint.y-$quadHoleCenter.y))/
+        (x-$quadHoleCenter.x)+$quadHoleCenter.y
+
+      </math>
+
+      <graph
+        size="medium"
+        xMin="-10" xMax="10"
+        yMin="-10" yMax="10"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An interactive reciprocal function
+          with three movable points.
+          Point C determines the intersection
+          of the asymptotes.
+          Point P determines the orientation
+          and scale of the reciprocal function.
+          Point M is an open circle representing
+          the removable discontinuity.
+        </shortDescription>
+
+        <point name="quadHoleCenter"
+          coords="(0,0)"
+          styleNumber="2"
+          showCoordsWhenDragging="true">
+
+          <label>C</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point name="quadHolePoint"
+          coords="(1,1)"
+          styleNumber="3"
+          showCoordsWhenDragging="true">
+
+          <label>P</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <function
+          domain="(-infinity,$studentHoleLeft)"
+          styleNumber="1">
+
+          $studentReciprocalFormula
+
+        </function>
+
+        <function
+          domain="($studentHoleLeft,$studentHoleRight)"
+          hide="$studentHoleLeft = $studentHoleRight"
+          styleNumber="1">
+
+          $studentReciprocalFormula
+
+        </function>
+
+        <function
+          domain="($studentHoleRight,infinity)"
+          styleNumber="1">
+
+          $studentReciprocalFormula
+
+        </function>
+
+        <line
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="2">
+
+          x=$quadHoleCenter.x
+
+        </line>
+
+        <line
+          lineStyle="dashed"
+          draggable="false"
+          styleNumber="2">
+
+          y=$quadHoleCenter.y
+
+        </line>
+
+        <point name="quadHoleMarker"
+          coords="(-1,-1)"
+          markerStyle="circle"
+          markerFilled="false"
+          markerSize="5"
+          layer="5"
+          styleNumber="1"
+          showCoordsWhenDragging="true">
+
+          <label>M</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+      </graph>
+
+      <answer name="quadHoleGraphAnswer">
+
+        <shortDescription>
+          Check the graphical construction,
+          including the position of the
+          asymptotes, transformed reciprocal
+          function, and hole.
+        </shortDescription>
+
+        <award>
+
+          <when>
+
+            $quadHoleCenter.x = $quadHoleH
+
+            and $quadHoleCenter.y = $quadHoleK
+
+            and
+
+            ($quadHolePoint.x-$quadHoleCenter.x)*
+            ($quadHolePoint.y-$quadHoleCenter.y)
+            = $quadHoleA
+
+            and $quadHolePoint.x != $quadHoleX
+
+            and $quadHoleMarker.x = $quadHoleX
+
+            and $quadHoleMarker.y = $quadHoleY
+
+          </when>
+
+        </award>
+
+      </answer>
+
+        </conditionalContent>
+
+  </conditionalContent>
+
+</problem>
+
+</repeat>
+</problems>
+    
+
+  <problem boxed>
+<title>Putting It All Together: Graphing Rational Functions</title>
+    <setup>
+
+      <selectFromSequence name="graphL"
+        from="-4" to="-2"/>
+
+      <selectFromSequence name="graphR"
+        from="4" to="5"/>
+
+      <selectFromSequence name="graphZ"
+        from="1" to="2"/>
+
+      <selectFromSequence name="graphA"
+        from="1" to="3"/>
+
+      <number name="graphB">
+        -($graphL+$graphR)
+      </number>
+
+      <number name="graphC">
+        $graphL*$graphR
+      </number>
+
+      <math name="graphNumerator"
+        simplify="numbersPreserveOrder">
+        $graphA x-$graphA*$graphZ
+      </math>
+
+      <math name="graphDenominator"
+        simplify="numbersPreserveOrder">
+        x^2+$graphB x+$graphC
+      </math>
+
+      <math name="graphFactoredDen"
+        simplify="numbersPreserveOrder">
+        (x-$graphL)(x-$graphR)
+      </math>
+
+      <function name="graphF">
+        $graphNumerator/$graphDenominator
+      </function>
+
+      <math name="graphYint" simplify>
+        -$graphA*$graphZ/$graphC
+      </math>
+
+      <number name="graphTestLeft">
+        $graphL-1
+      </number>
+
+      <number name="graphTestRight">
+        $graphR+1
+      </number>
+
+      <math name="graphTestLeftY" simplify>
+        $$graphF($graphTestLeft)
+      </math>
+
+      <math name="graphTestRightY" simplify>
+        $$graphF($graphTestRight)
+      </math>
+
+    </setup>
+
+    <p>Consider the rational function.</p>
+
+    <me>
+      f(x)=\frac{$graphNumerator}{$graphDenominator}
+    </me>
+
+    <p>
+      Analyze the function algebraically before
+      attempting to sketch its graph.
+    </p>
+
+    <p>
+      <answer symbolicEquality simplifyOnCompare="full">
+        <label>Factored form of the denominator:</label>
+        $graphFactoredDen
+      </answer>
+    </p>
+
+    <p>
+      <answer name="graphDomainAnswer">
+
+        <label>Domain:</label>
+
+        <description>
+          Enter your answer using interval notation.
+        </description>
+
+          (-infinity,$graphL)
+          U ($graphL,$graphR)
+          U ($graphR,infinity)
+       
+
+      </answer>
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+        <problem boxed>
+
+        <title>Intercepts</title>
+
+        <p>
+          <answer name="graphXintAnswer">
+
+            <label><m>x</m>-intercept:</label>
+
+            <description>
+              Enter an ordered pair (x,y).
+            </description>
+
+            ($graphZ,0)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="graphYintAnswer">
+
+            <label><m>y</m>-intercept:</label>
+
+            <description>
+              Enter an ordered pair (x,y).
+            </description>
+
+            (0,$graphYint)
+
+          </answer>
+        </p>
+</problem>
+      </stack>
+
+      <stack>
+<problem boxed>
+        <title>Asymptotes</title>
+
+        <p>
+          <answer name="graphVAAnswer"
+            unorderedCompare>
+
+            <label>Vertical asymptotes:</label>
+
+            <description>
+              Enter the equations separated by commas.
+            </description>
+
+            x=$graphL,x=$graphR
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="graphHAAnswer">
+
+            <label>Horizontal asymptote:</label>
+
+            <description>
+              Enter the equation of the asymptote.
+            </description>
+
+            y=0
+
+          </answer>
+        </p>
+</problem>
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      The domain restrictions divide the graph
+      into separate intervals. Each interval
+      must be analyzed individually.
+    </p>
+
+    <p>
+      <answer>
+        <label>
+          How many separate branches does
+          the graph have?
+        </label>
+        3
+      </answer>
+    </p>
+
+   
+
+    <p>
+      Complete the following table to determine
+      how each branch behaves near its boundaries.
+      Enter a numerical value, positive infinity,
+      or negative infinity, as appropriate.
+    </p>
+
+    <tabular
+  hAlign="center"
+  topBorder="minor"
+  bottomBorder="minor"
+  startBorder="minor"
+  endBorder="minor">
+
+  <row header bottomBorder="medium">
+    <cell endBorder="minor">Branch</cell>
+    <cell endBorder="minor">Input behavior</cell>
+    <cell>Output approaches</cell>
+  </row>
+
+  <row bottomBorder="minor">
+
+    <cell endBorder="minor">Left</cell>
+
+    <cell endBorder="minor">
+      <m>x\to-\infty</m>
+    </cell>
+
+    <cell>
+      <answer name="graphEndOne">
+        <shortDescription>
+          Output approached as x approaches
+          negative infinity.
+        </shortDescription>
+        0
+      </answer>
+    </cell>
+
+  </row>
+
+  <row bottomBorder="medium">
+
+    <cell endBorder="minor">Left</cell>
+
+    <cell endBorder="minor">
+      <m>x\to $graphL^-</m>
+    </cell>
+
+    <cell>
+      <answer name="graphEndTwo">
+        <shortDescription>
+          Output approached as x approaches
+          $graphL from the left.
+        </shortDescription>
+        -infinity
+      </answer>
+    </cell>
+
+  </row>
+
+  <row bottomBorder="minor">
+
+    <cell endBorder="minor">Middle</cell>
+
+    <cell endBorder="minor">
+      <m>x\to $graphL^+</m>
+    </cell>
+
+    <cell>
+      <answer name="graphEndThree">
+        <shortDescription>
+          Output approached as x approaches
+          $graphL from the right.
+        </shortDescription>
+        infinity
+      </answer>
+    </cell>
+
+  </row>
+
+  <row bottomBorder="medium">
+
+    <cell endBorder="minor">Middle</cell>
+
+    <cell endBorder="minor">
+      <m>x\to $graphR^-</m>
+    </cell>
+
+    <cell>
+      <answer name="graphEndFour">
+        <shortDescription>
+          Output approached as x approaches
+          $graphR from the left.
+        </shortDescription>
+        -infinity
+      </answer>
+    </cell>
+
+  </row>
+
+  <row bottomBorder="minor">
+
+    <cell endBorder="minor">Right</cell>
+
+    <cell endBorder="minor">
+      <m>x\to $graphR^+</m>
+    </cell>
+
+    <cell>
+      <answer name="graphEndFive">
+        <shortDescription>
+          Output approached as x approaches
+          $graphR from the right.
+        </shortDescription>
+        infinity
+      </answer>
+    </cell>
+
+  </row>
+
+  <row>
+
+    <cell endBorder="minor">Right</cell>
+
+    <cell endBorder="minor">
+      <m>x\to\infty</m>
+    </cell>
+
+    <cell>
+      <answer name="graphEndSix">
+        <shortDescription>
+          Output approached as x approaches
+          positive infinity.
+        </shortDescription>
+        0
+      </answer>
+    </cell>
+
+  </row>
+
+</tabular>
+   <p>
+  Calculate two additional points to help
+  position the left and right branches.
+</p>
+
+<p>
+  <answer name="graphLeftPointAnswer">
+
+    <label><m>f($graphTestLeft)=</m></label>
+
+    $graphTestLeftY
+
+  </answer>
+</p>
+
+<p>
+  <answer name="graphRightPointAnswer">
+
+    <label><m>f($graphTestRight)=</m></label>
+
+    $graphTestRightY
+
+  </answer>
+</p>
+<conditionalContent
+  condition="$graphLeftPointAnswer.creditAchieved = 1
+    and $graphRightPointAnswer.creditAchieved = 1
+    and $graphYintAnswer.creditAchieved = 1">
+
+  <p>
+    Construct the graph of the rational function
+    using the coordinates you calculated earlier.
+  </p>
+
+  <ul>
+    <li>
+      Move A to the calculated point on the left branch.
+    </li>
+
+    <li>
+      Move B to the <m>y</m>-intercept.
+    </li>
+
+    <li>
+      Move C to the calculated point on the right branch.
+    </li>
+  </ul>
+
+  <p>
+    Observe how moving each point affects its
+    corresponding branch.
+  </p>
+
+  <graph
+    size="medium"
+    xMin="-10" xMax="10"
+    yMin="-5" yMax="5"
+    grid="1 1"
+    fixAxes="true"
+    showNavigation="false">
+
+    <shortDescription>
+      Three adjustable branches of a rational function.
+      Points A, B, and C move vertically to adjust
+      the left, middle, and right branches respectively.
+      Dashed lines represent the vertical and
+      horizontal asymptotes.
+    </shortDescription>
+
+    <!-- Vertical and horizontal asymptotes -->
+
+    <line
+      lineStyle="dashed"
+      styleNumber="2"
+      draggable="false">
+
+      x=$graphL
+
+    </line>
+
+    <line
+      lineStyle="dashed"
+      styleNumber="2"
+      draggable="false">
+
+      x=$graphR
+
+    </line>
+
+    <line
+      lineStyle="dashed"
+      styleNumber="2"
+      draggable="false">
+
+      y=0
+
+    </line>
+
+    <!-- Invisible vertical tracks -->
+
+    <line name="leftBranchTrack"
+      hide draggable="false">
+
+      x=$graphTestLeft
+
+    </line>
+
+    <line name="middleBranchTrack"
+      hide draggable="false">
+
+      x=0
+
+    </line>
+
+    <line name="rightBranchTrack"
+      hide draggable="false">
+
+      x=$graphTestRight
+
+    </line>
+
+    <!-- Left branch -->
+
+    <point name="leftBranchPoint"
+      coords="($graphTestLeft,1)"
+      draggable="true"
+      styleNumber="3">
+
+      <label>A</label>
+
+      <constrainTo>$leftBranchTrack</constrainTo>
+
+    </point>
+
+    <function
+      domain="(-infinity,$graphL)"
+      styleNumber="1">
+
+      ($leftBranchPoint.y/$graphTestLeftY)*
+      ($graphNumerator)/($graphDenominator)
+
+    </function>
+
+    <!-- Middle branch -->
+
+    <point name="middleBranchPoint"
+      coords="(0,-1)"
+      draggable="true"
+      styleNumber="3">
+
+      <label>B</label>
+
+      <constrainTo>$middleBranchTrack</constrainTo>
+
+    </point>
+
+    <function
+      domain="($graphL,$graphR)"
+      styleNumber="1">
+
+      ($middleBranchPoint.y/$graphYint)*
+      ($graphNumerator)/($graphDenominator)
+
+    </function>
+
+    <!-- Right branch -->
+
+    <point name="rightBranchPoint"
+      coords="($graphTestRight,-1)"
+      draggable="true"
+      styleNumber="3">
+
+      <label>C</label>
+
+      <constrainTo>$rightBranchTrack</constrainTo>
+
+    </point>
+
+    <function
+      domain="($graphR,infinity)"
+      styleNumber="1">
+
+      ($rightBranchPoint.y/$graphTestRightY)*
+      ($graphNumerator)/($graphDenominator)
+
+    </function>
+
+  </graph>
+
+  <p>
+    Current coordinates:
+  </p>
+
+  <p>
+    <m>A=$leftBranchPoint</m>,
+    <m>B=$middleBranchPoint</m>,
+    <m>C=$rightBranchPoint</m>
+  </p>
+
+  <answer name="rationalGraphConstruction">
+
+    <shortDescription>
+      Check the position of the three branches
+      of the rational function.
+    </shortDescription>
+
+    <award>
+
+      <when>
+
+        abs($leftBranchPoint.y-$graphTestLeftY) &lt; 0.1
+
+        and $leftBranchPoint.y &lt; 0
+
+        and abs($middleBranchPoint.y-$graphYint) &lt; 0.1
+
+        and $middleBranchPoint.y > 0
+
+        and abs($rightBranchPoint.y-$graphTestRightY) &lt; 0.1
+
+        and $rightBranchPoint.y > 0
+
+      </when>
+
+    </award>
+
+  </answer>
+
+</conditionalContent>
+  </problem>
+
+  </section>
+
+</document>
