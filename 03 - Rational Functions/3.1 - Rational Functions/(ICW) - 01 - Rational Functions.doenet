@@ -1,0 +1,3080 @@
+<document>
+  <stylePalette palette="okabeIto" />
+<title>Exploring Rational Functions</title>
+   <section boxed>
+  <title>Learning Target</title>
+
+  <p>
+    I can use the algebraic structure of a rational
+    function to determine its domain, identify its
+    asymptotes, and describe its behavior using
+    arrow notation.
+  </p>
+</section>
+
+<section>
+
+  <title>Connecting Division, Fractions, and Rational Functions</title>
+
+  <setup>
+
+    <selectFromSequence name="introP"
+      from="2" to="3"/>
+
+    <selectFromSequence name="introQ"
+      from="5" to="7" exclude="6"/>
+
+    <selectFromSequence name="introScale"
+      from="2" to="4"/>
+
+    <number name="introA">
+      $introP*$introScale
+    </number>
+
+    <number name="introB">
+      $introQ*$introScale
+    </number>
+
+    <number name="introPQ">
+      $introP*$introQ
+    </number>
+
+    <math name="introQuotient" simplify>
+      $introP/$introQ
+    </math>
+
+  </setup>
+
+  <p>
+  Division is the inverse operation of multiplication.
+  Consider the following equivalent statements.
+</p>
+
+<me>
+  \frac{$introA}{$introP}=k
+  \quad\Longleftrightarrow\quad
+  $introP\times k=$introA
+</me>
+
+<answer name="answer_018">
+  <label>Determine the value of <m>k</m>:</label>
+  $introScale
+</answer>
+
+<p>
+  Notice that both questions produce the same answer.
+  Division is the inverse operation of multiplication.
+  Evaluating <m>\frac{a}{b}</m> means finding the
+  unique value of <m>k</m> for which <m>bk=a</m>,
+  provided <m>b\ne0</m>.
+</p>
+
+  <p>
+  Investigate the following multiplication equations
+    by entering different values of <m>k</m>.
+    Try zero, positive numbers, and negative numbers.
+  </p>
+
+  <mathInput name="introK" prefill="1">
+
+    <label><m>k=</m></label>
+
+    <description>
+      Enter different real numbers to explore
+      the multiplication equations.
+    </description>
+
+  </mathInput>
+
+  <math name="introProduct" simplify hide>
+    $introQ*$introK
+  </math>
+
+  <math name="introZeroProduct" simplify hide>
+    0*$introK
+  </math>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor">
+        Division Expression
+      </cell>
+
+      <cell endBorder="minor">
+        Multiplication Equation
+      </cell>
+
+      <cell>
+        Evaluation
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>\frac{0}{$introQ}</m>
+      </cell>
+
+      <cell endBorder="minor">
+        <m>$introQ k=0</m>
+      </cell>
+
+      <cell>
+        <m>$introQ($introK)=$introProduct</m>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>\frac{$introP}{0}</m>
+      </cell>
+
+      <cell endBorder="minor">
+        <m>0k=$introP</m>
+      </cell>
+
+      <cell>
+        <m>0($introK)=$introZeroProduct</m>
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">
+        <m>\frac00</m>
+      </cell>
+
+      <cell endBorder="minor">
+        <m>0k=0</m>
+      </cell>
+
+      <cell>
+        <m>0($introK)=$introZeroProduct</m>
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <p>
+    Based on your observations, determine the
+    number of solutions of each multiplication equation.
+  </p>
+
+  <p>
+    <answer name="answer_019">
+
+      <choiceInput inline>
+
+        <label><m>$introQ k=0</m> has</label>
+
+        <choice>No solution</choice>
+
+        <choice credit="1">Exactly one solution</choice>
+
+        <choice>Infinitely many solutions</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+  <p>
+    <answer name="answer_020">
+
+      <choiceInput inline>
+
+        <label><m>0k=$introP</m> has</label>
+
+        <choice credit="1">No solution</choice>
+
+        <choice>Exactly one solution</choice>
+
+        <choice>Infinitely many solutions</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+  <p>
+    <answer name="answer_021">
+
+      <choiceInput inline>
+
+        <label><m>0k=0</m> has</label>
+
+        <choice>No solution</choice>
+
+        <choice>Exactly one solution</choice>
+
+        <choice credit="1">Infinitely many solutions</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+  <aside>
+
+    <title>Existence and Uniqueness of a Quotient</title>
+
+    <p>
+      For any nonzero real number a,
+    </p>
+
+    <ul>
+
+      <li>
+        <m>\frac0a=0</m> because
+        <m>ak=0</m> has exactly one solution.
+      </li>
+
+      <li>
+        <m>\frac a0</m> is undefined because
+        <m>0k=a</m> has no solution.
+      </li>
+
+      <li>
+        <m>\frac00</m> is undefined because
+        <m>0k=0</m> has infinitely many solutions
+        rather than one unique solution.
+      </li>
+      <li>
+    Undefined describes the value of an expression.
+    No solution, one solution, and infinitely many
+    solutions describe the solution set of an equation.
+  </li>
+
+  <li>
+    Division by zero is undefined because its
+    corresponding multiplication equation does
+    not determine a unique quotient.
+  </li>
+
+  <li>
+    For rational functions, any input that makes
+    the denominator zero must be excluded
+    from the domain.
+  </li>
+    </ul>
+    <p>
+      No solution and infinitely many solutions
+      describe the corresponding equations.
+      Undefined describes the result of division.
+    </p>
+
+  </aside>
+
+  <p>
+    Division can be represented using different
+    mathematical notations.
+  </p>
+
+  <me>
+    \frac{$introP}{$introQ},
+    \qquad
+    $introP\div$introQ,
+    \qquad
+    $introP:$introQ
+  </me>
+
+  <p>
+    A fraction represents a number or division,
+    a ratio represents a multiplicative comparison,
+    and a quotient is the result of division.
+  </p>
+
+  <p>
+    Consider the following equality: <m>
+    \frac{$introP}{$introQ}
+    =
+    \frac{$introA}{$introB}
+  </m>.
+  </p>
+
+  <p>
+    An equation stating that two ratios are equal
+    is called a proportion.
+  </p>
+
+  <p>
+    <answer name="answer_022">
+
+      <choiceInput inline>
+
+        <label>
+          Multiplying the numerator and denominator
+          by the same nonzero number
+        </label>
+
+        <choice>changes the quotient</choice>
+
+        <choice credit="1">preserves the quotient</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+  <p>
+    What happens if the common multiplier
+    is a variable?
+  </p>
+
+  <me>
+    \frac{$introP x}{$introQ x}
+    =
+    \frac{$introP}{$introQ}
+  </me>
+
+  <p>
+    Before simplifying, determine the restriction
+    on the original expression.
+  </p>
+
+  <p>
+    <answer name="answer_023">
+
+      <label>
+        Which value of <m>x</m> makes the denominator zero?
+      </label>
+
+      0
+
+    </answer>
+  </p>
+
+  <p>
+    Now multiply across the proportion.
+  </p>
+
+  <me>
+    ($introP x)($introQ)
+    =
+    ($introQ x)($introP)
+  </me>
+
+  <answer name="answer_001" symbolicEquality>
+
+    <label>Simplify the resulting equation:</label>
+
+    $introPQ x=$introPQ x
+
+  </answer>
+
+  <p>
+    <answer name="answer_024">
+
+      <choiceInput inline>
+
+        <label>The resulting equation has</label>
+
+        <choice>No solution</choice>
+
+        <choice>Exactly one solution</choice>
+
+        <choice credit="1">Infinitely many solutions</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+<p>
+  Consider the value <m>x=0</m>.
+  Substitute it into the resulting
+  multiplication equation.
+</p>
+
+<me>
+  $introPQ(0)=$introPQ(0)
+</me>
+
+<answer name="answer_025">
+
+  <choiceInput inline>
+
+    <label>The resulting equation is</label>
+
+    <choice credit="1">true</choice>
+
+    <choice>false</choice>
+
+    <choice>undefined</choice>
+
+  </choiceInput>
+
+</answer>
+
+<p>
+  Now substitute the same value into
+  the original proportion.
+</p>
+
+<me>
+  \frac{$introP(0)}{$introQ(0)}
+  =
+  \frac{$introP}{$introQ}
+</me>
+
+<answer name="answer_002" type="text">
+
+  <label>Value of the left-hand expression:</label>
+
+  <description>
+    Enter a number or undefined.
+  </description>
+
+  undefined
+
+</answer>
+  <answer name="answer_026">
+
+    <choiceInput shuffleOrder>
+<label> Does every solution of the resulting equation
+    satisfy the original proportion?</label>
+      <choice>
+        Yes. Every real number is permitted.
+      </choice>
+
+      <choice credit="1"
+        feedbackText="Although zero satisfies the resulting multiplication equation, it makes the original denominator zero.">
+        No. Zero satisfies the resulting equation,
+        but the original rational expression
+        is undefined at zero.
+      </choice>
+
+      <choice>
+        No. Only positive numbers are permitted.
+      </choice>
+
+    </choiceInput>
+
+  </answer>
+
+
+  <answer name="answer_003" symbolicEquality>
+    <label>
+      Simplify the original rational expression <m>\frac{$introP x}{$introQ x}=</m>
+    </label>
+
+    $introQuotient
+
+  </answer>.
+
+  <p>
+    After simplifying, what is the domain of
+    the original rational expression?
+  </p>
+
+  <answer name="answer_027">
+
+    <label>Domain:</label>
+
+    <description>
+      Express your answer in interval notation.
+    </description>
+
+      (-infinity,0) union (0,infinity)
+    
+  </answer>
+
+  <aside>
+
+    <title>From Fractions to Rational Functions</title>
+
+    <p>
+      A rational expression generalizes numerical
+      division to the quotient of two polynomials.
+    </p>
+
+    <me>
+      f(x)=\frac{P(x)}{Q(x)}
+    </me>
+
+    <p>
+      The denominator polynomial must not be
+      identically zero, and the allowable inputs
+      satisfy <m>Q(x)\ne0</m>.
+    </p>
+
+    <p>
+      Simplification preserves the value of an
+      expression at its permissible inputs.
+      It does not change the domain restrictions
+      of the original rational function.
+    </p>
+
+    <p>
+      Therefore, identify the restrictions
+      before simplifying.
+    </p>
+
+  </aside>
+
+
+ <subsection boxed>
+
+  <title>Finding the Domain of Rational Functions</title>
+
+  <setup>
+
+    <selectFromSequence name="domainA"
+      from="2" to="6"/>
+
+    <selectFromSequence name="domainB"
+      from="1" to="5"/>
+
+    <selectFromSequence name="domainR"
+      from="2" to="6"/>
+
+    <selectFromSequence name="domainS"
+      from="2" to="6"/>
+
+    <number name="domainQuadB">
+      $domainR-$domainS
+    </number>
+
+    <number name="domainQuadC">
+      -$domainR*$domainS
+    </number>
+
+    <math name="domainDenominator"
+      simplify="numbersPreserveOrder">
+      x^2+$domainQuadB x+$domainQuadC
+    </math>
+
+  </setup>
+
+  <p>
+    Determine the domain of each rational function
+    by identifying the values that make the
+    original denominator zero.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+<problem boxed>
+      <title><m>
+        f(x)=\frac{x-$domainA}{x+$domainB}
+      </m></title>
+
+
+      <answer name="answer_028">
+
+        <label>Excluded <m>x</m>-value:</label>
+
+        -$domainB
+
+      </answer>
+
+      <p>
+        <answer name="answer_029">
+
+          <label>Domain of <m>f</m>:</label>
+
+          <description>
+            Express your answer in interval notation.
+            <p>
+  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+          </description>
+
+            (-infinity,-$domainB) union (-$domainB,infinity)
+          
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer_030">
+
+          <label><m>f($domainA)=</m></label>
+
+          0
+
+        </answer>
+      </p>
+</problem>
+    </stack>
+
+
+    <stack>
+<problem boxed>
+      <title><m>
+        g(x)=\frac{x+$domainR}{$domainDenominator}
+      </m></title>
+  
+<p>
+      <answer name="answer_004" symbolicEquality>
+
+        <label>Factored denominator:</label>
+
+        (x+$domainR)(x-$domainS)
+
+      </answer></p>
+
+      <p>
+        <answer name="answer_005" unorderedCompare>
+
+          <label>Excluded <m>x</m>-values:</label>
+
+          <description>
+            Enter all excluded <m>x</m>-values
+            separated by commas.
+          </description>
+
+          -$domainR,$domainS
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer_031">
+
+          <label>Domain of <m>g</m>:</label>
+
+          <description>
+            Express your answer in interval notation.
+            <p>
+  To enter mathematical symbols, use the following:
+</p>
+
+<ul>
+  <li>Infinity (<m>\infty</m>): type <c>infinity</c>.</li>
+  <li>Union (<m>\cup</m>): type <c>\union</c>.</li>
+  <li>Not equal to (<m>\neq</m>): type <c>\neq</c>.</li>
+</ul>
+          </description>
+
+            (-infinity,-$domainR) union
+            (-$domainR,$domainS) union
+            ($domainS,infinity) 
+          
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer_006" symbolicEquality>
+
+          <label>Simplified expression:</label>
+
+          1/(x-$domainS)
+
+        </answer>
+      </p>
+</problem>
+    </stack>
+
+  </sideBySide>
+
+</subsection>
+</section>
+
+  <section>
+
+  <title>Understanding Arrow Notation</title>
+
+ <p>
+  The domain of a function tells us which inputs
+  are permissible. Arrow notation describes how
+  these inputs approach a particular value or
+  increase or decrease without bound.
+</p>
+
+<p>
+  Consider the rational function
+  <m>f(x)=\frac{1}{x}</m>
+  with domain
+</p>
+
+<me>
+  (-\infty,0)\cup(0,\infty)
+</me>
+
+<p>
+  The excluded value divides the domain into
+  two intervals. We can investigate the input
+  behavior at both ends of each interval.
+</p>
+
+<tabular
+  hAlign="center"
+  topBorder="minor"
+  bottomBorder="minor"
+  startBorder="minor"
+  endBorder="minor">
+
+  <row header bottomBorder="medium">
+
+    <cell endBorder="minor">
+      Domain Interval
+    </cell>
+
+    <cell endBorder="minor">
+      Arrow Notation
+    </cell>
+
+    <cell>
+      Meaning
+    </cell>
+
+  </row>
+
+  <row bottomBorder="minor">
+
+    <cell endBorder="minor">
+      <m>(-\infty,0)</m>
+    </cell>
+
+    <cell endBorder="minor">
+      <m>x\to-\infty</m>
+    </cell>
+
+    <cell>
+      Inputs decrease without bound.
+    </cell>
+
+  </row>
+
+  <row bottomBorder="minor">
+
+    <cell endBorder="minor">
+      <m>(-\infty,0)</m>
+    </cell>
+
+    <cell endBorder="minor">
+      <m>x\to0^-</m>
+    </cell>
+
+    <cell>
+      Inputs approach zero from the left.
+    </cell>
+
+  </row>
+
+  <row bottomBorder="minor">
+
+    <cell endBorder="minor">
+      <m>(0,\infty)</m>
+    </cell>
+
+    <cell endBorder="minor">
+      <m>x\to0^+</m>
+    </cell>
+
+    <cell>
+      Inputs approach zero from the right.
+    </cell>
+
+  </row>
+
+  <row>
+
+    <cell endBorder="minor">
+      <m>(0,\infty)</m>
+    </cell>
+
+    <cell endBorder="minor">
+      <m>x\to\infty</m>
+    </cell>
+
+    <cell>
+      Inputs increase without bound.
+    </cell>
+
+  </row>
+
+</tabular>
+
+<p>
+  Approaching an excluded input does not mean
+  that the input must eventually equal that value.
+</p>
+  <problem boxed>
+
+    <title>Approaching Zero from Both Sides</title>
+
+    <p>Consider the parent reciprocal function:  <m>f(x)=\frac{1}{x}</m>.</p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-5" xMax="5"
+          yMin="-6" yMax="6"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            Graph of the reciprocal function one
+            divided by x, with one branch in quadrant
+            one and another in quadrant three.
+          </shortDescription>
+
+          <function domain="(-infinity,0)"
+            styleNumber="1">
+            1/x
+          </function>
+
+          <function domain="(0,infinity)"
+            styleNumber="1">
+            1/x
+          </function>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          Examine the function values as x approaches
+          zero from the left and from the right.
+        </p>
+
+        <tabular
+          hAlign="center"
+          topBorder="minor"
+          bottomBorder="minor"
+          startBorder="minor"
+          endBorder="minor">
+
+          <row header bottomBorder="medium">
+
+            <cell endBorder="minor"><m>x</m></cell>
+
+            <cell endBorder="minor"><m>f(x)</m></cell>
+
+            <cell endBorder="minor"><m>x</m></cell>
+
+            <cell><m>f(x)</m></cell>
+
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="minor">-1</cell>
+            <cell endBorder="minor">-1</cell>
+            <cell endBorder="minor">1</cell>
+            <cell>1</cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="minor">-0.1</cell>
+            <cell endBorder="minor">-10</cell>
+            <cell endBorder="minor">0.1</cell>
+            <cell>10</cell>
+          </row>
+
+          <row bottomBorder="minor">
+            <cell endBorder="minor">-0.01</cell>
+            <cell endBorder="minor">-100</cell>
+            <cell endBorder="minor">0.01</cell>
+            <cell>100</cell>
+          </row>
+
+          <row>
+            <cell endBorder="minor">-0.001</cell>
+            <cell endBorder="minor">-1000</cell>
+            <cell endBorder="minor">0.001</cell>
+            <cell>1000</cell>
+          </row>
+
+        </tabular>
+
+        <p>
+          Complete the statements using arrow notation.
+        </p>
+
+        <p>
+          <m>x\to 0^-</m>, then
+
+          <answer name="answer_032">
+            <label><m>f(x)\to</m></label>
+            -infinity
+          </answer>
+        </p>
+
+        <p>
+          <m>x\to 0^+</m>, then
+
+          <answer name="answer_033">
+            <label><m>f(x)\to</m></label>
+            infinity
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>Approaching Positive and Negative Infinity</title>
+
+    <p>
+      Now consider the same function  <m>f(x)=\frac{1}{x}</m> when the
+      magnitude of the denominator becomes
+      increasingly large.
+    </p>
+
+   
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+        <cell endBorder="minor"><m>x</m></cell>
+        <cell endBorder="minor"><m>f(x)</m></cell>
+        <cell endBorder="minor"><m>x</m></cell>
+        <cell><m>f(x)</m></cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">-10</cell>
+        <cell endBorder="minor">-0.1</cell>
+        <cell endBorder="minor">10</cell>
+        <cell>0.1</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">-100</cell>
+        <cell endBorder="minor">-0.01</cell>
+        <cell endBorder="minor">100</cell>
+        <cell>0.01</cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor">-1000</cell>
+        <cell endBorder="minor">-0.001</cell>
+        <cell endBorder="minor">1000</cell>
+        <cell>0.001</cell>
+      </row>
+
+    </tabular>
+
+    <p>
+      As <m>x\to-\infty</m>,
+
+      <answer name="answer_034">
+        <label><m>f(x)\to</m></label>
+        0
+      </answer>
+
+      <answer name="answer_035">
+        <choiceInput inline>
+          <label>from</label>
+          <choice>above</choice>
+          <choice credit="1">below</choice>
+        </choiceInput>
+      </answer>
+
+      the <m>x</m>-axis.
+    </p>
+
+    <p>
+      As <m>x\to\infty</m>,
+
+      <answer name="answer_036">
+        <label><m>f(x)\to</m></label>
+        0
+      </answer>
+
+      <answer name="answer_037">
+        <choiceInput inline>
+          <label> from</label>
+          <choice credit="1">above</choice>
+          <choice>below</choice>
+        </choiceInput>
+      </answer>
+
+      the <m>x</m>-axis.
+    </p>
+
+   
+
+  </problem>
+
+  <aside>
+
+    <title>Connecting Arrow Notation and Asymptotes</title>
+
+    <p>
+      For the reciprocal function,
+      <m>f(x)=\frac{1}{x}</m>, its behavior can
+      be summarized using arrow notation.
+    </p>
+
+    <md>
+      <mrow>x\to0^- &amp;\implies f(x)\to-\infty</mrow>
+      <mrow>x\to0^+ &amp;\implies f(x)\to\infty</mrow>
+      <mrow>x\to-\infty &amp;\implies f(x)\to0</mrow>
+      <mrow>x\to\infty &amp;\implies f(x)\to0</mrow>
+    </md>
+
+    <p>
+      The line <m>x=0</m> is a vertical asymptote.
+    </p>
+
+    <p>
+      The line <m>y=0</m> is a horizontal asymptote.
+    </p>
+
+    <p>
+      Infinity describes unbounded behavior.
+      It is not a numerical function value.
+    </p>
+    <p>
+    An asymptote is a line that a graph approaches
+    during certain types of function behavior.
+    Asymptotes help us describe how a function
+    behaves near particular inputs or as its
+    inputs increase or decrease without bound.
+  </p>
+    <p>
+    As the inputs approach zero, the function values
+    grow without bound in magnitude.
+    The graph approaches the vertical line
+    <m>x=0</m>.
+  </p>
+
+  <p>
+    A vertical line <m>x=a</m> is called a
+    vertical asymptote if the function values
+    approach positive or negative infinity
+    as <m>x</m> approaches a from at least one side.
+  </p>
+     <p>
+    As the magnitude of the inputs increases,
+    the function values approach zero.
+    The graph approaches the horizontal line
+    <m>y=0</m>.
+  </p>
+
+  <p>
+    A horizontal line <m>y=b</m> is called a
+    horizontal asymptote if the function values
+    approach b as <m>x</m> approaches positive infinity
+    or negative infinity.
+  </p>
+
+  <p>
+    Vertical asymptotes describe behavior near
+    particular inputs, while horizontal asymptotes
+    describe the end behavior of a function.
+  </p>
+
+  <p>
+    Remember that infinity describes unbounded
+    behavior; it is not a numerical function value.
+    Also, a horizontal asymptote is not a boundary
+    that a graph is forbidden to cross.
+  </p>
+
+  </aside>
+<problem boxed>
+
+  <title>Interpreting the Direction of Approach</title>
+
+  <setup>
+
+    <selectFromSequence name="arrowA"
+      from="2" to="6"/>
+
+    <number name="arrowL1">$arrowA-1</number>
+    <number name="arrowL2">$arrowA-0.1</number>
+    <number name="arrowL3">$arrowA-0.01</number>
+    <number name="arrowL4">$arrowA-0.001</number>
+
+    <number name="arrowR1">$arrowA+1</number>
+    <number name="arrowR2">$arrowA+0.1</number>
+    <number name="arrowR3">$arrowA+0.01</number>
+    <number name="arrowR4">$arrowA+0.001</number>
+
+  </setup>
+
+  <p>
+    Consider the domain of a rational function:
+  </p>
+
+  <me>
+    (-\infty,$arrowA)\cup($arrowA,\infty)
+  </me>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <me>
+        $arrowL1,\quad
+        $arrowL2,\quad
+        $arrowL3,\quad
+        $arrowL4,\quad\ldots
+      </me>
+
+      <answer name="answer_038">
+
+        <label>
+          What value are these inputs approaching?
+        </label>
+
+        $arrowA
+
+      </answer>
+
+      <p>
+        <answer name="answer_039">
+
+          <choiceInput inline>
+
+            <label>They approach this value from</label>
+
+            <choice credit="1">the left</choice>
+
+            <choice>the right</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+      <me>x\to{$arrowA}^-</me>
+
+    </stack>
+
+    <stack>
+
+      <me>
+        $arrowR1,\quad
+        $arrowR2,\quad
+        $arrowR3,\quad
+        $arrowR4,\quad\ldots
+      </me>
+
+      <answer name="answer_040">
+
+        <label>
+          What value are these inputs approaching?
+        </label>
+
+        $arrowA
+
+      </answer>
+
+      <p>
+        <answer name="answer_041">
+
+          <choiceInput inline>
+
+            <label>They approach this value from</label>
+
+            <choice>the left</choice>
+
+            <choice credit="1">the right</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+      <me>x\to{$arrowA}^+</me>
+
+    </stack>
+
+  </sideBySide>
+
+
+</problem>
+</section>
+
+
+<section>
+
+  <title>Domain and Vertical Asymptotes</title>
+
+  <problem boxed><title>Consider the rational function.</title>
+
+    <setup>
+
+      <selectFromSequence name="ratLeft"
+        from="-5" to="-2"/>
+
+      <selectFromSequence name="ratRight"
+        from="2" to="5"/>
+
+      <selectFromSequence name="ratNumerator"
+        from="2" to="6"/>
+
+      <number name="ratDenB">
+        -($ratLeft+$ratRight)
+      </number>
+
+      <number name="ratDenC">
+        $ratLeft*$ratRight
+      </number>
+
+      <math name="ratDenominator"
+        simplify="numbersPreserveOrder">
+        x^2+$ratDenB x+$ratDenC
+      </math>
+
+      <math name="ratFactoredDenominator"
+        simplify="numbersPreserveOrder">
+        (x-$ratLeft)(x-$ratRight)
+      </math>
+
+    </setup>
+
+    <me>
+      f(x)=\frac{$ratNumerator}{$ratDenominator}
+    </me>
+
+    <p>
+      Factor the denominator to identify the
+      values that make it equal to zero.
+    </p>
+
+    <answer name="answer_007" symbolicEquality>
+
+      <label>Factored denominator:</label>
+
+      $ratFactoredDenominator
+
+    </answer>
+
+    <p>
+      <answer name="answer_008" unorderedCompare>
+
+        <label>Excluded x-values:</label>
+
+        <description>
+          Enter the x-values separated by commas.
+        </description>
+
+        $ratLeft,$ratRight
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_042">
+
+        <label>Domain:</label>
+
+        <description>
+          Use interval notation and the union symbol.
+        </description>
+
+        <interval>
+          (-infinity,$ratLeft)
+          union ($ratLeft,$ratRight)
+          union ($ratRight,infinity)
+        </interval>
+
+      </answer>
+    </p>
+
+   <p>
+    <answer name="ratVAAnswer" unorderedCompare>
+
+      <label>Vertical asymptotes:</label>
+
+      <description>
+        Enter the equations of the vertical asymptotes,
+        separated by commas. Example: x=-2,x=3.
+      </description>
+
+      x=$ratLeft,x=$ratRight
+
+    </answer></p>
+
+    <p>
+      Examine the signs of the factors immediately
+      before and after each excluded value.
+    </p>
+
+    <me>
+      f(x)=
+      \frac{$ratNumerator}{$ratFactoredDenominator}
+    </me>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">
+          Input Behavior
+        </cell>
+
+        <cell>
+          Output Behavior
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x\to $ratLeft^-</m>
+        </cell>
+
+        <cell>
+          <answer name="answer_043">
+            <label><m>f(x)\to</m></label>
+            infinity
+          </answer>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x\to $ratLeft^+</m>
+        </cell>
+
+        <cell>
+          <answer name="answer_044">
+            <label><m>f(x)\to</m></label>
+            -infinity
+          </answer>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x\to $ratRight^-</m>
+        </cell>
+
+        <cell>
+          <answer name="answer_045">
+            <label><m>f(x)\to</m></label>
+            -infinity
+          </answer>
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          <m>x\to $ratRight^+</m>
+        </cell>
+
+        <cell>
+          <answer name="answer_046">
+            <label><m>f(x)\to</m></label>
+            infinity
+          </answer>
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <conditionalContent
+      condition="$ratVAAnswer.creditAchieved = 1">
+
+      <graph
+        size="medium"
+        xMin="-8" xMax="8"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A rational function with vertical
+          asymptotes at x equals $ratLeft and
+          x equals $ratRight. The two outer
+          branches lie above the x-axis, while
+          the middle branch lies below it.
+        </shortDescription>
+
+        <function domain="(-infinity,$ratLeft)"
+          styleNumber="1">
+          $ratNumerator/
+          ((x-$ratLeft)(x-$ratRight))
+        </function>
+
+        <function domain="($ratLeft,$ratRight)"
+          styleNumber="1">
+          $ratNumerator/
+          ((x-$ratLeft)(x-$ratRight))
+        </function>
+
+        <function domain="($ratRight,infinity)"
+          styleNumber="1">
+          $ratNumerator/
+          ((x-$ratLeft)(x-$ratRight))
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="2"
+          draggable="false">
+          x=$ratLeft
+        </line>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="2"
+          draggable="false">
+          x=$ratRight
+        </line>
+
+      </graph>
+
+      <p>
+        Compare your predicted behavior with the graph.
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Vertical Asymptotes</title>
+
+    <p>
+      A vertical line <m>x=a</m> is a vertical
+      asymptote if the function approaches positive
+      or negative infinity from at least one side
+      of a.
+    </p>
+
+    <p>
+      For rational functions, a vertical asymptote
+      occurs where a denominator factor remains
+      after all common factors are canceled.
+    </p>
+
+    <p>
+      The domain identifies where the function
+      is undefined. Further algebraic analysis
+      determines what happens near those values.
+    </p>
+
+  </aside>
+
+
+  <problem boxed>
+
+    <title>Can a Denominator Have No Real Zeros?</title>
+
+    <setup>
+
+      <selectFromSequence name="noRestrictionA"
+        from="2" to="7"/>
+
+    </setup>
+
+    <p>Consider the rational function.</p>
+
+    <me>
+      f(x)=\frac{x-1}{x^2+$noRestrictionA}
+    </me>
+
+    <p>
+      <answer name="answer_047">
+        <label>Number of real zeros of the denominator:</label>
+        0
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_048">
+        <label>Domain:</label>
+        <description>
+          Use interval notation.
+        </description>
+        <interval>
+          (-infinity,infinity)
+        </interval>
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_049">
+        <label>Number of vertical asymptotes:</label>
+        0
+      </answer>
+    </p>
+
+
+  </problem>
+
+</section>
+
+
+<section>
+
+  <title>Distinguishing Holes and Vertical Asymptotes</title>
+
+  <problem boxed><title>Consider the rational function.</title>
+
+    <setup>
+
+      <selectFromSequence name="holeH"
+        from="-4" to="-2"/>
+
+      <selectFromSequence name="holeV"
+        from="2" to="4"/>
+
+      <selectFromSequence name="holeZ"
+        from="0" to="1"/>
+
+      <number name="holeNumB">
+        -($holeH+$holeZ)
+      </number>
+
+      <number name="holeNumC">
+        $holeH*$holeZ
+      </number>
+
+      <number name="holeDenB">
+        -($holeH+$holeV)
+      </number>
+
+      <number name="holeDenC">
+        $holeH*$holeV
+      </number>
+
+      <math name="holeNumerator"
+        simplify="numbersPreserveOrder">
+        x^2+$holeNumB x+$holeNumC
+      </math>
+
+      <math name="holeDenominator"
+        simplify="numbersPreserveOrder">
+        x^2+$holeDenB x+$holeDenC
+      </math>
+
+      <math name="holeFactoredNumerator"
+        simplify="numbersPreserveOrder">
+        (x-$holeH)(x-$holeZ)
+      </math>
+
+      <math name="holeFactoredDenominator"
+        simplify="numbersPreserveOrder">
+        (x-$holeH)(x-$holeV)
+      </math>
+
+      <math name="holeReduced"
+        simplify="numbersPreserveOrder">
+        (x-$holeZ)/(x-$holeV)
+      </math>
+
+      <math name="holeY" simplify>
+        ($holeH-$holeZ)/($holeH-$holeV)
+      </math>
+
+    </setup>
+
+    <me>
+      f(x)=\frac{$holeNumerator}{$holeDenominator}
+    </me>
+
+    <p>
+      Factor the numerator and denominator.
+    </p>
+
+    <p>
+      <answer name="answer_009" symbolicEquality>
+        <label>Factored numerator:</label>
+        $holeFactoredNumerator
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_010" symbolicEquality>
+        <label>Factored denominator:</label>
+        $holeFactoredDenominator
+      </answer>
+    </p>
+
+    <p>
+      Determine the restrictions on the original
+      function before simplifying.
+    </p>
+
+    <p>
+      <answer name="answer_011" unorderedCompare>
+
+        <label>Excluded <m>x</m>-values:</label>
+
+        <description>
+          Enter the x-values separated by commas.
+        </description>
+
+        $holeH,$holeV
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="holeDomainAnswer">
+
+        <label>Domain of the original function:</label>
+
+        <description>
+          Express your answer in interval notation.
+          Use the union symbol where necessary.
+        </description>
+
+        <interval>
+          (-infinity,$holeH)
+          union ($holeH,$holeV)
+          union ($holeV,infinity)
+        </interval>
+
+      </answer>
+    </p>
+
+    <p>
+      Cancel the common factor and write the
+      simplified rational expression.
+    </p>
+
+    <answer name="answer_012" symbolicEquality>
+
+      <label>Simplified expression:</label>
+
+      $holeReduced
+
+    </answer>
+
+    <p>
+      <answer name="answer_013" type="text">
+
+        <label><m>f($holeH)=</m></label>
+
+        <description>
+          Evaluate the original function.
+          Enter a number or undefined.
+        </description>
+
+        undefined
+
+      </answer>
+    </p>
+
+    <p>
+      Although the original function is undefined
+      at <m>x=$holeH</m>, evaluate the simplified
+      expression at this value to determine what
+      output the function approaches.
+    </p>
+
+    <answer name="answer_050">
+
+      <label>Value of the simplified expression:</label>
+
+      $holeY
+
+    </answer>
+
+    <p>
+      <m>x\to $holeH</m>, then
+
+      <answer name="answer_051">
+        <label><m>f(x)\to</m></label>
+        $holeY
+      </answer>.
+    </p>
+
+    <p>
+      <answer name="holeCoordinateAnswer">
+
+        <label>Coordinates of the hole:</label>
+
+        <description>
+          Enter the hole as an ordered pair (x,y).
+        </description>
+
+        ($holeH,$holeY)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="holeVAAnswer">
+
+        <label>Equation of the vertical asymptote:</label>
+
+        x=$holeV
+
+      </answer>
+    </p>
+
+    <p>
+      As <m>x\to $holeV^-</m>,
+
+      <answer name="answer_052">
+        <label><m>f(x)\to</m></label>
+        -infinity
+      </answer>.
+    </p>
+
+    <p>
+      As <m>x\to $holeV^+</m>,
+
+      <answer name="answer_053">
+        <label><m>f(x)\to</m></label>
+        infinity
+      </answer>.
+    </p>
+
+    <conditionalContent
+      condition="$holeDomainAnswer.creditAchieved = 1
+      and $holeCoordinateAnswer.creditAchieved = 1
+      and $holeVAAnswer.creditAchieved = 1">
+
+      <graph
+        size="medium"
+        xMin="-8" xMax="8"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A rational function with a removable
+          discontinuity at ($holeH,$holeY)
+          and a vertical asymptote at x equals
+          $holeV. An open circle identifies
+          the missing point.
+        </shortDescription>
+
+        <function
+          domain="(-infinity,$holeH)"
+          styleNumber="1">
+          $holeReduced
+        </function>
+
+        <function
+          domain="($holeH,$holeV)"
+          styleNumber="1">
+          $holeReduced
+        </function>
+
+        <function
+          domain="($holeV,infinity)"
+          styleNumber="1">
+          $holeReduced
+        </function>
+
+        <point
+          coords="($holeH,$holeY)"
+          fixed
+          markerFilled="false"
+          markerStyle="circle"
+          markerSize="4"
+          styleNumber="1"/>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="2"
+          draggable="false">
+          x=$holeV
+        </line>
+
+      </graph>
+
+      <p>
+        Compare the graph with your algebraic
+        predictions.
+      </p>
+
+    </conditionalContent>
+
+
+  </problem>
+
+  <aside>
+
+    <title>Connecting Algebraic Structures</title>
+
+    <p>
+      Factoring identifies the restrictions on
+      the domain of the original rational function.
+    </p>
+
+    <p>
+      If a denominator factor cancels completely,
+      the corresponding excluded value produces
+      a hole, provided no denominator factor
+      remains zero at that value.
+    </p>
+
+    <p>
+      If a denominator factor remains after
+      simplification, its real zero produces
+      a vertical asymptote.
+    </p>
+
+    <p>
+      A hole is represented by an ordered pair.
+      A vertical asymptote is represented by
+      the equation of a vertical line.
+    </p>
+
+  </aside>
+
+</section>
+
+
+<section boxed>
+
+  <title>Horizontal Asymptotes</title>
+
+  <problem boxed><title>Understanding Horizontal Asymptotes Through Division.</title>
+
+    <setup>
+
+      <selectFromSequence name="haA"
+  from="-5" to="5" exclude="-1 0 1"/>
+
+      <selectFromSequence name="haH"
+        from="1" to="3"/>
+
+      <selectFromSequence name="haR"
+  from="-6" to="6" exclude="-1 0 1"/>
+
+      <number name="haB">
+        $haR-$haA*$haH
+      </number>
+
+      <math name="haNumerator"
+        simplify="numbersPreserveOrder">
+        $haA x+$haB
+      </math>
+
+      <math name="haDenominator"
+        simplify="numbersPreserveOrder">
+        x-$haH
+      </math>
+
+      <math name="haRewritten">
+        $haA+$haR/(x-$haH)
+      </math>
+
+      <number name="haLeftOne">
+        $haH-10
+      </number>
+
+      <number name="haLeftTwo">
+        $haH-100
+      </number>
+
+      <number name="haLeftThree">
+        $haH-1000
+      </number>
+
+      <number name="haRightOne">
+        $haH+10
+      </number>
+
+      <number name="haRightTwo">
+        $haH+100
+      </number>
+
+      <number name="haRightThree">
+        $haH+1000
+      </number>
+
+      <number name="haOutputLeftOne"
+        displayDigits="6">
+        $haA-$haR/10
+      </number>
+
+      <number name="haOutputLeftTwo"
+        displayDigits="6">
+        $haA-$haR/100
+      </number>
+
+      <number name="haOutputLeftThree"
+        displayDigits="6">
+        $haA-$haR/1000
+      </number>
+
+      <number name="haOutputRightOne"
+        displayDigits="6">
+        $haA+$haR/10
+      </number>
+
+      <number name="haOutputRightTwo"
+        displayDigits="6">
+        $haA+$haR/100
+      </number>
+
+      <number name="haOutputRightThree"
+        displayDigits="6">
+        $haA+$haR/1000
+      </number>
+
+    </setup>
+<p>Consider the rational function: <m>
+      f(x)=\frac{$haNumerator}{$haDenominator}
+    </m></p>
+    
+
+    <p>
+      Recall the polynomial division relationship.
+    </p>
+
+    <me>
+      \frac{P(x)}{D(x)}
+      =Q(x)+\frac{R(x)}{D(x)}
+    </me>
+
+    <p>
+      Use polynomial long division to identify
+      the quotient and remainder.
+    </p>
+
+    <p>
+      <answer name="answer_054">
+        <label>Quotient:</label>
+        $haA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_055">
+        <label>Remainder:</label>
+        $haR
+      </answer>
+    </p>
+
+    <p>
+      Rewrite the rational function using the
+      quotient and remainder.
+    </p>
+
+    <answer name="haRewriteAnswer" symbolicEquality>
+
+      <label><m>f(x)=</m></label>
+
+      $haRewritten
+
+    </answer>
+
+    <conditionalContent
+      condition="$haRewriteAnswer.creditAchieved = 1">
+
+      <me>
+        f(x)=
+        \underbrace{$haA}_{\text{constant quotient}}
+        +
+        \underbrace{\frac{$haR}{$haDenominator}}
+        _{\text{remainder term}}
+      </me>
+
+      <p>
+        Examine what happens to the remainder term
+        as the magnitude of x increases.
+      </p>
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <title>As x Approaches Negative Infinity</title>
+
+          <tabular
+            hAlign="center"
+            topBorder="minor"
+            bottomBorder="minor"
+            startBorder="minor"
+            endBorder="minor">
+
+            <row header bottomBorder="medium">
+              <cell endBorder="minor"><m>x</m></cell>
+              <cell><m>f(x)</m></cell>
+            </row>
+
+            <row bottomBorder="minor">
+              <cell endBorder="minor">$haLeftOne</cell>
+              <cell>$haOutputLeftOne</cell>
+            </row>
+
+            <row bottomBorder="minor">
+              <cell endBorder="minor">$haLeftTwo</cell>
+              <cell>$haOutputLeftTwo</cell>
+            </row>
+
+            <row>
+              <cell endBorder="minor">$haLeftThree</cell>
+              <cell>$haOutputLeftThree</cell>
+            </row>
+
+          </tabular>
+
+          <p>
+            As <m>x\to-\infty</m>,
+
+            <answer name="answer_056">
+              <label>
+                <m>\frac{$haR}{$haDenominator}\to</m>
+              </label>
+              0
+            </answer>.
+          </p>
+
+          <p>
+            Therefore,
+
+            <answer name="answer_057">
+              <label><m>f(x)\to</m></label>
+              $haA
+            </answer>.
+          </p>
+
+          <p>
+            <answer name="answer_058">
+              <choiceInput inline>
+                <label>
+                  The graph approaches this value from
+                </label>
+                <choice>above</choice>
+                <choice credit="1">below</choice>
+              </choiceInput>
+            </answer>.
+          </p>
+
+        </stack>
+
+        <stack>
+
+          <title>As x Approaches Positive Infinity</title>
+
+          <tabular
+            hAlign="center"
+            topBorder="minor"
+            bottomBorder="minor"
+            startBorder="minor"
+            endBorder="minor">
+
+            <row header bottomBorder="medium">
+              <cell endBorder="minor"><m>x</m></cell>
+              <cell><m>f(x)</m></cell>
+            </row>
+
+            <row bottomBorder="minor">
+              <cell endBorder="minor">$haRightOne</cell>
+              <cell>$haOutputRightOne</cell>
+            </row>
+
+            <row bottomBorder="minor">
+              <cell endBorder="minor">$haRightTwo</cell>
+              <cell>$haOutputRightTwo</cell>
+            </row>
+
+            <row>
+              <cell endBorder="minor">$haRightThree</cell>
+              <cell>$haOutputRightThree</cell>
+            </row>
+
+          </tabular>
+
+          <p>
+            As <m>x\to\infty</m>,
+
+            <answer name="answer_059">
+              <label>
+                <m>\frac{$haR}{$haDenominator}\to</m>
+              </label>
+              0
+            </answer>.
+          </p>
+
+          <p>
+            Therefore,
+
+            <answer name="answer_060">
+              <label><m>f(x)\to</m></label>
+              $haA
+            </answer>.
+          </p>
+
+          <p>
+            <answer name="answer_061">
+              <choiceInput inline>
+                <label>
+                  The graph approaches this value from
+                </label>
+                <choice credit="1">above</choice>
+                <choice>below</choice>
+              </choiceInput>
+            </answer>.
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+      <p>
+        <answer name="haEquationAnswer">
+
+          <label>Equation of the horizontal asymptote:</label>
+
+          y=$haA
+
+        </answer>
+      </p>
+
+      <conditionalContent
+        condition="$haEquationAnswer.creditAchieved = 1">
+
+        <graph
+          size="medium"
+          xMin="-10" xMax="10"
+          yMin="-8" yMax="12"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A rational function with horizontal
+            asymptote y equals $haA and vertical
+            asymptote x equals $haH.
+            The left branch approaches the horizontal
+            asymptote from below, while the right
+            branch approaches it from above.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,$haH)"
+            styleNumber="1">
+            $haRewritten
+          </function>
+
+          <function
+            domain="($haH,infinity)"
+            styleNumber="1">
+            $haRewritten
+          </function>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="2"
+            draggable="false">
+            y=$haA
+          </line>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="2"
+            draggable="false">
+            x=$haH
+          </line>
+
+        </graph>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Horizontal Asymptotes</title>
+
+    <p>
+      The horizontal line <m>y=b</m> is a horizontal
+      asymptote if the function values approach b
+      as x approaches positive or negative infinity.
+    </p>
+
+    <p>
+      In polynomial division, the remainder term
+      approaches zero as the magnitude of x
+      increases.
+    </p>
+
+    <p>
+      Therefore, a constant quotient determines
+      the horizontal asymptote.
+    </p>
+
+    <p>
+      A horizontal asymptote describes end behavior.
+      A graph may cross its horizontal asymptote.
+    </p>
+
+  </aside>
+
+</section>
+
+  <problem boxed>
+ <title>Comparing the Degrees of the Numerator and Denominator</title>
+    <setup>
+
+      <selectFromSequence name="degreeA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="degreeH"
+        from="1" to="3"/>
+
+      <selectFromSequence name="degreeR"
+        from="2" to="6"/>
+
+      <number name="degreeB">
+        $degreeR-$degreeA*$degreeH
+      </number>
+
+      <number name="degreeC">
+        $degreeA-$degreeH
+      </number>
+
+      <math name="degreeDen"
+        simplify="numbersPreserveOrder">
+        x-$degreeH
+      </math>
+
+      <math name="degreeSameNum"
+        simplify="numbersPreserveOrder">
+        $degreeA x+$degreeB
+      </math>
+
+      <math name="degreeGreaterNum"
+        simplify="numbersPreserveOrder">
+        x^2+$degreeC x+$degreeB
+      </math>
+
+    </setup>
+
+    <p>
+      Use polynomial division and your understanding
+      of end behavior to compare the following
+      rational functions.
+    </p>
+
+    <p>
+      Enter the equation of the horizontal asymptote
+      or DNE if no horizontal asymptote exists.
+    </p>
+
+    <hr/>
+
+    <me>
+      f(x)=\frac{$degreeR}{$degreeDen}
+    </me>
+
+    <p>
+      <answer name="answer_062">
+        <label>Degree of the numerator:</label>
+        0
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_063">
+        <label>Degree of the denominator:</label>
+        1
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_064">
+        <label>Polynomial quotient:</label>
+        0
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_065">
+        <label>Horizontal asymptote:</label>
+        y=0
+      </answer>
+    </p>
+
+    <hr/>
+
+    <me>
+      g(x)=\frac{$degreeSameNum}{$degreeDen}
+    </me>
+
+    <p>
+      <answer name="answer_066">
+        <label>Degree of the numerator:</label>
+        1
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_067">
+        <label>Degree of the denominator:</label>
+        1
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_068">
+        <label>Polynomial quotient:</label>
+        $degreeA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_069">
+        <label>Horizontal asymptote:</label>
+        y=$degreeA
+      </answer>
+    </p>
+
+    <hr/>
+
+    <me>
+      h(x)=\frac{$degreeGreaterNum}{$degreeDen}
+    </me>
+
+    <p>
+      <answer name="answer_070">
+        <label>Degree of the numerator:</label>
+        2
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_071">
+        <label>Degree of the denominator:</label>
+        1
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_014" symbolicEquality>
+        <label>Polynomial quotient:</label>
+        x+$degreeA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_015" type="text">
+        <label>Horizontal asymptote:</label>
+        DNE
+      </answer>
+    </p>
+
+  </problem>
+
+  <aside>
+
+    <title>Generalizing the Horizontal Asymptote Rules</title>
+
+    <p>
+      The relationship between the degrees
+      determines the type of polynomial quotient.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">
+          Comparison of Degrees
+        </cell>
+
+        <cell endBorder="minor">
+          Polynomial Quotient
+        </cell>
+
+        <cell>
+          Horizontal Asymptote
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Numerator degree less than denominator degree
+        </cell>
+
+        <cell endBorder="minor">
+          0
+        </cell>
+
+        <cell>
+          <m>y=0</m>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Numerator degree equals denominator degree
+        </cell>
+
+        <cell endBorder="minor">
+          Ratio of leading coefficients
+        </cell>
+
+        <cell>
+          <m>
+            y=\frac{\text{leading coefficient of numerator}}
+            {\text{leading coefficient of denominator}}
+          </m>
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          Numerator degree greater than denominator degree
+        </cell>
+
+        <cell endBorder="minor">
+          Nonconstant polynomial
+        </cell>
+
+        <cell>
+          DNE
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      These rules are consequences of polynomial
+      division and end behavior. They are not
+      unrelated formulas that must be memorized.
+    </p>
+
+  </aside>
+
+<section boxed>
+
+  <title>Slant Asymptotes</title>
+
+  <p>
+    We discovered that when polynomial division
+    produces a constant quotient, the rational
+    function approaches a horizontal line.
+    What happens when the quotient is a linear function?
+  </p>
+
+  <problem boxed><title>Connecting Horizontal and Slant Asymptotes</title>
+
+    <setup>
+
+      <selectFromSequence name="slantM"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="slantB"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="slantH"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="slantR"
+        from="-5" to="5" exclude="0"/>
+
+      <number name="slantLinearCoeff">
+        $slantB-$slantM*$slantH
+      </number>
+
+      <number name="slantConstant">
+        $slantR-$slantB*$slantH
+      </number>
+
+      <math name="slantNumerator"
+        simplify="numbersPreserveOrder">
+        $slantM x^2+$slantLinearCoeff x+$slantConstant
+      </math>
+
+      <math name="slantDenominator"
+        simplify="numbersPreserveOrder">
+        x-$slantH
+      </math>
+
+      <math name="slantQuotient"
+        simplify="numbersPreserveOrder">
+        $slantM x+$slantB
+      </math>
+
+      <math name="slantRewritten"
+        simplify="numbersPreserveOrder">
+        $slantM x+$slantB+$slantR/(x-$slantH)
+      </math>
+
+      <math name="slantRemainderTerm">
+        $slantR/(x-$slantH)
+      </math>
+
+    </setup>
+
+    <p>Consider the rational function.</p>
+
+    <me>
+      f(x)=\frac{$slantNumerator}{$slantDenominator}
+    </me>
+
+    <p>
+      Use polynomial long division to determine
+      the quotient and remainder.
+    </p>
+
+    <p>
+      <answer name="answer_016" symbolicEquality>
+        <label><m>Q(x)=</m></label>
+        $slantQuotient
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_072">
+        <label><m>R(x)=</m></label>
+        $slantR
+      </answer>
+    </p>
+
+    <p>
+      Rewrite the rational function using the
+      polynomial division relationship.
+    </p>
+
+    <p>
+      <answer name="slantRewriteAnswer"
+        symbolicEquality>
+
+        <label><m>f(x)=</m></label>
+
+        $slantRewritten
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$slantRewriteAnswer.creditAchieved = 1">
+
+      <me>
+        f(x)=
+        \underbrace{($slantQuotient)}
+          _{\text{linear quotient}}
+        +
+        \underbrace{\frac{$slantR}{$slantDenominator}}
+          _{\text{remainder term}}
+      </me>
+
+      <p>
+        Unlike the previous example, the quotient
+        is not a constant. Let us investigate
+        how the rational function behaves
+        relative to its linear quotient.
+      </p>
+
+      <p>
+        Find the difference between the original
+        function and its polynomial quotient.
+      </p>
+
+      <p>
+        <answer name="answer_017" symbolicEquality>
+          <label><m>f(x)-Q(x)=</m></label>
+          $slantRemainderTerm
+        </answer>
+      </p>
+
+      <p>
+        Determine what happens to this difference
+        as the magnitude of x increases.
+      </p>
+
+      <p>
+        As <m>x\to-\infty</m>,
+
+        <answer name="answer_073">
+          <label><m>f(x)-Q(x)\to</m></label>
+          0
+        </answer>.
+      </p>
+
+      <p>
+        As <m>x\to\infty</m>,
+
+        <answer name="answer_074">
+          <label><m>f(x)-Q(x)\to</m></label>
+          0
+        </answer>.
+      </p>
+
+      <p>
+        As the magnitude of x increases,
+        the vertical difference between the
+        rational function and the linear quotient
+
+        <answer name="answer_075">
+          <choiceInput inline>
+            <shortDescription>
+              Behavior of the vertical difference.
+            </shortDescription>
+            <choice credit="1">approaches zero</choice>
+            <choice>increases without bound</choice>
+            <choice>remains a nonzero constant</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        Determine the equation of the line
+        that the rational function approaches.
+      </p>
+
+      <p>
+        <answer name="slantEquationAnswer"
+          symbolicEquality>
+
+          <label>Slant asymptote:</label>
+
+          <description>
+            Enter the equation in the form
+            y = mx + b.
+          </description>
+
+          y=$slantQuotient
+
+        </answer>
+      </p>
+
+      <p>
+        Use the sign of the remainder term
+        to determine the direction of approach.
+      </p>
+
+      <p>
+        As <m>x\to-\infty</m>,
+        the rational function approaches
+        the slant asymptote from
+
+        <answer name="answer_076">
+          <choiceInput inline>
+            <shortDescription>
+              Direction of approach as x approaches
+              negative infinity.
+            </shortDescription>
+            <choice credit="$slantR &lt; 0">above</choice>
+            <choice credit="$slantR > 0">below</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        As <m>x\to\infty</m>,
+        the rational function approaches
+        the slant asymptote from
+
+        <answer name="answer_077">
+          <choiceInput inline>
+            <shortDescription>
+              Direction of approach as x approaches
+              positive infinity.
+            </shortDescription>
+            <choice credit="$slantR > 0">above</choice>
+            <choice credit="$slantR &lt; 0">below</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <conditionalContent
+        condition="$slantEquationAnswer.creditAchieved = 1">
+
+        <graph
+          size="medium"
+          xMin="-10" xMax="10"
+          yMin="-15" yMax="15"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            The graph of a rational function
+            and its slant asymptote.
+            A dashed line represents the
+            linear quotient.
+            The vertical difference between
+            the rational function and the
+            dashed line approaches zero
+            as the magnitude of x increases.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,$slantH)"
+            styleNumber="1">
+            $slantRewritten
+          </function>
+
+          <function
+            domain="($slantH,infinity)"
+            styleNumber="1">
+            $slantRewritten
+          </function>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="2"
+            draggable="false">
+            y=$slantQuotient
+          </line>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="3"
+            draggable="false">
+            x=$slantH
+          </line>
+
+        </graph>
+
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Connecting Polynomial Quotients and Asymptotes</title>
+
+    <p>
+      Recall the polynomial division relationship.
+    </p>
+
+    <me>
+      \frac{P(x)}{D(x)}
+      =Q(x)+\frac{R(x)}{D(x)}
+    </me>
+
+    <p>
+      The remainder term approaches zero
+      as the magnitude of x increases.
+      Therefore, the polynomial quotient
+      determines the end behavior.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">
+          Degree Relationship
+        </cell>
+
+        <cell endBorder="minor">
+          Polynomial Quotient
+        </cell>
+
+        <cell>
+          Asymptotic Behavior
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Numerator degree less than
+          denominator degree
+        </cell>
+
+        <cell endBorder="minor">0</cell>
+
+        <cell><m>y=0</m></cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Equal degrees
+        </cell>
+
+        <cell endBorder="minor">
+          Nonzero constant
+        </cell>
+
+        <cell>
+          Horizontal asymptote
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Numerator degree exactly one
+          greater than denominator degree
+        </cell>
+
+        <cell endBorder="minor">
+          Linear polynomial
+        </cell>
+
+        <cell>
+          Slant asymptote
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          Numerator degree two or more
+          greater than denominator degree
+        </cell>
+
+        <cell endBorder="minor">
+          Higher-degree polynomial
+        </cell>
+
+        <cell>
+          Polynomial asymptotic behavior
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      A slant asymptote, also called an oblique
+      asymptote, is a nonhorizontal line
+      <m>y=mx+b</m> such that the vertical
+      difference between the function and
+      the line approaches zero as
+      <m>x\to\infty</m> or
+      <m>x\to-\infty</m>.
+    </p>
+
+    <p>
+      Both horizontal and slant asymptotes
+      are consequences of the same
+      polynomial division relationship.
+    </p>
+
+  </aside>
+
+</section>
+<section>
+
+  <title>Final Check</title>
+
+  <problem boxed><title>Analyzing a Rational Function</title>
+
+    <setup>
+
+      <selectFromSequence name="finalRatA"
+        from="2" to="4"/>
+
+      <selectFromSequence name="finalRatH"
+        from="-4" to="-2"/>
+
+      <selectFromSequence name="finalRatV"
+        from="2" to="5"/>
+
+      <number name="finalRatNumB">
+        $finalRatA*$finalRatH
+      </number>
+
+      <number name="finalRatDenB">
+        -($finalRatH+$finalRatV)
+      </number>
+
+      <number name="finalRatDenC">
+        $finalRatH*$finalRatV
+      </number>
+
+      <math name="finalRatNumerator"
+        simplify="numbersPreserveOrder">
+        -$finalRatA x^2+$finalRatNumB x
+      </math>
+
+      <math name="finalRatDenominator"
+        simplify="numbersPreserveOrder">
+        x^2+$finalRatDenB x+$finalRatDenC
+      </math>
+
+      <math name="finalRatHoleY" simplify>
+        (-$finalRatA*$finalRatH)/
+        ($finalRatH-$finalRatV)
+      </math>
+
+    </setup>
+
+    <me>
+      f(x)=
+      \frac{$finalRatNumerator}{$finalRatDenominator}
+    </me>
+
+    <p>
+      <answer name="answer_078">
+
+        <label>Domain:</label>
+
+        <description>
+          Express the domain using interval notation.
+        </description>
+          (-infinity,$finalRatH)
+          union ($finalRatH,$finalRatV)
+          union ($finalRatV,infinity)
+        
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_079">
+        <label>Vertical asymptote:</label>
+        <description>
+          Enter the equation of the vertical asymptote.
+        </description>
+        x=$finalRatV
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_080">
+        <label>Horizontal asymptote:</label>
+        <description>
+          Enter the equation of the horizontal asymptote.
+        </description>
+        y=-$finalRatA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer_081">
+        <label>Coordinates of the hole:</label>
+        <description>
+          Enter the coordinates as an ordered pair (x,y).
+        </description>
+        ($finalRatH,$finalRatHoleY)
+      </answer>
+    </p>
+
+    <p>
+      Complete the following statements using
+      arrow notation.
+    </p>
+
+    <p>
+      As <m>x\to $finalRatV^-</m>,
+
+      <answer name="answer_082">
+        <label><m>f(x)\to</m></label>
+        infinity
+      </answer>.
+    </p>
+
+    <p>
+      As <m>x\to $finalRatV^+</m>,
+
+      <answer name="answer_083">
+        <label><m>f(x)\to</m></label>
+        -infinity
+      </answer>.
+    </p>
+
+    <p>
+      As <m>x\to-\infty</m>,
+
+      <answer name="answer_084">
+        <label><m>f(x)\to</m></label>
+        -$finalRatA
+      </answer>.
+    </p>
+
+    <p>
+      As <m>x\to\infty</m>,
+
+      <answer name="answer_085">
+        <label><m>f(x)\to</m></label>
+        -$finalRatA
+      </answer>.
+    </p>
+<p>
+  As <m>x\to-\infty</m>, the graph approaches
+  the horizontal asymptote from
+
+  <answer name="answer_086">
+    <choiceInput inline>
+      <shortDescription>
+        Direction of approach to the horizontal
+        asymptote as x approaches negative infinity.
+      </shortDescription>
+      <choice credit="1">above</choice>
+      <choice>below</choice>
+    </choiceInput>
+  </answer>.
+</p>
+
+<p>
+  As <m>x\to\infty</m>, the graph approaches
+  the horizontal asymptote from
+
+  <answer name="answer_087">
+    <choiceInput inline>
+      <shortDescription>
+        Direction of approach to the horizontal
+        asymptote as x approaches positive infinity.
+      </shortDescription>
+      <choice>above</choice>
+      <choice credit="1">below</choice>
+    </choiceInput>
+  </answer>.
+</p>
+    </problem>
+</section>
+  </document>
