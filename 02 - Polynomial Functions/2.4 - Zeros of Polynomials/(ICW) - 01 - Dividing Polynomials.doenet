@@ -1,0 +1,1519 @@
+<!-- The star for the polynomial long division idea was adapted from Lily Webster work https://doenet.org/activityViewer/jKzrzbyUsoFhkkkRvJpi26 -->
+
+
+<stylePalette palette="okabeIto" />
+<document>  
+  <title>Dividing Polynomials</title>
+  <section boxed>
+    <title>Learning Target</title>
+    <p>I can divide polynomials and express the result in terms of the quotient and remainder.</p>
+  </section>
+<setup>
+  <m name="prefill1"> \begin{bmatrix} \Large{\star}  \end{bmatrix} </m>
+  <m name="prefill2"> \begin{bmatrix} \Large{\star} & \Large{\star}  \end{bmatrix} </m>
+  
+  <selectFromSequence name="constants" numToSelect="16" from="-3" to="6" exclude="0" withReplacement/>
+  <math name="a"> $constants[1] </math>
+  <math name="b"> $constants[2] </math>
+  <math name="c"> $constants[3] </math>
+  <math name="d"> $constants[4] </math>
+  <math name="e"> $constants[5] </math>
+  <math name="g"> $constants[6] </math>
+  <math name="h"> $constants[7] </math>
+  <math name="i"> $constants[8] </math>
+  <math name="j"> $constants[9] </math>
+  <math name="k"> $constants[10] </math>
+  <math name="a1"> $constants[11] </math>
+  <math name="a2"> $constants[12] </math>
+  <math name="a3"> $constants[13] </math>
+  <math name="a4"> $constants[14] </math>
+  <math name="a5"> $constants[15] </math>
+  <math name="a6"> $constants[16] </math>
+
+  
+  <math name="c1" simplify> $a $d </math>
+  <math name="c2" simplify> $b $d + $a $e </math>
+  <math name="c3" simplify> $b $e + $c </math>
+  <math name="dividend1"> $c1 x^2 + $c2 x + $c3 </math>
+  <math name="divisor1" simplify="numbersPreserveOrder"> $d x + $e </math>
+
+  <math name="box1fill1"> $a x </math>
+  <math name="box2fill1" simplify="numberspreserveorder" expand> $c1 x^2 + $a $e x </math>
+  <math name="box2fill1neg" simplify="numberspreserveorder" expand> -$c1 x^2 - $a $e x </math>
+  <math name="box3fill1" simplify="numberspreserveorder" expand> $b $d x + $c3 </math>
+  <math name="box4fill1"> + $b </math>
+  <math name="box14fill1" simplify="numbersPreserveOrder"> $a x + $b   </math>
+  <math name="box5fill1" simplify="numberspreserveorder" expand> $b $d x + $b $e </math>
+  <math name="box5fill1neg" simplify="numberspreserveorder" expand> -$b $d x - $b $e </math>
+  <math name="box6fill1" simplify="numberspreserveorder"> $c </math>
+
+  <math name="k1" simplify> $k + $j </math>
+  <math name="k2" simplify> $k $j </math>
+  <math name="dividend2">  x^2 + $k1 x + $k2 </math>
+  <math name="divisor2" simplify="numbersPreserveOrder"> x + $j </math>
+
+  <math name="box1fill2">  x </math>
+  <math name="box2fill2" simplify="numberspreserveorder" expand> x^2 + $j x </math>
+  <math name="box2fill2neg" simplify="numberspreserveorder" expand> -x^2 - $j x </math>
+  <math name="box3fill2" simplify="numberspreserveorder" expand> $k x + $k2 </math>
+  <math name="box4fill2"> + $k </math>
+  <math name="box14fill2" simplify="numbersPreserveOrder"> x + $k  </math>
+  <math name="box5fill2" simplify="numberspreserveorder" expand> $k x + $k2 </math>
+  <math name="box5fill2neg" simplify="numberspreserveorder" expand> -$k x - $k2 </math>
+  <math name="box6fill2" simplify="numberspreserveorder"> 0 </math>
+  
+  <math name="coeff1" simplify> -($h + $i + $g)</math>
+  <math name="coeff2" simplify> $h $i + $h $g + $i $g </math>
+  <math name="coeff3" simplify> - $h $i $g </math>
+  <math name="dividend"> x^3 + $coeff1 x^2 + $coeff2 x + $coeff3 </math>
+  <math name="quotient" simplify="numberspreserveorder" expand> (x-$g)(x-$i) </math>
+  <math name="divisor" simplify="numberspreserveorder"> x-$h </math>
+  <math name="d1" simplify> $coeff1 + $h </math>
+  <math name="d2" simplify> $h $d1 </math>
+  <math name="d3" simplify> $coeff2 + $d2 </math>
+  <math name="d4" simplify> $h $d3 </math>
+  
+  <math name="box1fill">x^2 </math>
+  <math name="box2fill" simplify="numberspreserveorder" expand>x^3 - $h x^2</math>
+  <math name="box2fillneg" simplify="numberspreserveorder" expand>-x^3 + $h x^2</math>
+  <math name="box3fill" simplify="numberspreserveorder"> $d1 x^2 + $coeff2 x </math>
+  <math name="box4fill"> + $d1 x </math>
+  <math name="box14fill" simplify="numbersPreserveOrder"> x^2 + $d1 x  </math>
+  <math name="box147fill" simplify="numbersPreserveOrder"> x^2 + $d1 x + $d3  </math>
+  <math name="box5fill" simplify="numberspreserveorder" expand> $d1 x^2 - $d2 x </math>
+  <math name="box5fillneg" simplify="numberspreserveorder" expand> -$d1 x^2 + $d2 x </math>
+  <math name="box6fill" simplify="numberspreserveorder"> $d3 x + $coeff3 </math>
+  <math name="box7fill"> + $d3 </math>
+  <math name="box8fill" simplify="numberspreserveorder" expand> $d3 x - $d4 </math>
+  <math name="box8fillneg" simplify="numberspreserveorder" expand> -$d3 x + $d4 </math>
+  <math name="box9fill" > 0 </math>
+
+  <math name="b1" simplify> $a1 $a5 </math>
+  <math name="b2" simplify> $a1 $a6 + $a2 $a5 </math>
+  <math name="b3" simplify> $a2 $a6 + $a3 $a5 </math>
+  <math name="b4" simplify> $a3 $a6 + $a4 </math>
+
+  <math name="dividend3">  $b1 x^3 + $b2 x^2 + $b3 x + $b4 </math>
+  <math name="divisor3" simplify="numbersPreserveOrder"> $a5 x + $a6 </math>
+
+  <math name="box1fill3">$a1 x^2  </math>
+  <math name="box2fill3" simplify="numberspreserveorder" expand>$b1 x^3 + $a1 $a6 x^2</math>
+  <math name="box2fill3neg" simplify="numberspreserveorder" expand>-$b1 x^3 - $a1 $a6 x^2</math>
+  <math name="box3fill3" simplify="numberspreserveorder" expand> $a2 $a5 x^2 + $b3 x </math>
+  <math name="box4fill3"> + $a2 x </math>
+  <math name="box14fill3" simplify="numbersPreserveOrder"> $a1 x^2 + $a2 x </math>
+  <math name="box147fill3" simplify="numbersPreserveOrder"> $a1 x^2 + $a2 x + $a3  </math>
+  <math name="box5fill3" simplify="numberspreserveorder" expand> $a2 $a5 x^2 + $a2 $a6 x </math> 
+  <math name="box5fill3neg" simplify="numberspreserveorder" expand> -$a2 $a5 x^2 - $a2 $a6 x </math>
+  <math name="box6fill3" simplify="numberspreserveorder" expand> $a3 $a5 x + $b4 </math>
+  <math name="box7fill3"> + $a3 </math>
+  <math name="box8fill3" simplify="numberspreserveorder" expand> $a3 $a5 x + $a3 $a6 </math>
+  <math name="box8fill3neg" simplify="numberspreserveorder" expand> -$a3 $a5 x - $a3 $a6 </math>
+  <math name="box9fill3" > $a4 </math>
+
+  
+</setup>
+<section>
+<title>Dividing a quadratic </title>  
+<cascade boxAll hideFutureSections>
+  
+  <p> Simplify using long division. Once you correctly complete a step, the next step will be revealed. </p>
+  <me> \frac{<math simplify>$dividend2</math>}{$divisor2} </me>
+  <section>
+    <title> Step 1 </title>
+    <answer name="answer1"> 
+      <label> What should replace the star? </label>
+      $box1fill2
+    </answer>
+    <md> 
+      <mrow> & \; $prefill1   </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+    </md>
+  </section>
+  
+  <section>
+    <title> Step 2 </title>
+    <answer name="answer2"> 
+      <label> What should replace the stars? </label>
+      $box2fill2
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill2  </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $prefill2  </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 3a </title>
+    <answer name="answer3"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box2fill2neg
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill2   </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; \boxed{$box2fill2} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer4"> 
+      <label> What should replace the stars? </label>
+      $box3fill2
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill2   </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $box2fill2neg </mrow>
+      <mrow> & \; \overline{\phantom{x^2 +} $prefill2} </mrow>
+    </md>
+  </section>
+
+  
+
+  <section>
+    <title> Step 4 </title>
+    <answer name="answer5"> 
+      <label> What should replace the star? </label>
+      $box4fill2
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill2 \; \;  $prefill1  </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $box2fill2neg </mrow>
+      <mrow> & \; \overline{\phantom{x^2 +} $box3fill2} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 5 </title>
+    <answer name="answer6"> 
+      <label> What should replace the stars? </label>
+      $box5fill2
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill2  </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $box2fill2neg </mrow>
+      <mrow> & \; \overline{\phantom{x^2 +} $box3fill2} </mrow>
+      <mrow> & \; \phantom{x^2 +} $prefill2 </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 6a </title>
+    <answer name="answer7"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box5fill2neg
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill2  </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $box2fill2neg </mrow>
+      <mrow> & \; \overline{\phantom{x^2 +} $box3fill2} </mrow>
+      <mrow> & \; \phantom{x^2 +} \boxed{$box5fill2} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer8"> 
+      <label> What should replace the star? </label>
+      $box6fill2
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill2  </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $box2fill2neg </mrow>
+      <mrow> & \; \overline{\phantom{x^2 +} $box3fill2} </mrow>
+      <mrow> & \; \phantom{x^2 +} $box5fill2neg </mrow>
+      <mrow> & \; \phantom{x^2 +} \overline{\phantom{$k x +} $prefill1} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Final answer </title>
+    Here is the complete calculation: 
+    <md> 
+      <mrow> & \; $box14fill2 </mrow>
+      <mrow> $divisor2 \; ) & \overline{\; $dividend2} </mrow>
+      <mrow> & \; $box2fill2neg </mrow>
+      <mrow> & \; \overline{\phantom{x^2 +} $box3fill2} </mrow>
+      <mrow> & \; \phantom{x^2 +} $box5fill2neg </mrow>
+      <mrow> & \; \phantom{x^2 +} \overline{\phantom{$k x +} $box6fill2} </mrow>
+    </md>
+
+    <p> How does the fraction simplify? </p>
+
+    <answer name="answer9"> 
+      <label> <m> \dfrac{<math simplify> $dividend2 </math>}{$divisor2} = </m></label>
+      x + $k
+    </answer>
+  </section>  
+</cascade>
+  </section>
+<section>
+   <title>Dividing a quadratic (but harder) </title>
+<cascade boxAll hideFutureSections>
+ 
+  <p> Simplify using long division. Once you correctly complete a step, the next step will be revealed. </p>
+  <me> \frac{<math simplify>$dividend1</math>}{$divisor1} </me>
+  <section>
+    <title> Step 1 </title>
+    <answer name="answer10"> 
+      <label> What should replace the star? </label>
+      $box1fill1
+    </answer>
+    <md> 
+      <mrow> & \; $prefill1   </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+    </md>
+  </section>
+  
+  <section>
+    <title> Step 2 </title>
+    <answer name="answer11"> 
+      <label> What should replace the stars? </label>
+      $box2fill1
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill1  </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $prefill2  </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer12"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box2fill1neg
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill1   </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; \boxed{$box2fill1} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer13"> 
+      <label> What should replace the stars? </label>
+      $box3fill1
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill1   </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $box2fill1neg </mrow>
+      <mrow> & \; \overline{\phantom{$c1 x^2 +} $prefill2} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 4 </title>
+    <answer name="answer14"> 
+      <label> What should replace the star? </label>
+      $box4fill1
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill1  \; \;  $prefill1  </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $box2fill1neg </mrow>
+      <mrow> & \; \overline{\phantom{$c1 x^2 +} $box3fill1} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 5 </title>
+    <answer name="answer15"> 
+      <label> What should replace the stars? </label>
+      $box5fill1
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill1  </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $box2fill1neg </mrow>
+      <mrow> & \; \overline{\phantom{$c1 x^2 +} $box3fill1} </mrow>
+      <mrow> & \; \phantom{$c1 x^2 +} $prefill2 </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer16"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box5fill1neg
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill  </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $box2fill1neg </mrow>
+      <mrow> & \; \overline{\phantom{$c1 x^2 +} $box3fill1} </mrow>
+      <mrow> & \; \phantom{$c1 x^2 +} \boxed{$box5fill1} </mrow>
+    </md>
+  </section>
+  
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer17"> 
+      <label> What should replace the star? </label>
+      $box6fill1
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill  </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $box2fill1neg </mrow>
+      <mrow> & \; \overline{\phantom{$c1 x^2 +} $box3fill1} </mrow>
+      <mrow> & \; \phantom{$c1 x^2 +} $box5fill1neg </mrow>
+      <mrow> & \; \phantom{$c1 x^2 +} \overline{\phantom{$b$d x +} $prefill1} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Final answer </title>
+    Here is the complete calculation: 
+    <md> 
+      <mrow> & \; $box14fill1 </mrow>
+      <mrow> $divisor1 \; ) & \overline{\; $dividend1} </mrow>
+      <mrow> & \; $box2fill1neg </mrow>
+      <mrow> & \; \overline{\phantom{$c1 x^2 +} $box3fill1} </mrow>
+      <mrow> & \; \phantom{$c1 x^2 +} $box5fill1neg </mrow>
+      <mrow> & \; \phantom{$c1 x^2 +} \overline{\phantom{$b$d x +} $box6fill1} </mrow>
+    </md>
+
+    <p> How does the fraction simplify? </p>
+
+    <answer name="answer18"> 
+      <label> <m> \dfrac{<math simplify> $dividend1 </math>}{$divisor1} = </m></label>
+      $a x + $b + $c/($d x + $e)
+    </answer>
+  </section>
+</cascade>
+  </section>
+  <section>
+    <title>Dividing a cubic</title>
+    <cascade boxAll hideFutureSections>
+  <p> Simplify using long division. Once you correctly complete a step, the next step will be revealed. </p>
+  <me> \frac{<math simplify>$dividend</math>}{$divisor} </me>
+  <section>
+    <title> Step 1 </title>
+    <answer name="answer19"> 
+      <label> What should replace the star? </label>
+      $box1fill
+    </answer>
+    <md> 
+      <mrow> & \; $prefill1   </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+    </md>
+  </section>
+  
+  <section>
+    <title> Step 2 </title>
+    <answer name="answer20"> 
+      <label> What should replace the stars? </label>
+      $box2fill
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill  </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $prefill2  </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer21"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box2fillneg
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill   </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; \boxed{$box2fill} </mrow>
+      
+    </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer22"> 
+      <label> What should replace the stars? </label>
+      $box3fill
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill   </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $prefill2} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 4 </title>
+    <answer name="answer23"> 
+      <label> What should replace the star? </label>
+      $box4fill
+    </answer>
+    <md> 
+      <mrow> & \; $box1fill  \; \;  $prefill1  </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 5 </title>
+    <answer name="answer24"> 
+      <label> What should replace the stars? </label>
+      $box5fill
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill  </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $prefill2 </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer25"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box5fillneg
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill  </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} \boxed{$box5fill} </mrow>
+    </md>
+  </section>
+  
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer26"> 
+      <label> What should replace the star? </label>
+      $box6fill
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill  </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $box5fillneg </mrow>
+      <mrow> & \; \phantom{x^3 +} \overline{\phantom{$d1 x^2 +} $prefill2} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 7 </title>
+    <answer name="answer27"> 
+      <label> What should replace the star? </label>
+      $box7fill
+    </answer>
+    <md> 
+      <mrow> & \; $box14fill  \; \; $prefill1 </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $box5fillneg </mrow>
+      <mrow> & \; \phantom{x^3 +} \overline{\phantom{$d1 x^2 +} $box6fill} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 8 </title>
+    <answer name="answer28"> 
+      <label> What should replace the star? </label>
+      $box8fill
+    </answer>
+    <md> 
+      <mrow> & \; $box147fill </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $box5fillneg </mrow>
+      <mrow> & \; \phantom{x^3 +} \overline{\phantom{$d1 x^2 +} $box6fill} </mrow>
+      <mrow> & \; \phantom{x^3 + $d1 x^2} \; $prefill2 </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 9 </title>
+    <answer name="answer29"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box8fillneg
+    </answer>
+    <md> 
+      <mrow> & \; $box147fill </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $box5fillneg </mrow>
+      <mrow> & \; \phantom{x^3 +} \overline{\phantom{$d1 x^2 +} $box6fill} </mrow>
+      <mrow> & \; \phantom{x^3 + $d1 x^2} \; \boxed{$box8fill} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Step 9 </title>
+    <answer name="answer30"> 
+      <label> What should replace the star? </label>
+      $box9fill
+    </answer>
+    <md> 
+      <mrow> & \; $box147fill </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $box5fillneg </mrow>
+      <mrow> & \; \phantom{x^3 +} \overline{\phantom{$d1 x^2 +} $box6fill} </mrow>
+      <mrow> & \; \phantom{x^3 + $d1 x^2} \; $box8fillneg </mrow>
+      <mrow> & \; \phantom{x^3 + $d1 x^2 +} \overline{\phantom{ $d3 x + } $prefill1} </mrow>
+    </md>
+  </section>
+
+  <section>
+    <title> Final answer </title>
+    Here is the complete calculation: 
+    <md> 
+      <mrow> & \; $box147fill </mrow>
+      <mrow> $divisor \; ) & \overline{\; $dividend} </mrow>
+      <mrow> & \; $box2fillneg </mrow>
+      <mrow> & \; \overline{\phantom{x^3 +} $box3fill} </mrow>
+      <mrow> & \; \phantom{x^3 +} $box5fillneg </mrow>
+      <mrow> & \; \phantom{x^3 +} \overline{\phantom{$d1 x^2 +} $box6fill} </mrow>
+      <mrow> & \; \phantom{x^3 + $d1 x^2} \; $box8fillneg </mrow>
+      <mrow> & \; \phantom{x^3 + $d1 x^2 +} \overline{\phantom{ $d3 x + } $box9fill} </mrow>
+    </md>
+
+    <p> How does the fraction simplify? </p>
+
+    <answer name="answer31"> 
+      <label> <m> \dfrac{<math simplify> $dividend </math>}{$divisor} = </m></label>
+      x^2 + $d1 x + $d3
+    </answer>
+  </section>
+
+  <section>
+    <title>
+      Bonus question!
+    </title>
+    
+    <answer name="answer50" symbolicEquality simplifyOnCompare>
+      <label>First, write the quotient in completely
+      factored form: <m><math simplify="numbersPreserveOrder"> $quotient </math>=</m> </label>
+      (x-$g)(x-$i)
+    </answer>
+
+     <p>
+    Combine the divisor with the factored quotient
+    to express the original polynomial as a
+    product of linear factors. Do not expand.
+  </p>
+
+    <answer name="answer51" symbolicEquality simplifyOnCompare>
+      <label> <m><math simplify="numbersPreserveOrder">$dividend</math> = </m></label>
+      (x-$g)(x-$h)(x-$i)
+    </answer>
+  </section>
+</cascade>
+     </section>
+<section>
+ <title> Dividing a cubic (but harder) </title>
+<cascade boxAll hideFutureSections>
+  <p> Simplify using long division. Once you correctly complete a step, the next step will be revealed. </p>
+  <me> \frac{<math simplify>$dividend3</math>}{$divisor3} </me>
+  <section>
+    <title> Step 1 </title>
+    <answer name="answer32"> 
+      <label> What should replace the star? </label>
+      $box1fill3
+    </answer>
+      <md> 
+        <mrow> & \; $prefill1 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 2 </title>
+    <answer name="answer33"> 
+      <label> What should replace the stars? </label>
+      $box2fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box1fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $prefill2 </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer34"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box2fill3neg
+    </answer>
+      <md> 
+        <mrow> & \; $box1fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; \boxed{$box2fill3} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 3 </title>
+    <answer name="answer35"> 
+      <label> What should replace the stars? </label>
+      $box3fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box1fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $prefill2} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 4 </title>
+    <answer name="answer36"> 
+      <label> What should replace the star? </label>
+      $box4fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box1fill3 $prefill1 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+     </md>
+  </section>
+
+  <section>
+    <title> Step 5 </title>
+    <answer name="answer37"> 
+      <label> What should replace the stars? </label>
+      $box5fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box14fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $prefill2 </mrow>
+     </md>
+  </section>
+
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer38"> 
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box5fill3neg
+    </answer>
+      <md> 
+        <mrow> & \; $box14fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \boxed{$box5fill3} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 6 </title>
+    <answer name="answer39"> 
+      <label> What should replace the stars? </label>
+      $box6fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box14fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $box5fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \overline{\phantom{$b2 x^2 +} \; $prefill2} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 7 </title>
+    <answer name="answer40"> 
+      <label> What should replace the star? </label>
+      $box7fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box14fill3 $prefill1 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $box5fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \overline{\phantom{$b2 x^2 +} \; $box6fill3} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 8 </title>
+    <answer name="answer41">
+      <label> What should replace the stars? </label>
+      $box8fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box147fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $box5fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \overline{\phantom{$b2 x^2 +} \; $box6fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 + $b2 x^2 +} $prefill2 </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title> Step 9 </title>
+    <answer name="answer42">
+      <label> After applying the subtraction, what should replace the boxed terms? </label>
+      $box8fill3neg
+    </answer>
+      <md> 
+        <mrow> & \; $box147fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $box5fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \overline{\phantom{$b2 x^2 +} \; $box6fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 + $b2 x^2 +} \boxed{$box8fill3} </mrow>
+      </md>
+  </section>
+  
+  <section>
+    <title> Step 9 </title>
+    <answer name="answer43">
+      <label> What should replace the star? </label>
+      $box9fill3
+    </answer>
+      <md> 
+        <mrow> & \; $box147fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $box5fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \overline{\phantom{$b2 x^2 +} \; $box6fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 + $b2 x^2 +} $box8fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 + $b2 x^2 +} \overline{\phantom{ $b3 x + } $prefill1} </mrow>
+      </md>
+  </section>
+
+  <section>
+    <title>Final answer </title>
+    Here is the complete calculation:
+    <md> 
+        <mrow> & \; $box147fill3 </mrow>
+        <mrow> $divisor3 \; ) & \overline{\; $dividend3} </mrow>
+        <mrow> & \; $box2fill3neg </mrow>
+        <mrow> & \; \overline{\phantom{$b1 x^3+} $box3fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} $box5fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 +} \overline{\phantom{$b2 x^2 +} \; $box6fill3} </mrow>
+        <mrow> & \; \phantom{$b1 x^3 + $b2 x^2 +} $box8fill3neg </mrow>
+        <mrow> & \; \phantom{$b1 x^3 + $b2 x^2 +} \overline{\phantom{ $b3 x + } $box9fill3} </mrow>
+      </md>
+
+    <p> How does the fraction simplify? </p>
+
+    <answer name="answer44">
+      <label> <m> \dfrac{<math simplify> $dividend3 </math>}{$divisor3} = </m></label>
+      $a1 x^2 + $a2 x + $a3 + $a4/($a5 x + $a6)
+    </answer>
+  </section>
+</cascade>
+</section>
+
+
+<section>
+  <title>Dividing Polynomials with Missing Powers</title>
+
+  <setup>
+
+    <selectFromSequence name="missingA"
+      from="2" to="4"/>
+
+    <selectFromSequence name="missingB"
+      from="2" to="3"/>
+
+    <selectFromSequence name="missingC"
+      from="1" to="7"/>
+
+    <number name="missingAB">
+      $missingA*$missingB
+    </number>
+
+    <number name="missingAB2">
+      $missingA*$missingB^2
+    </number>
+
+    <number name="missingAB3">
+      $missingA*$missingB^3
+    </number>
+
+    <number name="missingRemainder">
+      $missingAB3+$missingC
+    </number>
+
+    <math name="missingDividend"
+      simplify="numbersPreserveOrder">
+      $missingA x^3+$missingC
+    </math>
+
+    <math name="missingDivisor">
+      x-$missingB
+    </math>
+
+    <math name="missingQuotient"
+      simplify="numbersPreserveOrder">
+      $missingA x^2+$missingAB x+$missingAB2
+    </math>
+
+  </setup>
+
+  <p>
+    Simplify the following expression using
+    polynomial long division.
+  </p>
+
+  <me>
+    \frac{$missingDividend}{$missingDivisor}
+  </me>
+
+  <cascade boxAll hideFutureSections>
+
+    <section>
+      <title>Step 1: Preparing the Dividend</title>
+
+      <p>
+        Before dividing, arrange the polynomial in
+        descending powers and identify the missing terms.
+      </p>
+
+      <me>
+        $missingA x^3+\boxed{\star}x^2+
+        \boxed{\star}x+$missingC
+      </me>
+
+      <p>
+        <answer name="answer45">
+          <label>Coefficient of <m>x^2</m>:</label>
+          0
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer46">
+          <label>Coefficient of <m>x</m>:</label>
+          0
+        </answer>
+      </p>
+
+    </section>
+
+    <section>
+      <title>Step 2</title>
+
+      <p>
+        Divide the leading term of the dividend by
+        the leading term of the divisor.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; \boxed{\star}
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+      </md>
+
+      <answer name="answer52" symbolicEquality>
+        <label>What should replace the star?</label>
+        $missingA x^2
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 3</title>
+
+      <p>
+        Multiply the divisor by the first term
+        of the quotient.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; $missingA x^2
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; \boxed{\star\quad\star}
+        </mrow>
+      </md>
+
+      <answer name="answer53" symbolicEquality>
+        <label>What should replace the stars?</label>
+        $missingA x^3-$missingAB x^2
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 4</title>
+
+      <p>
+        Subtract and bring down the next term.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; $missingA x^2
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            \boxed{\star}+0x
+          }
+        </mrow>
+      </md>
+
+      <answer name="answer54" symbolicEquality>
+        <label>What should replace the star?</label>
+        $missingAB x^2
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 5</title>
+
+      <p>
+        Find the next term of the quotient.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; $missingA x^2+\boxed{\star}
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            $missingAB x^2+0x
+          }
+        </mrow>
+      </md>
+
+      <answer name="answer55" symbolicEquality>
+        <label>What should replace the star?</label>
+        $missingAB x
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 6</title>
+
+      <p>
+        Multiply the divisor by the next term
+        of the quotient.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; $missingA x^2+$missingAB x
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            $missingAB x^2+0x
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+}
+          \boxed{\star\quad\star}
+        </mrow>
+      </md>
+
+      <answer name="answer56" symbolicEquality>
+        <label>What should replace the stars?</label>
+        $missingAB x^2-$missingAB2 x
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 7</title>
+
+      <p>
+        Subtract and bring down the constant term.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; $missingA x^2+$missingAB x
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            $missingAB x^2+0x
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+}
+          -$missingAB x^2+$missingAB2 x
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+$missingAB x^2+}
+            \boxed{\star}+$missingC
+          }
+        </mrow>
+      </md>
+
+      <answer name="answer57" symbolicEquality>
+        <label>What should replace the star?</label>
+        $missingAB2 x
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 8</title>
+
+      <p>
+        Determine the final term of the quotient.
+      </p>
+
+      <md>
+        <mrow>
+          &amp;
+          $missingA x^2+$missingAB x+\boxed{\star}
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            $missingAB x^2+0x
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+}
+          -$missingAB x^2+$missingAB2 x
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+$missingAB x^2+}
+            $missingAB2 x+$missingC
+          }
+        </mrow>
+      </md>
+
+      <answer name="answer47">
+        <label>What should replace the star?</label>
+        $missingAB2
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 9</title>
+
+      <p>
+        Multiply the divisor by the final term
+        of the quotient.
+      </p>
+
+      <md>
+        <mrow>
+          &amp; $missingQuotient
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            $missingAB x^2+0x
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+}
+          -$missingAB x^2+$missingAB2 x
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+$missingAB x^2+}
+            $missingAB2 x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+$missingAB x^2+}
+          \boxed{\star\quad\star}
+        </mrow>
+      </md>
+
+      <answer name="answer58" symbolicEquality>
+        <label>What should replace the stars?</label>
+        $missingAB2 x-$missingAB3
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Step 10: Finding the Remainder</title>
+
+      <md>
+        <mrow>
+          &amp; $missingQuotient
+        </mrow>
+        <mrow>
+          $missingDivisor\;)
+          &amp;
+          \overline{
+            $missingA x^3+0x^2+0x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp; -$missingA x^3+$missingAB x^2
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+}
+            $missingAB x^2+0x
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+}
+          -$missingAB x^2+$missingAB2 x
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+$missingAB x^2+}
+            $missingAB2 x+$missingC
+          }
+        </mrow>
+        <mrow>
+          &amp;
+          \phantom{$missingA x^3+$missingAB x^2+}
+          -$missingAB2 x+$missingAB3
+        </mrow>
+        <mrow>
+          &amp;
+          \overline{
+            \phantom{$missingA x^3+$missingAB x^2+
+            $missingAB2 x+}
+            \boxed{\star}
+          }
+        </mrow>
+      </md>
+
+      <answer name="answer48">
+        <label>What is the remainder?</label>
+        $missingRemainder
+      </answer>
+
+    </section>
+
+    <section>
+      <title>Final Result</title>
+
+      <p>
+        Identify the quotient and remainder.
+      </p>
+
+      <p>
+        <answer name="answer59" symbolicEquality>
+          <label><m>Q(x)=</m></label>
+          $missingQuotient
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer49">
+          <label><m>R(x)=</m></label>
+          $missingRemainder
+        </answer>
+      </p>
+
+      <p>
+        Express your final result using the form
+      </p>
+
+      <me>
+        \frac{P(x)}{D(x)}
+        =Q(x)+\frac{R(x)}{D(x)}
+      </me>
+
+      <answer name="answer60" symbolicEquality>
+        <label>
+          <m>\frac{$missingDividend}{$missingDivisor}=</m>
+        </label>
+        $missingQuotient+
+        $missingRemainder/($missingDivisor)
+      </answer>
+
+    </section>
+
+  </cascade>
+
+</section>
+
+
+<aside>
+  <title>Dividing Polynomials</title>
+
+  <p>
+    Polynomial long division and synthetic division are
+    not two independent mathematical processes.
+    Both are based on the polynomial division algorithm.
+  </p>
+
+  <me>P(x)=D(x)Q(x)+R(x)</me>
+
+  <p>
+    Here, <m>P(x)</m> is the dividend,
+    <m>D(x)</m> is the divisor,
+    <m>Q(x)</m> is the quotient, and
+    <m>R(x)</m> is the remainder.
+  </p>
+
+  <p>
+    When the divisor has the form <m>x-c</m>,
+    the division algorithm becomes
+  </p>
+
+  <me>P(x)=(x-c)Q(x)+r</me>
+
+  <p>
+    Because the divisor is linear, the remainder
+    must be a constant or zero.
+  </p>
+
+  <p>
+    Why does synthetic division work?
+  </p>
+
+  <p>
+    Consider dividing
+  </p>
+
+  <me>
+    \frac{x^2+5x+4}{x-2}
+  </me>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <title>Polynomial Long Division</title>
+
+      <md>
+        <mrow>
+          &amp; x+7
+        </mrow>
+        <mrow>
+          x-2\;) &amp; \overline{x^2+5x+4}
+        </mrow>
+        <mrow>
+          &amp; -x^2+2x
+        </mrow>
+        <mrow>
+          &amp; \overline{\phantom{x^2+}7x+4}
+        </mrow>
+        <mrow>
+          &amp; \phantom{x^2+}-7x+14
+        </mrow>
+        <mrow>
+          &amp; \overline{\phantom{x^2+7x+}18}
+        </mrow>
+      </md>
+
+    </stack>
+
+    <stack>
+
+      <title>Synthetic Division</title>
+
+      <me>
+        \begin{array}{r|rrr}
+        2 &amp; 1 &amp; 5 &amp; 4\\
+          &amp;   &amp; 2 &amp; 14\\
+        \hline
+          &amp; 1 &amp; 7 &amp; 18
+        \end{array}
+      </me>
+
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    Both methods produce the same quotient and remainder.
+  </p>
+
+  <me>Q(x)=x+7</me>
+
+  <me>R(x)=18</me>
+
+  <p>
+    Therefore,
+  </p>
+
+  <me>x^2+5x+4=(x-2)(x+7)+18</me>
+
+  <p>
+    How are the two methods different?
+  </p>
+
+  <ul>
+    <li>
+      Polynomial long division works with any nonzero
+      polynomial divisor.
+    </li>
+
+    <li>
+      Traditional synthetic division directly applies
+      to linear divisors of the form <m>x-c</m>.
+    </li>
+
+    <li>
+      Linear divisors of the form <m>ax+b</m>,
+      where <m>a\ne 0</m>, require an adjustment
+      when using traditional synthetic division.
+    </li>
+
+    <li>
+      Both methods require zero coefficients for
+      missing powers.
+    </li>
+  </ul>
+
+  <p>
+    Looking Ahead: Connecting Division to Function Values
+  </p>
+
+  <p>
+    Consider the division identity again.
+  </p>
+
+  <me>P(x)=(x-c)Q(x)+r</me>
+
+  <p>
+    Substitute <m>x=c</m>.
+  </p>
+
+  <me>P(c)=(c-c)Q(c)+r</me>
+
+  <me>P(c)=0+r</me>
+
+  <me>P(c)=r</me>
+
+  <p>
+    Therefore, the remainder obtained when dividing
+    <m>P(x)</m> by <m>x-c</m> is exactly the function
+    value <m>P(c)</m>.
+  </p>
+
+  <p>
+    This relationship will become important when we
+    explore the Remainder Theorem, the Factor Theorem,
+    and the zeros of polynomial functions.
+  </p>
+
+</aside>
+  </document>

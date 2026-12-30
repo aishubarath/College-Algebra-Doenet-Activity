@@ -1,0 +1,1578 @@
+<document>
+  <stylePalette palette="okabeIto" />
+  <title>Zeros of Polynomial Functions</title>
+
+<section boxed>
+  <title>Learning Target</title>
+
+  <p>
+    I can use algebraic relationships among polynomial
+    division, factors, and zeros to solve polynomial
+    equations and construct polynomial functions.
+  </p>
+</section>
+
+<section>
+  <title>Exploring the Remainder Theorem</title>
+
+  <setup>
+
+    <selectFromSequence name="remA"
+      from="2" to="3"/>
+
+    <selectFromSequence name="remB"
+      from="2" to="5"/>
+
+    <selectFromSequence name="remC"
+      from="1" to="5"/>
+
+    <selectFromSequence name="remD"
+      from="1" to="6"/>
+
+    <selectFromSequence name="remK"
+      from="2" to="3"/>
+
+    <math name="remFormula"
+      simplify="numbersPreserveOrder">
+      $remA x^3+$remB x^2-$remC x+$remD
+    </math>
+
+    <function name="remFunction">
+      $remFormula
+    </function>
+
+    <number name="remValue">
+      $remA*$remK^3+$remB*$remK^2
+      -$remC*$remK+$remD
+    </number>
+
+  </setup>
+
+  <p>Consider the polynomial function:  <m>f(x)=$remFormula</m></p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+<problem boxed>
+      <title>Evaluating a Function</title>
+
+      <p>
+        Evaluate the function by substituting
+        <m>x=$remK</m>.
+      </p>
+
+      <answer name="remainderFunctionValueAnswer">
+        <label><m>f($remK)=</m></label>
+        $remValue
+      </answer>
+</problem>
+    </stack>
+
+    <stack>
+<problem boxed>
+      <title>Dividing a Polynomial</title>
+
+      <p>
+        Use polynomial long division to determine
+        the remainder.
+      </p>
+
+      <me>
+        \frac{$remFormula}{x-$remK}
+      </me>
+
+      <answer name="remainderDivisionAnswer">
+        <label>Remainder:</label>
+        $remValue
+      </answer>
+</problem>
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    <answer name="remainderRelationAnswer">
+      <choiceInput inline>
+        <label>
+          The function value and the remainder are
+        </label>
+
+        <choice credit="1">equal</choice>
+        <choice>opposites</choice>
+        <choice>reciprocals</choice>
+        <choice>unrelated</choice>
+
+      </choiceInput>
+    </answer>.
+  </p>
+
+  <aside>
+    <title>Remainder Theorem</title>
+
+    <p>
+      When a polynomial <m>f(x)</m> is divided by
+      <m>x-c</m>, the remainder is <m>f(c)</m>.
+    </p>
+
+    <p>
+      From the polynomial division algorithm,
+    </p>
+
+    <me>f(x)=(x-c)Q(x)+r</me>
+
+    <p>Substitute <m>x=c</m>.</p>
+
+    <me>f(c)=(c-c)Q(c)+r</me>
+
+    <me>f(c)=r</me>
+
+    <p>
+      Therefore, polynomial division is not necessary
+      if we only want to determine the remainder.
+      We can evaluate the function instead.
+    </p>
+
+  </aside>
+
+</section>
+
+
+<section>
+  <title>Connecting Zeros, Factors, and Polynomial Division</title>
+
+  <setup>
+
+    <selectFromSequence name="factorK"
+      from="2" to="4"/>
+
+    <selectFromSequence name="factorR"
+      from="1" to="3"/>
+
+    <number name="factorB">
+      $factorR-1-$factorK
+    </number>
+
+    <number name="factorC">
+      $factorK-$factorR*($factorK+1)
+    </number>
+
+    <number name="factorD">
+      $factorK*$factorR
+    </number>
+
+    <number name="factorQB">
+      $factorR-1
+    </number>
+
+    <number name="factorQC">
+      -$factorR
+    </number>
+
+    <math name="factorFormula"
+      simplify="numbersPreserveOrder">
+      x^3+$factorB x^2+$factorC x+$factorD
+    </math>
+
+    <math name="factorQuotient"
+      simplify="numbersPreserveOrder">
+      x^2+$factorQB x+$factorQC
+    </math>
+
+  </setup>
+
+  <p>Consider the polynomial: <m>f(x)=$factorFormula</m></p>
+
+  <section>
+
+    <title>Discovering the Factor Theorem</title>
+
+    <p>
+      First determine whether <m>x-$factorK</m>
+      is a factor of the polynomial.
+    </p>
+
+    <p>
+      <answer name="factorFunctionValueAnswer">
+        <label><m>f($factorK)=</m></label>
+        0
+      </answer>
+    </p>
+
+    <p>
+      <answer name="factorRemainderAnswer">
+        <label>
+          What is the remainder when f is divided
+          by <m>x-$factorK</m>?
+        </label>
+        0
+      </answer>
+    </p>
+
+    <p>
+      <answer name="factorConfirmationAnswer">
+        <choiceInput inline>
+          <label>
+            Therefore, <m>x-$factorK</m> is
+          </label>
+          <choice credit="1">a factor</choice>
+          <choice>not a factor</choice>
+        </choiceInput>
+      </answer>
+      of <m>f(x)</m>.
+    </p>
+
+    <aside>
+
+      <title>Factor Theorem</title>
+
+      <p>
+        A linear expression <m>x-c</m> is a factor
+        of a polynomial <m>f(x)</m> if and only if
+        <m>f(c)=0</m>.
+      </p>
+
+      <me>f(c)=0
+        \Longleftrightarrow
+        (x-c)\text{ is a factor of }f(x)
+      </me>
+
+      <p>
+        Once a factor is identified, polynomial
+        division reduces the degree of the polynomial.
+        This helps us determine the remaining factors
+        and zeros.
+      </p>
+
+    </aside>
+
+  </section>
+
+
+  <section>
+
+  <title>Using Polynomial Division to Reduce the Degree</title>
+
+  <p>
+    We have established that <m>x-$factorK</m>
+    is a factor of the polynomial.
+  </p>
+
+  <p>
+    Use polynomial division to reduce the degree
+    of the polynomial and determine the remaining
+    quadratic factor.
+  </p>
+
+  <me>
+    \frac{$factorFormula}{x-$factorK}
+  </me>
+
+  <p>
+    <answer name="reducedQuadraticQuotientAnswer" symbolicEquality>
+      <label>Quotient:</label>
+      $factorQuotient
+    </answer>
+  </p>
+
+  <p>
+    <answer name="factorDivisionRemainderAnswer">
+      <label>Remainder:</label>
+      0
+    </answer>
+  </p>
+
+  <p>
+    Factor the resulting quadratic expression.
+  </p>
+
+  <p>
+    <answer name="quadraticFactorAnswer" symbolicEquality>
+      <label>Quadratic factor in factored form:</label>
+      (x-1)(x+$factorR)
+    </answer>
+  </p>
+
+  <p>
+    Write the original polynomial as a product
+    of linear factors.
+  </p>
+
+  <p>
+    <answer name="completeFactorizationAnswer" symbolicEquality>
+      <label><m>f(x)=</m></label>
+      (x-$factorK)(x-1)(x+$factorR)
+    </answer>
+  </p>
+
+  <p>
+    Determine all the zeros of the original polynomial.
+  </p>
+
+  <answer name="factorTheoremZerosAnswer" unorderedCompare>
+
+    <label>Zeros:</label>
+
+    <description>
+      Enter all x-values separated by commas.
+    </description>
+
+    $factorK,1,-$factorR
+
+  </answer>
+
+</section>
+</section>
+
+  <setup>
+
+    <selectFromSequence name="rationalR"
+      from="3" to="5" exclude="4"/>
+
+    <number name="rationalB">
+      1-2*$rationalR
+    </number>
+
+    <number name="rationalC">
+      -$rationalR-1
+    </number>
+
+    <number name="rationalQB">
+      2-2*$rationalR
+    </number>
+
+    <number name="rationalQC">
+      -2*$rationalR
+    </number>
+
+    <math name="rationalFormula"
+      simplify="numbersPreserveOrder">
+      2x^3+$rationalB x^2
+      +$rationalC x+$rationalR
+    </math>
+
+    <math name="rationalQuotient"
+      simplify="numbersPreserveOrder">
+      2x^2+$rationalQB x+$rationalQC
+    </math>
+
+  </setup>
+
+  <aside>
+
+    <title>Rational Zero Theorem</title>
+
+    <p>
+      For a polynomial with integer coefficients,
+      any rational zero written in lowest terms as
+      <m>\frac pq</m> must satisfy the following:
+    </p>
+
+    <ul>
+
+      <li>
+        <m>p</m> is a factor of the constant term.
+      </li>
+
+      <li>
+        <m>q</m> is a factor of the leading coefficient.
+      </li>
+
+    </ul>
+
+    <me>
+      \text{Possible rational zeros}
+      =\pm\frac{p}{q}
+    </me>
+
+    <p>
+      The theorem generates possible rational zeros.
+      These candidates must still be tested.
+    </p>
+
+  </aside>
+
+<problem boxed>
+
+  <title>Exploring the Rational Zero Theorem</title>
+
+  <setup>
+
+    <selectFromSequence name="rzPrimes"
+      from="2" to="7"
+      exclude="4 6"
+      numToSelect="2"/>
+
+    <number name="rzA">
+      $rzPrimes[1]
+    </number>
+
+    <number name="rzR">
+      $rzPrimes[2]
+    </number>
+
+    <selectFromSequence name="rzP"
+      from="-1" to="1" exclude="0"/>
+
+    <number name="rzIntegerZero">
+      $rzP*$rzR
+    </number>
+
+    <math name="rzFractionZero" simplify>
+      $rzP/$rzA
+    </math>
+
+    <number name="rzQB">
+      1-$rzIntegerZero
+    </number>
+
+    <number name="rzQC">
+      -$rzIntegerZero
+    </number>
+
+    <number name="rzB">
+      $rzA*$rzQB-$rzP
+    </number>
+
+    <number name="rzC">
+      $rzA*$rzQC-$rzP*$rzQB
+    </number>
+
+    <math name="rzFormula"
+      simplify="numbersPreserveOrder">
+      $rzA x^3+$rzB x^2+$rzC x+$rzR
+    </math>
+
+    <math name="rzLinearFactor"
+      simplify="numbersPreserveOrder">
+      $rzA x-$rzP
+    </math>
+
+    <math name="rzOtherFactor"
+      simplify="numbersPreserveOrder">
+      x-$rzIntegerZero
+    </math>
+
+    <math name="rzQuotient"
+      simplify="numbersPreserveOrder">
+      x^2+$rzQB x+$rzQC
+    </math>
+
+    <math name="rzFactoredQuotient"
+      simplify="numbersPreserveOrder">
+      (x-$rzIntegerZero)(x+1)
+    </math>
+
+    <math name="rzFactoredPolynomial"
+      simplify="numbersPreserveOrder">
+      ($rzA x-$rzP)(x-$rzIntegerZero)(x+1)
+    </math>
+
+  </setup>
+
+  <p>
+    Consider the polynomial:
+    <m>f(x)=$rzFormula</m>
+  </p>
+
+  <p>
+    <answer name="rationalLeadingCoefficientAnswer">
+      <label>Leading coefficient:</label>
+      $rzA
+    </answer>
+  </p>
+
+  <p>
+    <answer name="rationalConstantTermAnswer">
+      <label>Constant term:</label>
+      $rzR
+    </answer>
+  </p>
+
+  <p>
+    <answer name="constantFactorsAnswer" unorderedCompare>
+
+      <label>
+        Positive integer factors of the constant term:
+      </label>
+
+      <description>
+        Enter the factors separated by commas.
+      </description>
+
+      1,$rzR
+
+    </answer>
+  </p>
+
+  <p>
+    <answer name="leadingCoefficientFactorsAnswer" unorderedCompare>
+
+      <label>
+        Positive integer factors of the leading coefficient:
+      </label>
+
+      <description>
+        Enter the factors separated by commas.
+      </description>
+
+      1,$rzA
+
+    </answer>
+  </p>
+
+  <p>
+    Use the Rational Zero Theorem to determine
+    all possible rational zeros.
+  </p>
+
+  <answer name="possibleRationalZerosAnswer" unorderedCompare>
+
+    <label>Possible rational zeros:</label>
+
+    <description>
+      Include positive and negative candidates.
+      Enter the values separated by commas.
+    </description>
+
+    -1,1,-$rzR,$rzR,
+    -1/$rzA,1/$rzA,-$rzR/$rzA,$rzR/$rzA
+
+  </answer>
+
+  <p>
+    Use function evaluation to test one of
+    the possible rational zeros.
+  </p>
+
+  <p>
+    <answer name="rationalCandidateValueAnswer">
+      <label><m>f($rzFractionZero)=</m></label>
+      0
+    </answer>
+  </p>
+
+  <p>
+    <answer name="rationalCandidateZeroAnswer">
+      <choiceInput inline>
+
+        <label><m>x=$rzFractionZero</m></label>
+
+        <choice credit="1">is</choice>
+
+        <choice>is not</choice>
+
+      </choiceInput>
+    </answer>
+
+    a zero of <m>f(x)</m>.
+  </p>
+
+  <p>
+    Apply the Factor Theorem to construct
+    the corresponding linear factor.
+  </p>
+
+  <me>x=$rzFractionZero</me>
+
+  <p>
+    Multiply both sides of the equation by
+    the denominator to eliminate the fraction.
+  </p>
+
+  <answer name="clearedFractionEquationAnswer" symbolicEquality>
+
+    <label>Resulting equation:</label>
+
+    $rzA x=$rzP
+
+  </answer>
+
+  <answer name="linearFactorEquationAnswer" symbolicEquality>
+
+    <label>
+      Rewrite the equation so that the right-hand
+      side is zero.
+    </label>
+
+    $rzLinearFactor=0
+
+  </answer>
+
+  <p>
+    Identify the corresponding linear factor
+    with integer coefficients.
+  </p>
+
+  <answer name="integerLinearFactorAnswer" symbolicEquality>
+
+    <label>Linear factor:</label>
+
+    $rzLinearFactor
+
+  </answer>
+
+  <aside>
+
+    <title>Connecting Rational Zeros and Linear Factors</title>
+
+    <p>
+      If <m>\frac pq</m> is a zero of a polynomial,
+      then <m>x-\frac pq</m> is a factor.
+    </p>
+
+    <p>
+      We can also express the corresponding linear
+      factor using integer coefficients.
+    </p>
+
+    <md>
+      <mrow>x &amp;= \frac pq</mrow>
+      <mrow>qx &amp;= p</mrow>
+      <mrow>qx-p &amp;= 0</mrow>
+    </md>
+
+    <p>
+      Therefore, <m>qx-p</m> is also a factor
+      of the polynomial.
+    </p>
+
+    <p>
+      Using the factor <m>qx-p</m> allows us to
+      avoid fractional coefficients in the divisor
+      when performing polynomial long division.
+    </p>
+
+  </aside>
+
+  <p>
+    Use polynomial division to reduce the degree
+    of the polynomial.
+  </p>
+
+  <me>
+    \frac{$rzFormula}{$rzLinearFactor}
+  </me>
+
+  <p>
+    <answer name="rationalDivisionQuotientAnswer" symbolicEquality>
+
+      <label>Quotient:</label>
+
+      $rzQuotient
+
+    </answer>
+  </p>
+
+  <p>
+    <answer name="rationalDivisionRemainderAnswer">
+      <label>Remainder:</label>
+      0
+    </answer>
+  </p>
+
+  <p>
+    Factor the resulting quadratic expression.
+  </p>
+
+  <answer name="rationalFactoredQuotientAnswer" symbolicEquality>
+
+    <label>Factored form of the quotient:</label>
+
+    $rzFactoredQuotient
+
+  </answer>
+
+  <p>
+    Express the original polynomial as a product
+    of linear factors.
+  </p>
+
+  <answer name="rationalFactoredPolynomialAnswer" symbolicEquality>
+
+    <label><m>f(x)=</m></label>
+
+    $rzFactoredPolynomial
+
+  </answer>
+
+  <p>
+    Use the Zero Product Property to determine
+    all zeros of the original polynomial.
+  </p>
+
+  <answer name="rationalZerosAnswer" unorderedCompare>
+
+    <label>Actual zeros:</label>
+
+    <description>
+      Enter all x-values separated by commas.
+    </description>
+
+    $rzFractionZero,$rzIntegerZero,-1
+
+  </answer>
+
+</problem>
+
+  <setup>
+
+    <selectFromSequence name="complexR"
+      from="2" to="5"/>
+
+    <selectFromSequence name="complexS"
+      from="2" to="4"/>
+
+    <number name="complexS2">
+      $complexS^2
+    </number>
+
+    <number name="complexConstant">
+      -$complexR*$complexS2
+    </number>
+
+    <math name="complexFormula"
+      simplify="numbersPreserveOrder">
+      x^3-$complexR x^2
+      +$complexS2 x+$complexConstant
+    </math>
+
+  </setup>
+
+  <aside>
+
+    <title>Fundamental Theorem of Algebra</title>
+
+    <p>
+      Every polynomial of degree <m>n</m>,
+      where <m>n\geq1</m>, has exactly
+      <m>n</m> complex zeros when multiplicities
+      are counted.
+    </p>
+
+    <p>
+      These zeros may be real or nonreal complex numbers.
+    </p>
+
+    <p>
+      For polynomials with real coefficients,
+      nonreal complex zeros occur in conjugate pairs.
+    </p>
+
+  </aside>
+
+  <problem boxed>
+    <title> <title>Finding Real and Complex Zeros</title></title>
+
+    <p>Consider the polynomial function:  <m>f(x)=$complexFormula</m>.</p>
+
+    <p>
+      It is known that <m>x=$complexR</m>
+      is a zero of the polynomial.
+    </p>
+
+    <p>
+      Use polynomial division to reduce the polynomial
+      to a quadratic expression.
+    </p>
+
+    <answer name="complexCubicQuotientAnswer" symbolicEquality>
+
+      <label>Quotient:</label>
+
+      x^2+$complexS2
+
+    </answer>
+
+    <p>
+      Solve the remaining quadratic equation: <m>x^2+$complexS2=0</m>.
+    </p>
+
+    <answer name="complexCubicZerosAnswer" unorderedCompare>
+
+      <label>All zeros of <m>f</m>:</label>
+
+      <description>
+        Include real and complex zeros.
+        Use i for the imaginary unit.
+        Separate the zeros by commas.
+      </description>
+
+      $complexR,$complexS i,-$complexS i
+
+    </answer>
+
+    <p>
+      <answer name="realZerosCountAnswer">
+        <label>Number of real zeros:</label>
+        1
+      </answer>
+    </p>
+
+    <p>
+      <answer name="nonrealZerosCountAnswer">
+        <label>Number of nonreal complex zeros:</label>
+        2
+      </answer>
+    </p>
+
+    <p>
+      <answer name="xInterceptCountAnswer">
+        <label>Number of <m>x</m>-intercepts:</label>
+        1
+      </answer>
+    </p>
+
+  </problem>
+
+  <aside>
+
+    <title>Linear Factorization Theorem</title>
+
+    <p>
+      A polynomial of degree <m>n</m> with
+      leading coefficient <m>a</m> can be expressed
+      as a product of linear factors over the
+      complex numbers:
+    </p>
+
+    <me>
+      f(x)=a(x-c_1)(x-c_2)\cdots(x-c_n)
+    </me>
+
+    <p>
+      Each factor corresponds to a zero.
+      Repeated factors represent the multiplicity
+      of a zero.
+    </p>
+
+  </aside>
+<problems boxed>
+  <title> <title>Constructing Polynomials from Given Zeros</title></title>
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="buildA"
+        from="2" to="4"/>
+
+      <selectFromSequence name="buildR"
+        from="1" to="3"/>
+
+      <selectFromSequence name="buildS"
+        from="2" to="5"/>
+
+      <math name="buildFormula"
+        expand simplify="numbersPreserveOrder">
+        $buildA(x-$buildR)^2(x+$buildS)
+      </math>
+
+    </setup>
+
+    <p>
+      Construct a polynomial of least possible degree
+      satisfying the following conditions.
+    </p>
+
+    <ul>
+
+      <li>
+        Leading coefficient: <m>$buildA</m>
+      </li>
+
+      <li>
+        Zero <m>$buildR</m> with multiplicity 2.
+      </li>
+
+      <li>
+        Zero <m>-$buildS</m> with multiplicity 1.
+      </li>
+
+    </ul>
+
+    <p>
+      <answer name="constructedPolynomialDegreeAnswer">
+        <label>Degree of the polynomial:</label>
+        3
+      </answer>
+    </p>
+
+    <p>
+      <answer name="constructedPolynomialFactoredAnswer" symbolicEquality>
+        <label><m>f(x)</m> in factored form </label>
+        $buildA(x-$buildR)^2(x+$buildS)
+      </answer>
+    </p>
+
+    <p>
+      <answer name="constructedPolynomialStandardAnswer" symbolicEquality>
+        <label><m>f(x)</m> in standard form </label>
+        $buildFormula
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="conjugateP"
+        from="1" to="3"/>
+
+      <selectFromSequence name="conjugateQ"
+        from="1" to="4"/>
+
+      <selectFromSequence name="conjugateT"
+        from="2" to="4"/>
+
+      <number name="conjugateConstant">
+        $conjugateQ^2+$conjugateT^2
+      </number>
+
+      <math name="conjugateFormula"
+        expand simplify="numbersPreserveOrder">
+        (x+$conjugateP)
+        (x^2-2*$conjugateQ*x+$conjugateConstant)
+      </math>
+
+    </setup>
+
+    <p>
+      A polynomial of least possible degree has
+      real coefficients, leading coefficient 1,
+      and the following zeros: <m>-$conjugateP, 
+      $conjugateQ+$conjugateT i
+    </m>
+    </p>
+
+    
+
+    <p>
+      <answer name="conjugateMissingZeroAnswer">
+        <label>Identify the missing complex zero:</label>
+        $conjugateQ-$conjugateT i
+      </answer>
+    </p>
+
+    <p>
+      <answer name="conjugateLeastDegreeAnswer">
+        <label>Least possible degree:</label>
+        3
+      </answer>
+    </p>
+
+    <p>
+      Multiply the factors corresponding to the
+      conjugate complex zeros.
+    </p>
+
+    <answer name="conjugateQuadraticFactorAnswer" symbolicEquality>
+
+      <label>Resulting quadratic factor:</label>
+
+      x^2-2*$conjugateQ*x+$conjugateConstant
+
+    </answer>
+
+    <p>
+      Construct the polynomial in standard form.
+    </p>
+
+    <answer name="conjugatePolynomialStandardAnswer" symbolicEquality>
+
+      <label><m>f(x)=</m></label>
+
+      $conjugateFormula
+
+    </answer>
+
+  </problem>
+
+</problems>
+
+<section boxed>
+
+  <title>Exploring the Relationship Between Signs and Zeros</title>
+
+  <p>
+    Consider the family of quadratic functions:  <m>f(x)=x^2-4x+c</m>
+  </p>
+
+  <p>
+    Explore how changing the constant term affects
+    the zeros of the polynomial without changing
+    the signs of its coefficients.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <mathInput name="descExploreC" prefill="3">
+        <label><m>c=</m></label>
+        <description>
+          Enter 3, 4, or 5 to explore the graph.
+        </description>
+      </mathInput>
+
+      <p>Current polynomial:</p>
+
+      <me>f(x)=x^2-4x+$descExploreC</me>
+
+      <graph
+        size="small"
+        xMin="-2" xMax="6"
+        yMin="-3" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An upward-opening parabola representing
+          x squared minus four x plus the selected
+          constant c. Changing c translates the
+          parabola vertically.
+        </shortDescription>
+
+        <function styleNumber="1">
+          x^2-4x+$descExploreC
+        </function>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Change the value of <m>c</m> to 3, 4,
+        and 5. Observe the signs of the coefficients
+        and the corresponding graph.
+      </p>
+
+      <p>
+        <answer name="signChangesC3Answer">
+          <label>
+            How many sign changes occur when <m>c</m> is 3?
+          </label>
+          2
+        </answer>
+      </p>
+
+      <p>
+        <answer name="signChangesC4Answer">
+          <label>
+            How many sign changes occur when <m>c</m> is 4?
+          </label>
+          2
+        </answer>
+      </p>
+
+      <p>
+        <answer name="signChangesC5Answer">
+          <label>
+            How many sign changes occur when <m>c</m> is 5?
+          </label>
+          2
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    Use the graph and your knowledge of multiplicity
+    to complete the following table.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor">
+        Value of c
+      </cell>
+
+      <cell endBorder="minor">
+        Distinct Positive Zeros
+      </cell>
+
+      <cell endBorder="minor">
+        Positive Zeros Counting Multiplicity
+      </cell>
+
+      <cell>
+        Sign Changes
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">3</cell>
+
+      <cell endBorder="minor">
+        <answer name="distinctPositiveZerosC3Answer">
+          <shortDescription>
+            Number of distinct positive zeros
+            when c equals 3.
+          </shortDescription>
+          2
+        </answer>
+      </cell>
+
+      <cell endBorder="minor">
+        <answer name="positiveZerosMultiplicityC3Answer">
+          <shortDescription>
+            Number of positive zeros counting
+            multiplicity when c equals 3.
+          </shortDescription>
+          2
+        </answer>
+      </cell>
+
+      <cell>2</cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">4</cell>
+
+      <cell endBorder="minor">
+        <answer name="distinctPositiveZerosC4Answer">
+          <shortDescription>
+            Number of distinct positive zeros
+            when c equals 4.
+          </shortDescription>
+          1
+        </answer>
+      </cell>
+
+      <cell endBorder="minor">
+        <answer name="positiveZerosMultiplicityC4Answer">
+          <shortDescription>
+            Number of positive zeros counting
+            multiplicity when c equals 4.
+          </shortDescription>
+          2
+        </answer>
+      </cell>
+
+      <cell>2</cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">5</cell>
+
+      <cell endBorder="minor">
+        <answer name="distinctPositiveZerosC5Answer">
+          <shortDescription>
+            Number of distinct positive zeros
+            when c equals 5.
+          </shortDescription>
+          0
+        </answer>
+      </cell>
+
+      <cell endBorder="minor">
+        <answer name="positiveZerosMultiplicityC5Answer">
+          <shortDescription>
+            Number of positive zeros counting
+            multiplicity when c equals 5.
+          </shortDescription>
+          0
+        </answer>
+      </cell>
+
+      <cell>2</cell>
+
+    </row>
+
+  </tabular>
+
+  <p>
+    Based on your observations, although all three
+    polynomials have two sign changes, what possible
+    numbers of positive real zeros have you observed,
+    counting multiplicity?
+  </p>
+
+  <answer name="possiblePositiveZerosAnswer" unorderedCompare>
+
+    <label>Possible numbers of positive real zeros:</label>
+
+    <description>
+      Enter the distinct possible numbers
+      separated by commas.
+    </description>
+
+    0,2
+
+  </answer>
+</section>
+<problem boxed>
+
+  <title>Applying Descartes' Rule of Signs</title>
+
+  <setup>
+
+    <selectFromSequence name="descDegree"
+      from="5" to="7" step="2"/>
+
+    <selectFromSequence name="descA"
+      from="2" to="5"/>
+
+    <selectFromSequence name="descB"
+      from="2" to="6"/>
+
+    <selectFromSequence name="descC"
+      from="2" to="7"/>
+
+    <selectFromSequence name="descD"
+      from="1" to="6"/>
+
+    <selectFromSequence name="descSign"
+      from="-1" to="1" exclude="0"/>
+
+    <number name="descLeadingCoefficient">
+      $descSign*$descA
+    </number>
+
+    <number name="descNegLeadingCoefficient">
+      -$descLeadingCoefficient
+    </number>
+
+    <math name="descFormula"
+      simplify="numbersPreserveOrder">
+      $descLeadingCoefficient x^($descDegree)
+      -$descB x^4+$descC x^2-$descD
+    </math>
+
+    <math name="descNegativeFormula"
+      simplify="numbersPreserveOrder">
+      $descNegLeadingCoefficient x^($descDegree)
+      -$descB x^4+$descC x^2-$descD
+    </math>
+
+    <number name="descPositiveMax">
+      (5+$descSign)/2
+    </number>
+
+    <number name="descNegativeMax">
+      (5-$descSign)/2
+    </number>
+
+    <number name="descPositiveMin">
+      $descPositiveMax-2
+    </number>
+
+    <number name="descNegativeMin">
+      $descNegativeMax-2
+    </number>
+
+    <number name="descComplexOne">
+      $descDegree-$descPositiveMax-$descNegativeMax
+    </number>
+
+    <number name="descComplexTwo">
+      $descDegree-$descPositiveMax-$descNegativeMin
+    </number>
+
+    <number name="descComplexThree">
+      $descDegree-$descPositiveMin-$descNegativeMax
+    </number>
+
+    <number name="descComplexFour">
+      $descDegree-$descPositiveMin-$descNegativeMin
+    </number>
+
+  </setup>
+
+  <p>Consider the polynomial function: <m>f(x)=$descFormula</m></p>
+
+  
+
+  <p>
+    <answer name="descartesDegreeAnswer">
+      <label>What is the degree of the polynomial?</label>
+      $descDegree
+    </answer>
+  </p>
+
+
+  <answer name="descartesTotalZerosAnswer">
+    <label>Total number of zeros:</label>
+    $descDegree
+  </answer>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+<problem boxed>
+      <title>Positive Real Zeros</title>
+
+      <p>
+        To determine the possible number of positive
+        real zeros, examine the signs of the
+        coefficients of <m>f(x)</m>.
+      </p>
+
+      <me>f(x)=$descFormula</me>
+
+      <p>
+        <answer name="positiveSignChangesAnswer">
+          <label>
+            How many times do the signs change
+            between consecutive nonzero coefficients?
+          </label>
+          $descPositiveMax
+        </answer>
+      </p>
+
+      <p>
+        <answer name="positiveZerosMaximumAnswer">
+          <label>
+            Maximum possible number of
+            positive real zeros:
+          </label>
+          $descPositiveMax
+        </answer>
+      </p>
+
+      <p>
+        <answer name="positiveZerosPossibilitiesAnswer" unorderedCompare>
+
+          <label>
+            All possible numbers of positive real zeros:
+          </label>
+
+          <description>
+            Enter the possible numbers separated
+            by commas. Include zero if applicable.
+          </description>
+
+          $descPositiveMax,$descPositiveMin
+
+        </answer>
+      </p>
+</problem>
+    </stack>
+
+    <stack>
+<problem boxed>
+      <title>Negative Real Zeros</title>
+
+      <p>
+        To determine the possible number of negative
+        real zeros, replace every occurrence of
+        <m>x</m> with <m>-x</m> and simplify.
+      </p>
+
+      <p>
+        <answer name="negativePolynomialAnswer" symbolicEquality>
+
+          <label><m>f(-x)=</m></label>
+
+          $descNegativeFormula
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="negativeSignChangesAnswer">
+          <label>
+            How many times do the signs change
+            between consecutive nonzero coefficients
+            of <m>f(-x)</m>?
+          </label>
+          $descNegativeMax
+        </answer>
+      </p>
+
+      <p>
+        <answer name="negativeZerosMaximumAnswer">
+          <label>
+            Maximum possible number of
+            negative real zeros:
+          </label>
+          $descNegativeMax
+        </answer>
+      </p>
+      <p>
+        <answer name="negativeZerosPossibilitiesAnswer" unorderedCompare>
+
+          <label>
+            All possible numbers of negative real zeros:
+          </label>
+
+          <description>
+            Enter the possible numbers separated
+            by commas. Include zero if applicable.
+          </description>
+
+          $descNegativeMax,$descNegativeMin
+
+        </answer>
+      </p>
+</problem>
+    </stack>
+
+  </sideBySide>
+</problem>
+ 
+
+  <problem boxed>
+<title>Applying Polynomial Equations</title>
+    <setup>
+
+      <selectFromSequence name="boxScale"
+        from="1" to="2"/>
+
+      <number name="boxWidth">
+        12*$boxScale
+      </number>
+
+      <number name="boxLength">
+        22*$boxScale
+      </number>
+
+      <number name="boxVolume">
+        288*$boxScale^3
+      </number>
+
+      <number name="boxRootOne">
+        2*$boxScale
+      </number>
+
+      <number name="boxRootTwo">
+        3*$boxScale
+      </number>
+
+      <number name="boxRootThree">
+        12*$boxScale
+      </number>
+
+      <number name="boxDomainEnd">
+        6*$boxScale
+      </number>
+
+      <math name="boxPolynomial"
+        expand simplify="numbersPreserveOrder">
+        x($boxLength-2x)($boxWidth-2x)
+      </math>
+
+      <math name="boxEquation"
+        expand simplify="numbersPreserveOrder">
+        x($boxLength-2x)($boxWidth-2x)-$boxVolume
+      </math>
+
+    </setup>
+
+    <p>
+      A student is designing an open-top gift box
+      for a school fundraiser using a rectangular
+      sheet of cardboard measuring
+      $boxLength inches by $boxWidth inches.
+      Squares of side length <m>x</m> are cut from
+      each corner, and the sides are folded upward.
+    </p>
+
+    <p>
+      The box must have a volume of
+      $boxVolume cubic inches.
+    </p>
+
+    <p>
+      Write a polynomial function representing
+      the volume of the box.
+    </p>
+
+    <answer name="boxVolumeFunctionAnswer" symbolicEquality>
+
+      <label><m>V(x)=</m></label>
+
+      x($boxLength-2x)($boxWidth-2x)
+
+    </answer>
+
+    <p>
+      Determine the physically meaningful domain
+      of the volume function.
+    </p>
+
+    <answer name="boxVolumeDomainAnswer">
+
+      <label>Domain:</label>
+
+      <description>
+        Use interval notation. The dimensions
+        of the box must be positive.
+      </description>
+
+      (0,$boxDomainEnd)
+
+    </answer>
+
+    <p>
+      Write the polynomial equation in the form
+      <m>P(x)=0</m> that must be solved to
+      obtain the required volume.
+    </p>
+
+    <answer name="boxPolynomialEquationAnswer" symbolicEquality>
+
+      <label><m>P(x)=</m></label>
+
+      $boxEquation
+
+    </answer>
+
+    <p>
+      Solve the polynomial equation algebraically.
+    </p>
+
+    <answer name="boxAllRealSolutionsAnswer" unorderedCompare>
+
+      <label>All real solutions:</label>
+
+      <description>
+        Enter all x-values separated by commas.
+      </description>
+
+      $boxRootOne,$boxRootTwo,$boxRootThree
+
+    </answer>
+
+    <p>
+      Which solutions are physically meaningful
+      for the box dimensions?
+    </p>
+
+    <answer name="boxAcceptableSolutionsAnswer" unorderedCompare>
+
+      <label>Acceptable solutions:</label>
+
+      <description>
+        Enter the side lengths in inches,
+        separated by commas.
+      </description>
+
+      $boxRootOne,$boxRootTwo
+
+    </answer>
+
+
+  </problem>
+
+
+</document>
