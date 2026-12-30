@@ -1,0 +1,3023 @@
+<document>
+  <title>Exploring Graphs of Polynomial Functions</title>
+<section boxed>
+  <title>Learning Target</title>
+  <p>
+  I can use the algebraic structure of a polynomial
+  to determine its zeros, multiplicities, end behavior,
+  and graph, and apply the Intermediate Value Theorem
+  to determine whether a zero exists within an interval.
+</p>
+</section>
+  <cascade>
+<section>
+
+  <title>Recognizing Characteristics of Polynomial Graphs</title>
+
+  <p>
+    Observe the following two polynomial graphs.
+    Compare their intercepts, end behavior,
+    and behavior near the x-axis.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <section boxed>
+
+      <title>Graph of <m>f</m></title>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="4"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A cubic polynomial crossing the x-axis
+          at negative 2, zero, and positive 2.
+          The left end extends downward and
+          the right end extends upward.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          x^3-4x
+
+        </function>
+
+      </graph>
+
+      <p>
+        <answer unorderedCompare>
+
+          <label><m>x</m>-intercepts:</label>
+
+          <description>
+            Enter ordered pairs separated by commas.
+          </description>
+
+          (-2,0),(0,0),(2,0)
+
+        </answer>
+      </p>
+
+      <p>
+        As <m>x\rightarrow-\infty</m>,
+
+        <answer>
+          <label><m>f(x)\rightarrow</m></label>
+          -infinity
+        </answer>.
+      </p>
+
+      <p>
+        As <m>x\rightarrow\infty</m>,
+
+        <answer>
+          <label><m>f(x)\rightarrow</m></label>
+          infinity
+        </answer>.
+      </p>
+
+      <p>
+        <answer>
+
+          <label>
+            Number of times the graph crosses
+            the <m>x</m>-axis:
+          </label>
+
+          3
+
+        </answer>
+      </p>
+<p>
+        <answer>
+
+          <label>
+            Number of times the graph touches
+            the <m>x</m>-axis without crossing:
+          </label>
+
+          0
+
+        </answer>
+      </p>
+    </section>
+
+
+    <section boxed>
+
+      <title>Graph of <m>g</m></title>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="4"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A fourth-degree polynomial.
+          The graph crosses the x-axis at
+          negative 2 and positive 2 and touches
+          the x-axis at zero.
+          Both ends extend downward.
+        </shortDescription>
+
+        <function styleNumber="2">
+
+          -x^4+4x^2
+
+        </function>
+
+      </graph>
+
+      <p>
+        <answer unorderedCompare>
+
+          <label><m>x</m>-intercepts:</label>
+
+          <description>
+            Enter ordered pairs separated by commas.
+          </description>
+
+          (-2,0),(0,0),(2,0)
+
+        </answer>
+      </p>
+
+      <p>
+        As <m>x\rightarrow-\infty</m>,
+
+        <answer>
+          <label><m>g(x)\rightarrow</m></label>
+          -infinity
+        </answer>.
+      </p>
+
+      <p>
+        As <m>x\rightarrow\infty</m>,
+
+        <answer>
+          <label><m>g(x)\rightarrow</m></label>
+          -infinity
+        </answer>.
+      </p>
+
+      <p>
+        <answer>
+
+          <label>
+            Number of times the graph crosses
+            the <m>x</m>-axis:
+          </label>
+
+          2
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>
+            Number of times the graph touches
+            the <m>x</m>-axis without crossing:
+          </label>
+
+          1
+
+        </answer>
+      </p>
+
+    </section>
+
+  </sideBySide>
+
+  <aside>
+
+    <title>Characteristics of Polynomial Graphs</title>
+
+    <ul>
+
+      <li>The domain is all real numbers.</li>
+
+      <li>The graph is continuous.</li>
+
+      <li>
+        The graph is smooth, without sharp corners
+        or cusps.
+      </li>
+
+      <li>
+        A zero corresponds to an <m>x</m>-intercept.
+      </li>
+
+      <li>
+        The graph may cross or touch the <m>x</m>-axis
+        at a zero.
+      </li>
+
+      <li>
+        End behavior depends on the degree
+        and leading coefficient.
+      </li>
+
+    </ul>
+
+  </aside>
+
+</section>
+  
+
+  <problem boxed>
+<title>Connecting Factors and Zeros</title>
+    <setup>
+
+      <selectFromSequence name="zeroA"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="zeroR1"
+        from="-4" to="-1"/>
+
+      <selectFromSequence name="zeroR2"
+        from="2" to="5"/>
+
+      <number name="zeroB">
+        -$zeroA*($zeroR1+$zeroR2)
+      </number>
+
+      <number name="zeroC">
+        $zeroA*$zeroR1*$zeroR2
+      </number>
+
+      <math name="zeroExpanded"
+        simplify="numbersPreserveOrder">
+
+        $zeroA x^3+$zeroB x^2+$zeroC x
+
+      </math>
+
+      <math name="zeroFactored"
+        simplify="numbersPreserveOrder">
+
+        $zeroA x(x-$zeroR1)(x-$zeroR2)
+
+      </math>
+
+      <number name="zeroGraphBound">
+        25
+      </number>
+
+    </setup>
+
+
+    <p>
+      Consider the polynomial function: <m>f(x)=$zeroExpanded</m>
+    </p>
+
+    
+
+  <p>  <answer name="zeroGCAnswer">
+
+      <label>Find the greatest common factor:</label>
+
+      abs($zeroA)x
+
+    </answer></p>
+
+
+    <p>
+
+    <answer
+      name="zeroFactorAnswer"
+      symbolicEquality
+      simplifyOnCompare="numbers">
+
+      <label>Factor the polynomial completely <m>f(x)=</m></label>
+
+      $zeroFactored
+
+    </answer></p>
+
+    <answer name="zeroRootsAnswer" unorderedCompare>
+
+      <label>Zeros:</label>
+
+      <description>
+        Enter all <m>x</m>-values separated by commas.
+      </description>
+
+      $zeroR1,0,$zeroR2
+
+    </answer>
+
+
+    <conditionalContent
+      condition="$zeroRootsAnswer.creditAchieved=1">
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <graph
+            size="small"
+            xMin="-6" xMax="6"
+            yMin="-$zeroGraphBound"
+            yMax="$zeroGraphBound"
+            grid="1 5"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              Graph of the randomized cubic polynomial
+              with its three real x-intercepts marked.
+            </shortDescription>
+
+            <function styleNumber="1">
+
+              $zeroExpanded
+
+            </function>
+
+            <point coords="($zeroR1,0)" fixed
+              styleNumber="2"/>
+
+            <point coords="(0,0)" fixed
+              styleNumber="2"/>
+
+            <point coords="($zeroR2,0)" fixed
+              styleNumber="2"/>
+
+          </graph>
+
+        </stack>
+
+
+        <stack>
+
+          <p>
+            Compare the graph with the factors.
+          </p>
+
+          <p>
+            <answer>
+
+              <label>Degree:</label>
+
+              3
+
+            </answer>
+          </p>
+
+          <p>
+            <answer>
+
+              <label>Leading coefficient:</label>
+
+              $zeroA
+
+            </answer>
+          </p>
+
+          <p>
+            <answer unorderedCompare>
+
+              <label><m>x</m>-intercepts:</label>
+
+              <description>
+                Enter ordered pairs separated by commas.
+              </description>
+
+              ($zeroR1,0),(0,0),($zeroR2,0)
+
+            </answer>
+          </p>
+
+          <p>
+            Does the graph cross or touch the <m>x</m>-axis
+            at these zeros?
+          </p>
+
+          <answer>
+
+            <choice credit="1">Crosses at all three zeros</choice>
+
+            <choice>Touches at all three zeros</choice>
+
+            <choice>Crosses at two and touches at one</choice>
+
+          </answer>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+
+  </problem>
+
+  <section>
+
+  <title>Exploring Multiplicity</title>
+
+  <p>
+    Consider a polynomial function with two factors.
+    Change the exponents of the factors and observe
+    what happens near each zero.
+  </p>
+
+
+  <sideBySide widths="50% 46%">
+
+    <stack>
+
+      <mathInput name="multiK" prefill="1">
+
+        <label>Leading coefficient:</label>
+
+        <description>
+          Enter 1 or -1.
+        </description>
+
+      </mathInput>
+
+      <mathInput name="multiM" prefill="1">
+
+        <label><m>m=</m></label>
+
+        <description>
+          Enter a positive integer from 1 to 4.
+        </description>
+
+      </mathInput>
+
+      <mathInput name="multiN" prefill="2">
+
+        <label><m>n=</m></label>
+
+        <description>
+          Enter a positive integer from 1 to 4.
+        </description>
+
+      </mathInput>
+
+
+      <math name="multiFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $multiK*(x+1)^$multiM*(x-1)^$multiN
+
+      </math>
+
+      <me>f(x)=$multiFormula</me>
+
+
+      <graph
+        size="medium"
+        xMin="-3" xMax="3"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Graph of a polynomial with zeros
+          at negative 1 and positive 1.
+          Changing the exponent of either factor
+          changes the behavior near its zero.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $multiFormula
+
+        </function>
+
+        <point coords="(-1,0)" fixed styleNumber="2"/>
+
+        <point coords="(1,0)" fixed styleNumber="2"/>
+
+      </graph>
+
+    </stack>
+
+
+    <stack>
+
+      <p>
+        <answer>
+
+          <label>
+            Multiplicity of the zero at <m>x=-1</m>:
+          </label>
+
+          $multiM
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <choiceInput inline>
+
+            <label>
+              At <m>x=-1</m>, the graph
+            </label>
+
+            <choice credit="(-1)^($multiM) = -1">
+              crosses the <m>x</m>-axis
+            </choice>
+
+            <choice credit="(-1)^($multiM) = 1">
+              touches and turns
+            </choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+
+      <p>
+        <answer>
+
+          <label>
+            Multiplicity of the zero at <m>x=1</m>:
+          </label>
+
+          $multiN
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <choiceInput inline>
+
+            <label>
+              At <m>x=1</m>, the graph
+            </label>
+
+            <choice credit="(-1)^($multiN) = -1">
+              crosses the <m>x</m>-axis
+            </choice>
+
+            <choice credit="(-1)^($multiN) = 1">
+              touches and turns
+            </choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+
+      <p>
+        <answer>
+
+          <label>Degree of the polynomial:</label>
+
+          <math simplify>
+            $multiM+$multiN
+          </math>
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <p>
+    Think and discuss:
+  </p>
+
+  <ul>
+
+    <li>
+      Does changing the multiplicity change the
+      location of the zero?
+    </li>
+
+    <li>
+      What happens when the multiplicity changes
+      from 1 to 3?
+    </li>
+
+    <li>
+      What happens when the multiplicity changes
+      from 2 to 4?
+    </li>
+
+    <li>
+      Does changing the sign of the leading
+      coefficient change whether the graph
+      crosses or touches a zero?
+    </li>
+
+  </ul>
+
+
+  <aside>
+
+    <title>Understanding Multiplicity</title>
+
+    <p>
+      If <m>(x-r)^m</m> is a factor of a polynomial,
+      and the remaining factors are nonzero at
+      <m>x=r</m>, then r is a zero of multiplicity m.
+    </p>
+
+    <ul>
+
+      <li>
+        Odd multiplicity: the graph crosses
+        the <m>x</m>-axis.
+      </li>
+
+      <li>
+        Even multiplicity: the graph touches
+        the <m>x</m>-axis and turns.
+      </li>
+
+      <li>
+        Higher multiplicities produce flatter
+        behavior near the corresponding zero.
+      </li>
+
+    </ul>
+
+    <p>
+      The multiplicity is the number of times
+      a particular linear factor occurs.
+    </p>
+
+  </aside>
+
+</section>
+  <section>
+
+  <title>Exploring Degree and Turning Points</title>
+
+  <p>
+    A turning point occurs when a graph changes
+    from increasing to decreasing or from
+    decreasing to increasing.
+  </p>
+
+  <p>
+    Compare the following polynomial functions.
+  </p>
+
+
+  <sideBySide widths="48% 48%">
+
+    <section boxed>
+
+      <title>Function <m>f</m></title>
+
+      <me>f(x)=x^3</me>
+
+      <graph
+        size="small"
+        xMin="-3" xMax="3"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The parent cubic function.
+          The graph is increasing throughout
+          its domain and has no turning points.
+        </shortDescription>
+
+        <function styleNumber="1">
+          x^3
+        </function>
+
+      </graph>
+
+      <p>
+        <answer>
+          <label>Degree:</label>
+          3
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Number of turning points:</label>
+          0
+        </answer>
+      </p>
+
+    </section>
+
+
+    <section boxed>
+
+      <title>Function <m>g</m></title>
+
+      <me>g(x)=x^3-3x</me>
+
+      <graph
+        size="small"
+        xMin="-3" xMax="3"
+        yMin="-8" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A cubic polynomial with a local maximum
+          at negative 1 comma 2 and a local minimum
+          at 1 comma negative 2.
+        </shortDescription>
+
+        <function styleNumber="2">
+          x^3-3x
+        </function>
+
+      </graph>
+
+      <p>
+        <answer>
+          <label>Degree:</label>
+          3
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Number of turning points:</label>
+          2
+        </answer>
+      </p>
+
+    </section>
+
+  </sideBySide>
+
+
+  <sideBySide widths="48% 48%">
+
+    <section boxed>
+
+      <title>Function h</title>
+
+      <me>h(x)=x^4</me>
+
+      <graph
+        size="small"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A fourth-degree power function
+          with one turning point at the origin.
+        </shortDescription>
+
+        <function styleNumber="1">
+          x^4
+        </function>
+
+      </graph>
+
+      <p>
+        <answer>
+          <label>Degree:</label>
+          4
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Number of turning points:</label>
+          1
+        </answer>
+      </p>
+
+    </section>
+
+
+    <section boxed>
+
+      <title>Function p</title>
+
+      <me>p(x)=(x^2-1)^2</me>
+
+      <graph
+        size="small"
+        xMin="-3" xMax="3"
+        yMin="-3" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A fourth-degree polynomial
+          with two local minima and one
+          local maximum.
+        </shortDescription>
+
+        <function styleNumber="2">
+          (x^2-1)^2
+        </function>
+
+      </graph>
+
+      <p>
+        <answer>
+          <label>Degree:</label>
+          4
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Number of turning points:</label>
+          3
+        </answer>
+      </p>
+
+    </section>
+
+  </sideBySide>
+
+
+  <p>
+    Think and discuss:
+    How can two polynomial functions have
+    the same degree but different numbers
+    of turning points?
+  </p>
+
+
+  <aside>
+
+    <title>Degree and Turning Points</title>
+
+    <p>
+      A polynomial function of degree
+      <m>n\geq1</m> can have at most
+      <m>n-1</m> turning points.
+    </p>
+
+    <p>
+      The degree determines the maximum possible
+      number of turning points, not necessarily
+      the actual number.
+    </p>
+
+  </aside>
+
+    <setup>
+
+      <selectFromSequence name="turnDegree"
+        from="4" to="10"/>
+
+      <number name="turnMaximum">
+
+        $turnDegree-1
+
+      </number>
+
+      <selectFromSequence name="turnCount"
+        from="3" to="8"/>
+
+      <number name="turnMinDegree">
+
+        $turnCount+1
+
+      </number>
+
+    </setup>
+
+
+    <p>
+
+    <answer><label>A polynomial function has degree $turnDegree.
+      What is the maximum possible number of
+      turning points?</label>$turnMaximum</answer></p>
+
+
+    <p>
+    <answer><label>The graph of a polynomial function has
+      $turnCount turning points.
+      What is the least possible degree?</label>$turnMinDegree</answer></p>
+
+
+    <p>
+    <answer shuffleOrder>
+<label>A polynomial of degree 5 has exactly
+      one turning point. Is this possible?</label>
+      <choice>Yes</choice>
+
+      <choice credit="1">No</choice>
+
+    </answer></p>
+
+    <p>
+      Think and discuss:
+      Why should we consider end behavior
+      as well as the maximum possible number
+      of turning points?
+    </p>
+
+</section>
+  
+  <problem boxed>
+<title>From Algebraic Structure to Polynomial Graphs</title>
+    <setup>
+
+      <selectFromSequence name="polyA"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="polyR1"
+        from="-2" to="-1"/>
+
+      <selectFromSequence name="polyR2"
+        from="1" to="2"/>
+
+      <number name="polyB">
+
+        -$polyA*($polyR1+$polyR2)
+
+      </number>
+
+      <number name="polyC">
+
+        $polyA*$polyR1*$polyR2
+
+      </number>
+
+      <math name="polyStandard"
+        simplify="numbersPreserveOrder">
+
+        $polyA x^4+$polyB x^3+$polyC x^2
+
+      </math>
+
+      <math name="polyFactored"
+        simplify="numbersPreserveOrder">
+
+        $polyA x^2(x-$polyR1)(x-$polyR2)
+
+      </math>
+
+    </setup>
+
+
+    <p>Consider the polynomial function:  <m>f(x)=$polyStandard</m></p>
+
+    <p>
+      Determine the characteristics algebraically
+      before constructing the graph.
+    </p>
+
+
+    <p>
+      Factor the polynomial completely.
+    </p>
+
+    <answer
+      name="polyFactorAnswer"
+      symbolicEquality
+      simplifyOnCompare="numbers">
+
+      <label><m>f(x)=</m></label>
+
+      $polyFactored
+
+    </answer>
+
+
+    <p>
+      <answer>
+
+        <label>Degree:</label>
+
+        4
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Leading coefficient:</label>
+
+        $polyA
+
+      </answer>
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Zeros:</label>
+
+        <description>
+          Enter all distinct <m>x</m>-values separated by commas.
+        </description>
+
+        $polyR1,0,$polyR2
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label><m>y</m>-intercept:</label>
+
+        <description>
+          Enter the intercept as an ordered pair.
+        </description>
+
+        (0,0)
+
+      </answer>
+    </p>
+
+
+    <p>
+      Complete the following information
+      about the zeros.
+    </p>
+
+
+    <tabular
+      topBorder="major"
+      bottomBorder="major"
+      startBorder="major"
+      endBorder="major">
+
+      <row bottomBorder="major">
+
+        <cell endBorder="major">Zero</cell>
+
+        <cell endBorder="major">Multiplicity</cell>
+
+        <cell endBorder="major">Graph Behavior</cell>
+
+      </row>
+
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+
+          <answer>
+            <shortDescription>Smallest zero.</shortDescription>
+            $polyR1
+          </answer>
+
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+            <shortDescription>Multiplicity of the smallest zero.</shortDescription>
+            1
+          </answer>
+
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+
+            <choiceInput inline>
+
+              <shortDescription>Behavior at the smallest zero.</shortDescription>
+
+              <choice credit="1">Crosses</choice>
+
+              <choice>Touches and turns</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="major">
+
+          <answer>
+            <shortDescription>Middle zero.</shortDescription>
+            0
+          </answer>
+
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+            <shortDescription>Multiplicity of the middle zero.</shortDescription>
+            2
+          </answer>
+
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+
+            <choiceInput inline>
+
+              <shortDescription>Behavior at the middle zero.</shortDescription>
+
+              <choice>Crosses</choice>
+
+              <choice credit="1">Touches and turns</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+
+      <row bottomBorder="major">
+
+        <cell endBorder="major">
+
+          <answer>
+            <shortDescription>Largest zero.</shortDescription>
+            $polyR2
+          </answer>
+
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+            <shortDescription>Multiplicity of the largest zero.</shortDescription>
+            1
+          </answer>
+
+        </cell>
+
+        <cell endBorder="major">
+
+          <answer>
+
+            <choiceInput inline>
+
+              <shortDescription>Behavior at the largest zero.</shortDescription>
+
+              <choice credit="1">Crosses</choice>
+
+              <choice>Touches and turns</choice>
+
+            </choiceInput>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+
+    <p>
+      Determine the end behavior of the function.
+    </p>
+
+    <p>
+      As <m>x\rightarrow-\infty</m>,
+
+      <answer>
+
+        <choiceInput inline>
+
+          <label><m>f(x)\rightarrow</m></label>
+
+          <choice credit="$polyA > 0"><m>\infty</m></choice>
+
+          <choice credit="$polyA &lt; 0"><m>-\infty</m></choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+
+    <p>
+      As <m>x\rightarrow\infty</m>,
+
+      <answer>
+
+        <choiceInput inline>
+
+          <label><m>f(x)\rightarrow</m></label>
+
+          <choice credit="$polyA > 0"><m>\infty</m></choice>
+
+          <choice credit="$polyA &lt; 0"><m>-\infty</m></choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+
+    <p>
+      <answer>
+
+        <label>Maximum possible number of turning points:</label>
+
+        3
+
+      </answer>
+    </p>
+
+
+    <p>
+      Determine where the function is positive
+      and where it is negative.
+      Use interval notation.
+    </p>
+
+
+    <conditionalContent>
+
+      <case condition="$polyA > 0">
+
+        <p>
+          <answer>
+
+            <label><m>f(x)>0</m>:</label>
+
+            <description>
+              Enter open intervals using unions.
+            </description>
+
+            (-infinity,$polyR1) union ($polyR2,infinity)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label><m>f(x)&lt;0</m>:</label>
+
+            <description>
+              Enter open intervals using unions.
+            </description>
+
+            ($polyR1,0) union (0,$polyR2)
+
+          </answer>
+        </p>
+
+      </case>
+
+
+      <else>
+
+        <p>
+          <answer>
+
+            <label><m>f(x)>0</m>:</label>
+
+            <description>
+              Enter open intervals using unions.
+            </description>
+
+            ($polyR1,0) union (0,$polyR2)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+
+            <label><m>f(x)&lt;0</m>:</label>
+
+            <description>
+              Enter open intervals using unions.
+            </description>
+
+            (-infinity,$polyR1) union ($polyR2,infinity)
+
+          </answer>
+        </p>
+
+      </else>
+
+    </conditionalContent>
+
+
+    <hr/>
+
+
+    <p>
+      Use the graph builder below to construct and verify your graph from the characteristics you determined.
+    </p>
+
+
+    <sideBySide widths="55% 41%" vAlign="top">
+
+      <stack>
+
+        <math name="studentPolynomial"
+          simplify="numbersPreserveOrder" hide>
+
+          $studentPolyA*
+          (x-$studentPolyR1)^$studentPolyM1*
+          (x-$studentPolyR2)^$studentPolyM2*
+          (x-$studentPolyR3)^$studentPolyM3
+
+        </math>
+
+
+        <graph
+          size="medium"
+          xMin="-5" xMax="5"
+          yMin="-16" yMax="16"
+          grid="1 2"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            Student-constructed polynomial graph.
+            Its shape is determined by the leading
+            coefficient, zeros, and multiplicities
+            entered in the graph builder.
+          </shortDescription>
+
+          <function styleNumber="1">
+
+            $studentPolynomial
+
+          </function>
+
+          <point
+            coords="($studentPolyR1,0)"
+            fixed styleNumber="2"/>
+
+          <point
+            coords="($studentPolyR2,0)"
+            fixed styleNumber="2"/>
+
+          <point
+            coords="($studentPolyR3,0)"
+            fixed styleNumber="2"/>
+
+        </graph>
+
+
+        <p>Your constructed polynomial:</p>
+
+        <me>p(x)=$studentPolynomial</me>
+
+
+        <answer name="studentPolyGraphAnswer">
+
+          <shortDescription>
+            Submit the constructed polynomial graph.
+          </shortDescription>
+
+          <award
+            referencesAreResponses="$studentPolyA $studentPolyR1 $studentPolyR2 $studentPolyR3 $studentPolyM1 $studentPolyM2 $studentPolyM3">
+
+            <when>
+
+              $studentPolyA=$polyA
+
+              and $studentPolyR1=$polyR1
+
+              and $studentPolyR2=0
+
+              and $studentPolyR3=$polyR2
+
+              and $studentPolyM1=1
+
+              and $studentPolyM2=2
+
+              and $studentPolyM3=1
+
+            </when>
+
+          </award>
+
+        </answer>
+
+      </stack>
+
+
+      <stack>
+
+        <title>Graph Builder</title>
+
+        <p>
+          Enter the zeros from least to greatest.
+          Enter a positive integer multiplicity
+          for each zero.
+        </p>
+
+
+        <mathInput name="studentPolyA" prefill="1">
+
+          <label>Leading coefficient:</label>
+
+        </mathInput>
+
+
+        <hr/>
+
+        <mathInput name="studentPolyR1" prefill="-1">
+
+          <label>Smallest zero:</label>
+
+        </mathInput>
+
+        <mathInput name="studentPolyM1" prefill="1">
+
+          <label>Multiplicity:</label>
+
+        </mathInput>
+
+
+        <hr/>
+
+        <mathInput name="studentPolyR2" prefill="0">
+
+          <label>Middle zero:</label>
+
+        </mathInput>
+
+        <mathInput name="studentPolyM2" prefill="1">
+
+          <label>Multiplicity:</label>
+
+        </mathInput>
+
+
+        <hr/>
+
+        <mathInput name="studentPolyR3" prefill="1">
+
+          <label>Largest zero:</label>
+
+        </mathInput>
+
+        <mathInput name="studentPolyM3" prefill="1">
+
+          <label>Multiplicity:</label>
+
+        </mathInput>
+
+      </stack>
+
+    </sideBySide>
+
+
+    <p>
+      Think and discuss:
+      How did factoring help you determine
+      the shape of the graph without
+      calculating a large table of values?
+    </p>
+
+  </problem>
+
+  <problem boxed>
+<title>Exploring the Intermediate Value Theorem</title>
+    <setup>
+
+      <selectFromSequence name="ivtC"
+        from="9" to="24"/>
+
+      <math name="ivtFormula"
+        simplify="numbersPreserveOrder">
+
+        x^3-$ivtC
+
+      </math>
+
+      <number name="ivtLeftValue">
+
+        8-$ivtC
+
+      </number>
+
+      <number name="ivtRightValue">
+
+        27-$ivtC
+
+      </number>
+
+    </setup>
+
+
+    <p>Consider the polynomial function: <m>f(x)=$ivtFormula</m>.</p>
+
+    <p>
+      Without solving the equation
+      <m>f(x)=0</m>, determine whether
+      a real zero exists between 2 and 3.
+    </p>
+
+
+    <p>
+      <answer name="ivtLeftAnswer">
+
+        <label><m>f(2)=</m></label>
+
+        $ivtLeftValue
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="ivtRightAnswer">
+
+        <label><m>f(3)=</m></label>
+
+        $ivtRightValue
+
+      </answer>
+    </p>
+
+
+    <p>
+      <answer name="ivtSignAnswer">
+
+        <choiceInput inline>
+
+          <label>The function values have</label>
+
+          <choice>The same sign</choice>
+
+          <choice credit="1">Opposite signs</choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+
+    <p>
+      <answer name="ivtConclusionAnswer">
+
+        <label>
+          What can you conclude about the function
+          on the interval <m>(2,3)</m>?
+        </label>
+
+        <choice credit="1">
+          At least one real zero exists.
+        </choice>
+
+        <choice>
+          No real zeros exist.
+        </choice>
+
+        <choice>
+          Exactly two real zeros exist.
+        </choice>
+
+        <choice>
+          The information gives no guarantee
+          that a real zero exists.
+        </choice>
+
+      </answer>
+    </p>
+
+
+    <conditionalContent
+      condition="$ivtLeftAnswer.creditAchieved=1 and
+      $ivtRightAnswer.creditAchieved=1 and
+      $ivtConclusionAnswer.creditAchieved=1">
+
+
+      <sideBySide widths="52% 44%">
+
+        <stack>
+
+          <graph
+            size="medium"
+            xMin="1" xMax="4"
+            yMin="-20" yMax="22"
+            grid="1 2"
+            fixAxes="true"
+            showNavigation="false">
+
+            <shortDescription>
+              A continuous cubic polynomial on
+              the interval from 2 to 3.
+              Its left endpoint is below the <m>x</m>-axis
+              and its right endpoint is above.
+              A horizontal line represents an
+              adjustable target output.
+            </shortDescription>
+
+            <function
+              domain="[2,3]"
+              styleNumber="1">
+
+              $ivtFormula
+
+            </function>
+
+            <point
+              coords="(2,$ivtLeftValue)"
+              fixed styleNumber="2">
+
+              <label>A</label>
+
+            </point>
+
+            <point
+              coords="(3,$ivtRightValue)"
+              fixed styleNumber="2">
+
+              <label>B</label>
+
+            </point>
+
+
+            <line
+              through="(1,$ivtTargetInput)
+              (4,$ivtTargetInput)"
+              draggable="false"
+              lineStyle="dashed"
+              styleNumber="3"/>
+
+          </graph>
+
+        </stack>
+
+
+        <stack>
+
+          <p>
+            Change the target output.
+          </p>
+
+          <mathInput name="ivtTargetInput" prefill="0">
+
+            <label><m>y=</m></label>
+
+            <description>
+              Enter a target output value
+              for the horizontal line.
+            </description>
+
+          </mathInput>
+
+          <p>
+            The endpoint outputs are
+            <m>f(2)=$ivtLeftValue</m> and
+            <m>f(3)=$ivtRightValue</m>.
+          </p>
+
+          <conditionalContent>
+
+            <case condition="$ivtTargetInput > $ivtLeftValue and
+              $ivtTargetInput &lt; $ivtRightValue">
+
+              <p>
+                The target output lies strictly
+                between the endpoint outputs.
+                The continuous graph must attain
+                this output between 2 and 3.
+              </p>
+
+            </case>
+
+            <case condition="$ivtTargetInput = $ivtLeftValue or
+              $ivtTargetInput = $ivtRightValue">
+
+              <p>
+                The target output is attained
+                at an endpoint.
+              </p>
+
+            </case>
+
+            <else>
+
+              <p>
+                The target output lies outside
+                the interval between the
+                endpoint outputs.
+                The Intermediate Value Theorem
+                does not guarantee this output
+                on the interval.
+              </p>
+
+            </else>
+
+          </conditionalContent>
+
+        </stack>
+
+      </sideBySide>
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <aside>
+
+    <title>Intermediate Value Theorem</title>
+
+    <p>
+      If a function <m>f</m> is continuous on the
+      closed interval <m>[a,b]</m>, then every
+      value N between <m>f(a)</m> and <m>f(b)</m>
+      occurs as a function value at some input
+      <m>c\in[a,b]</m>.
+    </p>
+
+    <p>
+      In particular, if <m>f(a)</m> and <m>f(b)</m>
+      have opposite signs, then there is
+      at least one value <m>c\in(a,b)</m>
+      such that
+    </p>
+
+    <me>f(c)=0</me>
+
+    <p>
+      The theorem guarantees the existence
+      of a zero. It does not necessarily
+      determine its exact location or how
+      many zeros exist.
+    </p>
+
+  </aside>
+
+  <problem boxed>
+
+  <title>Does the Absence of a Sign Change Mean No Zeros?</title>
+
+  <setup>
+
+    <selectFromSequence name="ivtSameR"
+      from="-3" to="3" exclude="0"/>
+
+    <number name="ivtSameLeft">
+
+      $ivtSameR-2
+
+    </number>
+
+    <number name="ivtSameRight">
+
+      $ivtSameR+2
+
+    </number>
+
+    <math name="ivtSameFormula"
+      simplify="numbersPreserveOrder">
+
+      (x-$ivtSameR)^2-1
+
+    </math>
+
+  </setup>
+
+
+  <p>
+    Consider the continuous function
+    <m>g(x)=$ivtSameFormula</m>
+    on the interval
+    <m>[$ivtSameLeft,$ivtSameRight]</m>.
+  </p>
+
+
+  <p>
+    <answer>
+
+      <label><m>g($ivtSameLeft)=</m></label>
+
+      3
+
+    </answer>
+  </p>
+
+  <p>
+    <answer>
+
+      <label><m>g($ivtSameRight)=</m></label>
+
+      3
+
+    </answer>
+  </p>
+
+
+  <answer name="ivtSameSignAnswer" shuffleOrder>
+
+    <label>
+      Based only on the endpoint values,
+      what can you conclude about the zeros
+      within this interval?
+    </label>
+
+    <choice>
+      There are no real zeros.
+    </choice>
+
+    <choice>
+      There are exactly two real zeros.
+    </choice>
+
+    <choice credit="1">
+      The endpoint values do not determine
+      whether a zero exists.
+    </choice>
+
+    <choice>
+      There must be exactly one real zero.
+    </choice>
+
+  </answer>
+
+
+  <conditionalContent
+    condition="$ivtSameSignAnswer.creditAchieved=1">
+
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-6" xMax="6"
+          yMin="-3" yMax="8"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An upward-opening parabola with
+            two positive endpoint outputs
+            and a negative minimum value.
+            The graph crosses the x-axis twice
+            between the endpoints.
+          </shortDescription>
+
+          <function
+            domain="[$ivtSameLeft,$ivtSameRight]"
+            styleNumber="1">
+
+            $ivtSameFormula
+
+          </function>
+
+          <point
+            coords="($ivtSameLeft,3)"
+            fixed styleNumber="2"/>
+
+          <point
+            coords="($ivtSameRight,3)"
+            fixed styleNumber="2"/>
+
+        </graph>
+
+      </stack>
+
+
+      <stack>
+
+        <p>
+          Use the graph to determine the
+          actual number of zeros.
+        </p>
+
+        <answer>
+
+          <label>Number of zeros:</label>
+
+          2
+
+        </answer>
+
+        <p>
+          The function has two zeros even though
+          the endpoint outputs have the same sign.
+        </p>
+
+        <p>
+          Explain to your group why the absence
+          of a sign change does not establish
+          the absence of zeros.
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </conditionalContent>
+
+</problem>
+  <problems boxed>
+
+  <title>Final Check</title>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalPolyA"
+        from="-3" to="3" exclude="0"/>
+
+      <selectFromSequence name="finalPolyP"
+        from="1" to="4"/>
+
+      <selectFromSequence name="finalPolyQ"
+        from="1" to="4"/>
+
+      <selectFromSequence name="finalPolyM"
+        from="1" to="4"/>
+
+      <selectFromSequence name="finalPolyN"
+        from="1" to="3"/>
+
+      <number name="finalPolyDegree">
+
+        $finalPolyM+$finalPolyN
+
+      </number>
+
+      <number name="finalPolyTurns">
+
+        $finalPolyDegree-1
+
+      </number>
+
+      <number name="finalPolyLeftSign">
+
+        $finalPolyA*(-1)^$finalPolyDegree
+
+      </number>
+
+      <math name="finalPolyFormula"
+        simplify="numbersPreserveOrder">
+
+        $finalPolyA
+        (x+$finalPolyP)^$finalPolyM
+        (x-$finalPolyQ)^$finalPolyN
+
+      </math>
+
+    </setup>
+
+
+    <p>
+      Without graphing, determine the following
+      characteristics of the polynomial function.
+    </p>
+
+    <me>f(x)=$finalPolyFormula</me>
+
+
+    <p>
+      <answer>
+
+        <label>Degree:</label>
+
+        $finalPolyDegree
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label>Leading coefficient:</label>
+
+        $finalPolyA
+
+      </answer>
+    </p>
+
+    <p>
+      <answer unorderedCompare>
+
+        <label>Zeros:</label>
+
+        <description>
+          Enter the x-values separated by commas.
+        </description>
+
+        -$finalPolyP,$finalPolyQ
+
+      </answer>
+    </p>
+
+
+    <p>
+      <answer>
+
+        <label>Multiplicity of the smallest zero:</label>
+
+        $finalPolyM
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>Behavior at the smallest zero:</label>
+
+          <choice credit="(-1)^($finalPolyM)=-1">
+            Crosses
+          </choice>
+
+          <choice credit="(-1)^($finalPolyM)=1">
+            Touches and turns
+          </choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+
+    <p>
+      <answer>
+
+        <label>Multiplicity of the largest zero:</label>
+
+        $finalPolyN
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <choiceInput inline>
+
+          <label>Behavior at the largest zero:</label>
+
+          <choice credit="(-1)^($finalPolyN)=-1">
+            Crosses
+          </choice>
+
+          <choice credit="(-1)^($finalPolyN)=1">
+            Touches and turns
+          </choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+
+    <p>
+      As <m>x\rightarrow-\infty</m>,
+
+      <answer>
+
+        <choiceInput inline>
+
+          <label><m>f(x)\rightarrow</m></label>
+
+          <choice credit="$finalPolyLeftSign > 0">
+
+            <m>\infty</m>
+
+          </choice>
+
+          <choice credit="$finalPolyLeftSign &lt; 0">
+
+            <m>-\infty</m>
+
+          </choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+
+    <p>
+      As <m>x\rightarrow\infty</m>,
+
+      <answer>
+
+        <choiceInput inline>
+
+          <label><m>f(x)\rightarrow</m></label>
+
+          <choice credit="$finalPolyA > 0">
+
+            <m>\infty</m>
+
+          </choice>
+
+          <choice credit="$finalPolyA &lt; 0">
+
+            <m>-\infty</m>
+
+          </choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+
+    <p>
+      <answer>
+
+        <label>
+          Maximum possible number of turning points:
+        </label>
+
+        $finalPolyTurns
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalIVTC"
+        from="2" to="7"/>
+
+      <math name="finalIVTFormula"
+        simplify="numbersPreserveOrder">
+
+        x^3-$finalIVTC
+
+      </math>
+
+      <number name="finalIVTLeft">
+
+        1-$finalIVTC
+
+      </number>
+
+      <number name="finalIVTRight">
+
+        8-$finalIVTC
+
+      </number>
+
+    </setup>
+
+
+    <p>
+      Use the Intermediate Value Theorem to determine
+      whether the polynomial function
+    </p>
+
+    <me>f(x)=$finalIVTFormula</me>
+
+    <p>
+      has at least one real zero within
+      the interval <m>(1,2)</m>.
+    </p>
+
+
+    <p>
+      <answer>
+
+        <label><m>f(1)=</m></label>
+
+        $finalIVTLeft
+
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+
+        <label><m>f(2)=</m></label>
+
+        $finalIVTRight
+
+      </answer>
+    </p>
+
+
+    <answer shuffleOrder>
+
+      <label>
+        Which statement correctly justifies
+        the conclusion?
+      </label>
+
+      <choice credit="1">
+        The function is continuous on the closed
+        interval, and its endpoint values have
+        opposite signs. Therefore, at least one
+        zero exists in the open interval.
+      </choice>
+
+      <choice>
+        The function has an odd degree, so it
+        must have a zero in every interval.
+      </choice>
+
+      <choice>
+        The endpoint values have opposite signs,
+        so there must be exactly two zeros.
+      </choice>
+
+      <choice>
+        The function must be solved algebraically
+        before the existence of a zero
+        can be determined.
+      </choice>
+
+    </answer>
+
+  </problem>
+<problem>
+
+  <setup>
+
+    <select name="fcZeroSet">
+
+      <option>
+        <list type="number">-3 0 2</List>
+      </option>
+
+      <option>
+        <list type="number">-4 -2 0</List>
+      </option>
+
+      <option>
+        <list type="number">-2 1 3</List>
+      </option>
+
+      <option>
+        <list type="number">-5 -3 -1</List>
+      </option>
+
+      <option>
+        <list type="number">0 2 5</List>
+      </option>
+
+    </select>
+
+
+    <mathList name="fcZeros">
+
+      <sort>$fcZeroSet</sort>
+
+    </mathList>
+
+
+    <selectFromSequence name="fcM1"
+      from="1" to="3"/>
+
+    <selectFromSequence name="fcM2"
+      from="1" to="3"/>
+
+    <selectFromSequence name="fcM3"
+      from="1" to="3"/>
+
+
+    <select name="fcCoefficient">
+
+      -1/30 1/30
+
+    </select>
+
+
+    <math name="fcPolynomial"
+      simplify="numbersPreserveOrder">
+
+      $fcCoefficient
+      (x-$fcZeros[1])^$fcM1
+      (x-$fcZeros[2])^$fcM2
+      (x-$fcZeros[3])^$fcM3
+
+    </math>
+
+  </setup>
+
+
+  <p>
+    Consider the polynomial function.
+  </p>
+
+  <me>f(x)=$fcPolynomial</me>
+
+  <p>
+    Without graphing, determine the zeros,
+    their multiplicities, and the behavior
+    of the graph at each zero.
+    Enter the zeros in ascending order.
+  </p>
+
+
+  <tabular
+    width="100%"
+    topBorder="major"
+    bottomBorder="major"
+    startBorder="major"
+    endBorder="major">
+
+
+    <row bottomBorder="major">
+
+      <cell endBorder="major">Zero</cell>
+
+      <cell endBorder="major">Multiplicity</cell>
+
+      <cell endBorder="major">Behavior at the Zero</cell>
+
+    </row>
+
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <shortDescription>Smallest zero</shortDescription>
+
+          $fcZeros[1]
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <shortDescription>
+            Multiplicity of the smallest zero
+          </shortDescription>
+
+          $fcM1
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <choiceInput inline>
+
+            <shortDescription>
+              Graph behavior at the smallest zero
+            </shortDescription>
+
+            <choice credit="$fcM1=1">
+              Crosses the x-axis almost linearly
+            </choice>
+
+            <choice credit="$fcM1=2">
+              Touches and turns
+            </choice>
+
+            <choice credit="$fcM1=3">
+              Flattens and crosses the x-axis
+            </choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <shortDescription>Middle zero</shortDescription>
+
+          $fcZeros[2]
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <shortDescription>
+            Multiplicity of the middle zero
+          </shortDescription>
+
+          $fcM2
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <choiceInput inline>
+
+            <shortDescription>
+              Graph behavior at the middle zero
+            </shortDescription>
+
+            <choice credit="$fcM2=1">
+              Crosses the x-axis almost linearly
+            </choice>
+
+            <choice credit="$fcM2=2">
+              Touches and turns
+            </choice>
+
+            <choice credit="$fcM2=3">
+              Flattens and crosses the x-axis
+            </choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+
+    <row bottomBorder="major">
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <shortDescription>Largest zero</shortDescription>
+
+          $fcZeros[3]
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <shortDescription>
+            Multiplicity of the largest zero
+          </shortDescription>
+
+          $fcM3
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer>
+
+          <choiceInput inline>
+
+            <shortDescription>
+              Graph behavior at the largest zero
+            </shortDescription>
+
+            <choice credit="$fcM3=1">
+              Crosses the x-axis almost linearly
+            </choice>
+
+            <choice credit="$fcM3=2">
+              Touches and turns
+            </choice>
+
+            <choice credit="$fcM3=3">
+              Flattens and crosses the x-axis
+            </choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+  </tabular>
+
+</problem>
+    <problem boxed>
+
+  <setup>
+
+    <selectFromSequence name="matchR1"
+      from="-2" to="-1"/>
+
+    <selectFromSequence name="matchR2"
+      from="1" to="2"/>
+
+    <selectFromSequence name="matchA"
+      from="-1" to="1" exclude="0"/>
+
+    <selectFromSequence name="matchType"
+      from="1" to="2"/>
+
+    <number name="matchM1">
+
+      3-$matchType
+
+    </number>
+
+    <number name="matchM2">
+
+      $matchType
+
+    </number>
+
+
+    <math name="matchPolynomial"
+      simplify="numbersPreserveOrder">
+
+      $matchA*x*
+      (x-$matchR1)^$matchM1*
+      (x-$matchR2)^$matchM2
+
+    </math>
+
+
+    <function name="matchFunctionA">
+
+      x*(x-$matchR1)^2*(x-$matchR2)
+
+    </function>
+
+    <function name="matchFunctionB">
+
+      x*(x-$matchR1)*(x-$matchR2)^2
+
+    </function>
+
+    <function name="matchFunctionC">
+
+      -x*(x-$matchR1)^2*(x-$matchR2)
+
+    </function>
+
+    <function name="matchFunctionD">
+
+      -x*(x-$matchR1)*(x-$matchR2)^2
+
+    </function>
+
+  </setup>
+
+
+  <title>
+    Which of the following graphs represents
+    the polynomial function?
+  </title>
+
+  <me>f(x)=$matchPolynomial</me>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <title>Graph A</title>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="4"
+        yMin="-12" yMax="12"
+        grid="1 2"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A polynomial graph with zeros at
+          $matchR1, zero, and $matchR2.
+          The graph touches and turns at $matchR1,
+          crosses at zero and $matchR2,
+          and both ends extend upward.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $matchFunctionA.formula
+
+        </function>
+
+      </graph>
+
+    </stack>
+
+
+    <stack>
+
+      <title>Graph B</title>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="4"
+        yMin="-12" yMax="12"
+        grid="1 2"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A polynomial graph with zeros at
+          $matchR1, zero, and $matchR2.
+          The graph crosses at $matchR1 and zero,
+          touches and turns at $matchR2,
+          and both ends extend upward.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $matchFunctionB.formula
+
+        </function>
+
+      </graph>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <stack>
+
+      <title>Graph C</title>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="4"
+        yMin="-12" yMax="12"
+        grid="1 2"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A polynomial graph with zeros at
+          $matchR1, zero, and $matchR2.
+          The graph touches and turns at $matchR1,
+          crosses at zero and $matchR2,
+          and both ends extend downward.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $matchFunctionC.formula
+
+        </function>
+
+      </graph>
+
+    </stack>
+
+
+    <stack>
+
+      <title>Graph D</title>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="4"
+        yMin="-12" yMax="12"
+        grid="1 2"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A polynomial graph with zeros at
+          $matchR1, zero, and $matchR2.
+          The graph crosses at $matchR1 and zero,
+          touches and turns at $matchR2,
+          and both ends extend downward.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $matchFunctionD.formula
+
+        </function>
+
+      </graph>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <answer name="matchPolynomialAnswer">
+
+    <choiceInput inline>
+
+      <label>
+        Select the graph representing <m>f</m>:
+      </label>
+
+      <choice credit="$matchA > 0 and $matchType=1">
+
+        Graph A
+
+      </choice>
+
+      <choice credit="$matchA > 0 and $matchType=2">
+
+        Graph B
+
+      </choice>
+
+      <choice credit="$matchA &lt; 0 and $matchType=1">
+
+        Graph C
+
+      </choice>
+
+      <choice credit="$matchA &lt; 0 and $matchType=2">
+
+        Graph D
+
+      </choice>
+
+    </choiceInput>
+
+  </answer>
+
+</problem>
+    <problem boxed>
+
+  <setup>
+
+    <selectFromSequence name="sketchR1"
+      from="-3" to="-1"/>
+
+    <selectFromSequence name="sketchR2"
+      from="1" to="3"/>
+
+    <selectFromSequence name="sketchA"
+      from="-1" to="1" exclude="0"/>
+
+    <selectFromSequence name="sketchType"
+      from="1" to="2"/>
+
+    <number name="sketchM1">
+
+      $sketchType
+
+    </number>
+
+    <number name="sketchM2">
+
+      3-$sketchType
+
+    </number>
+
+
+    <math name="sketchFormula"
+      simplify="numbersPreserveOrder">
+
+      $sketchA*
+      (x-$sketchR1)^$sketchM1*
+      (x-$sketchR2)^$sketchM2
+
+    </math>
+
+    <function name="sketchTargetFunction">
+
+      $sketchFormula
+
+    </function>
+
+  </setup>
+
+
+  <title>
+    Sketch the graph of the polynomial function.
+  </title>
+
+  <me>f(x)=$sketchFormula</me>
+
+
+  <p>
+    Drag the five points to sketch the graph.
+    Arrange the points from left to right,
+    with B and D representing the <m>x</m>-intercepts.
+  </p>
+
+
+  <graph
+    size="medium"
+    xMin="-6" xMax="6"
+    yMin="-8" yMax="8"
+    grid="1 1"
+    fixAxes="true"
+    showNavigation="false">
+
+    <shortDescription>
+      An adjustable curve passing through
+      five movable points labeled A, B, C, D,
+      and E. Move the points to sketch
+      the given polynomial function.
+    </shortDescription>
+
+
+    <point
+      name="sketchPointA"
+      coords="(-5,2)"
+      draggable="true"
+      showCoordsWhenDragging="true"
+      styleNumber="2">
+
+      <label>A</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+
+    <point
+      name="sketchPointB"
+      coords="(-4,1)"
+      draggable="true"
+      showCoordsWhenDragging="true"
+      styleNumber="2">
+
+      <label>B</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+
+    <point
+      name="sketchPointC"
+      coords="(0,1)"
+      draggable="true"
+      showCoordsWhenDragging="true"
+      styleNumber="2">
+
+      <label>C</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+
+    <point
+      name="sketchPointD"
+      coords="(4,1)"
+      draggable="true"
+      showCoordsWhenDragging="true"
+      styleNumber="2">
+
+      <label>D</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+
+    <point
+      name="sketchPointE"
+      coords="(5,2)"
+      draggable="true"
+      showCoordsWhenDragging="true"
+      styleNumber="2">
+
+      <label>E</label>
+
+      <constrainToGrid/>
+
+    </point>
+
+
+    <curve
+      name="studentSketchCurve"
+      through="$sketchPointA
+      $sketchPointB
+      $sketchPointC
+      $sketchPointD
+      $sketchPointE"
+      draggable="false"
+      styleNumber="1"/>
+
+  </graph>
+
+
+  <answer name="studentSketchAnswer">
+
+    <shortDescription>
+      Submit your polynomial graph sketch.
+    </shortDescription>
+
+    <award
+      referencesAreResponses="$sketchPointA $sketchPointB $sketchPointC $sketchPointD $sketchPointE">
+
+      <when>
+
+        $sketchPointB.x=$sketchR1
+
+        and $sketchPointB.y=0
+
+        and $sketchPointD.x=$sketchR2
+
+        and $sketchPointD.y=0
+
+        and $sketchPointA.x &lt; $sketchPointB.x
+
+        and $sketchPointB.x &lt; $sketchPointC.x
+
+        and $sketchPointC.x &lt; $sketchPointD.x
+
+        and $sketchPointD.x &lt; $sketchPointE.x
+
+        and $sketchPointA.y*
+        $$sketchTargetFunction($sketchPointA.x)>0
+
+        and $sketchPointC.y*
+        $$sketchTargetFunction($sketchPointC.x)>0
+
+        and $sketchPointE.y*
+        $$sketchTargetFunction($sketchPointE.x)>0
+
+      </when>
+
+    </award>
+
+  </answer>
+
+
+  <conditionalContent
+    condition="$studentSketchAnswer.creditAchieved=1">
+
+    <p>Compare your sketch with the actual polynomial graph.</p>
+
+    <graph
+      size="medium"
+      xMin="-6" xMax="6"
+      yMin="-8" yMax="8"
+      grid="1 1"
+      fixAxes="true"
+      showNavigation="false">
+
+      <shortDescription>
+        The actual graph of the given
+        polynomial function.
+      </shortDescription>
+
+      <function styleNumber="1">
+
+        $sketchFormula
+
+      </function>
+
+    </graph>
+
+  </conditionalContent>
+
+</problem>
+</problems>
+    </cascade>
+</document>
