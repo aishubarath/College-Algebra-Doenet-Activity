@@ -1,0 +1,2346 @@
+<document>
+  <title>Exploring Power and Polynomial Functions</title>
+<section boxed>
+ <title>Learning Target</title> 
+  <p>
+  I can identify and distinguish power and polynomial
+  functions, analyze the end behavior of power functions,
+  and determine the degree and leading coefficient
+  of polynomial functions.
+</p>
+</section>
+
+<section>
+
+  <title>Recognizing Power Functions</title>
+
+  <p>
+    A function may have different algebraic representations
+    without changing the relationship between its inputs
+    and outputs.
+  </p>
+
+
+  <problem boxed><title>Rewrite each
+    expression using a single power of <m>x</m>.</title>
+
+    <setup>
+
+      <selectFromSequence name="powerA"
+        from="2" to="6"/>
+
+      <selectFromSequence name="powerB"
+        from="2" to="5"/>
+
+      <selectFromSequence name="powerC"
+        from="2" to="7"/>
+
+      <selectFromSequence name="powerN"
+        from="2" to="4"/>
+
+      <number name="powerSquaredCoefficient">
+        $powerC^2
+      </number>
+
+      <number name="powerSquaredExponent">
+        2*$powerN
+      </number>
+
+    </setup>
+
+
+    <p>
+      Consider <m>f(x)=\frac{$powerA}{x^$powerB}</m>.
+    </p>
+
+    <p>
+      <answer name="powerRewriteReciprocalAnswer">
+
+        <label><m>f(x)=</m></label>
+
+        $powerA x^(-$powerB)
+
+      </answer>
+    </p>
+
+
+    <p>
+      Consider <m>g(x)=-$powerC\sqrt{x}</m>.
+    </p>
+
+    <p>
+       <answer name="powerRewriteRadicalAnswer">
+
+
+        <label><m>g(x)=</m></label>
+
+        -$powerC x^(1/2)
+
+      </answer>
+    </p>
+
+
+    <p>
+      Consider <m>h(x)=($powerC x^$powerN)^2</m>.
+    </p>
+
+    <p>
+      <answer name="powerRewriteSquaredAnswer">
+
+        <label><m>h(x)=</m></label>
+
+        $powerSquaredCoefficient x^$powerSquaredExponent
+
+      </answer>
+    </p>
+
+
+  </problem>
+
+
+  <p>
+    A power function can be written in the form:  <m>f(x)=kx^p</m>
+  </p>
+
+  <p>
+    where <m>k</m> and <m>p</m> are real constants.
+    In this activity, consider nonzero values of k.
+  </p>
+
+  <ul>
+
+    <li>
+      <m>k</m> is the coefficient.
+    </li>
+
+    <li>
+      <m>p</m> is the exponent.
+    </li>
+
+    <li>
+      The exponent is fixed, while <m>x</m> is the variable.
+    </li>
+
+  </ul>
+
+
+  <problem boxed>
+
+    <title>Identifying the Structure</title>
+
+    <p>
+      Identify the coefficient and exponent
+      of each power function.
+    </p>
+
+    <setup>
+
+      <selectFromSequence name="identifyK"
+        from="2" to="8"/>
+
+      <selectFromSequence name="identifyP"
+        from="2" to="5"/>
+
+    </setup>
+
+
+    <p>
+      <m>f(x)=-$identifyK x^$identifyP</m>
+    </p>
+
+    <p>
+      <answer name="powerIdentifyFCoefficient">
+        <label><m>k=</m></label>
+        -$identifyK
+      </answer>
+
+      <answer name="powerIdentifyFExponent">
+        <label><m>p=</m></label>
+        $identifyP
+      </answer>
+    </p>
+
+
+    <p>
+      <m>g(x)=\frac{$identifyK}{x^2}</m>
+    </p>
+
+    <p>
+      <answer name="powerIdentifyGCoefficient">
+        <label><m>k=</m></label>
+        $identifyK
+      </answer>
+
+      <answer name="powerIdentifyGExponent">
+        <label><m>p=</m></label>
+        -2
+      </answer>
+    </p>
+
+
+    <p>
+      <m>h(x)=$identifyK\sqrt[3]{x}</m>
+    </p>
+
+    <p>
+      <answer name="powerIdentifyHCoefficient">
+        <label><m>k=</m></label>
+        $identifyK
+      </answer>
+
+      <answer name="powerIdentifyHExponent">
+        <label><m>p=</m></label>
+        1/3
+      </answer>
+    </p>
+
+
+    <p>
+      <m>q(x)=$identifyK</m>
+    </p>
+
+    <p>
+      <answer name="powerIdentifyQCoefficient">
+        <label><m>k=</m></label>
+        $identifyK
+      </answer>
+
+      <answer name="powerIdentifyQExponent">
+        <label><m>p=</m></label>
+        0
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>Determine whether each function is a power function.</title>
+
+    <p>
+      <answer name="powerRecognizeFAnswer">
+
+        <choiceInput inline>
+
+          <label><m>f(x)=4x^5</m></label>
+
+          <choice credit="1">Power function</choice>
+
+          <choice>Not a power function</choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+
+    <p>
+      <answer name="powerRecognizeGAnswer">
+
+        <choiceInput inline>
+
+          <label><m>g(x)=4^x</m></label>
+
+          <choice>Power function</choice>
+
+          <choice credit="1">Not a power function</choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+
+    <p>
+      <answer name="powerRecognizeHAnswer">
+
+        <choiceInput inline>
+
+          <label><m>h(x)=3x^2+5x</m></label>
+
+          <choice>Power function</choice>
+
+          <choice credit="1">Not a power function</choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+
+    <p>
+      <answer name="powerRecognizeQAnswer">
+
+        <choiceInput inline>
+
+          <label><m>q(x)=\frac{5}{x^3}</m></label>
+
+          <choice credit="1">Power function</choice>
+
+          <choice>Not a power function</choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+
+  </problem>
+
+</section>
+  <section>
+
+  <title>Exploring End Behavior of Power Functions</title>
+
+  <p>
+    End behavior describes what happens to the output
+    of a function as the input becomes very large
+    in the positive or negative direction.
+  </p>
+
+  <p>
+    Compare the following power functions.
+    Change the coefficients and exponents
+    to explore how each graph behaves.
+  </p>
+
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <section boxed>
+
+        <title>Even Positive Integer Powers</title>
+
+        <p>
+          <mathInput name="evenPowerK" prefill="1">
+            <label>Coefficient:</label>
+          </mathInput>
+        </p>
+
+        <p>
+          <mathInput name="evenPowerP" prefill="2">
+
+            <label>Exponent:</label>
+
+            <description>
+              Enter a positive even integer,
+              such as 2, 4, or 6.
+            </description>
+
+          </mathInput>
+        </p>
+
+
+        <math name="evenPowerFormula"
+          simplify="numbersPreserveOrder" hide>
+
+          $evenPowerK*x^$evenPowerP
+
+        </math>
+
+        <me>f(x)=$evenPowerFormula</me>
+
+
+        <graph
+          size="small"
+          xMin="-4" xMax="4"
+          yMin="-12" yMax="12"
+          grid="1 2"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A power function whose coefficient
+            and exponent can be changed using
+            the mathematical inputs above.
+          </shortDescription>
+
+          <function styleNumber="1">
+            $evenPowerFormula
+          </function>
+
+        </graph>
+
+      </section>
+
+    </stack>
+
+
+    <stack>
+
+      <section boxed>
+
+        <title>Odd Positive Integer Powers</title>
+
+        <p>
+          <mathInput name="oddPowerK" prefill="1">
+            <label>Coefficient:</label>
+          </mathInput>
+        </p>
+
+        <p>
+          <mathInput name="oddPowerP" prefill="3">
+
+            <label>Exponent:</label>
+
+            <description>
+              Enter a positive odd integer,
+              such as 1, 3, or 5.
+            </description>
+
+          </mathInput>
+        </p>
+
+
+        <math name="oddPowerFormula"
+          simplify="numbersPreserveOrder" hide>
+
+          $oddPowerK*x^$oddPowerP
+
+        </math>
+
+        <me>g(x)=$oddPowerFormula</me>
+
+
+        <graph
+          size="small"
+          xMin="-4" xMax="4"
+          yMin="-12" yMax="12"
+          grid="1 2"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A power function whose coefficient
+            and exponent can be changed using
+            the mathematical inputs above.
+          </shortDescription>
+
+          <function styleNumber="2">
+            $oddPowerFormula
+          </function>
+
+        </graph>
+
+      </section>
+
+    </stack>
+
+  </sideBySide>
+
+
+  <p>
+    Complete the following explorations.
+    For each exploration, observe both ends
+    of the graph.
+  </p>
+
+  <ol>
+
+    <li>
+      Set both coefficients equal to 1.
+      Compare an even exponent with an odd exponent.
+    </li>
+
+    <li>
+      Set both coefficients equal to -1.
+      Observe what changes.
+    </li>
+
+    <li>
+      Change the coefficients to 2 and then -2.
+      Does the magnitude of the coefficient
+      change the direction of the ends?
+    </li>
+
+    <li>
+      Compare the exponents 2, 4, and 6,
+      followed by the exponents 1, 3, and 5.
+    </li>
+
+  </ol>
+
+
+  <p>
+    Based on your observations, complete the following table.
+  </p>
+
+
+  <tabular
+    topBorder="major"
+    bottomBorder="major"
+    startBorder="major"
+    endBorder="major">
+
+    <row bottomBorder="major">
+
+      <cell endBorder="major">
+        Power Function
+      </cell>
+
+      <cell endBorder="major">
+        <m>x\rightarrow-\infty</m>
+      </cell>
+
+      <cell endBorder="major">
+        <m>x\rightarrow\infty</m>
+      </cell>
+
+    </row>
+
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="major">
+        <m>f(x)=x^4</m>
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer name="powerPositiveEvenLeftEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Left end behavior of x to the fourth power.</shortDescription>
+
+            <choice credit="1"><m>\infty</m></choice>
+            <choice><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+         <answer name="powerPositiveEvenRightEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Right end behavior of x to the fourth power.</shortDescription>
+
+            <choice credit="1"><m>\infty</m></choice>
+            <choice><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="major">
+        <m>f(x)=-x^4</m>
+      </cell>
+
+      <cell endBorder="major">
+
+         <answer name="powerReflectedEvenLeftEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Left end behavior of negative x to the fourth power.</shortDescription>
+
+            <choice><m>\infty</m></choice>
+            <choice credit="1"><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer name="powerReflectedEvenRightEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Right end behavior of negative x to the fourth power.</shortDescription>
+
+            <choice><m>\infty</m></choice>
+            <choice credit="1"><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="major">
+        <m>f(x)=x^5</m>
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer name="powerPositiveOddLeftEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Left end behavior of x to the fifth power.</shortDescription>
+
+            <choice><m>\infty</m></choice>
+            <choice credit="1"><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+         <answer name="powerPositiveOddRightEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Right end behavior of x to the fifth power.</shortDescription>
+
+            <choice credit="1"><m>\infty</m></choice>
+            <choice><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+
+    <row bottomBorder="major">
+
+      <cell endBorder="major">
+        <m>f(x)=-x^5</m>
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer name="powerReflectedOddLeftEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Left end behavior of negative x to the fifth power.</shortDescription>
+
+            <choice credit="1"><m>\infty</m></choice>
+            <choice><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+      <cell endBorder="major">
+
+        <answer name="powerReflectedOddRightEnd">
+
+          <choiceInput inline>
+
+            <shortDescription>Right end behavior of negative x to the fifth power.</shortDescription>
+
+            <choice><m>\infty</m></choice>
+            <choice credit="1"><m>-\infty</m></choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+  </tabular>
+
+
+  <p>
+    Complete the following statements based on
+    your observations.
+  </p>
+
+
+  <p>
+    When the exponent is a positive even integer,
+    the two ends of the graph extend in
+
+    <answer name="powerEvenEndDirections">
+
+      <choiceInput inline>
+
+        <shortDescription>End directions for even powers.</shortDescription>
+
+        <choice credit="1">the same direction</choice>
+
+        <choice>opposite directions</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+
+  <p>
+    When the exponent is a positive odd integer,
+    the two ends of the graph extend in
+
+     <answer name="powerOddEndDirections">
+
+      <choiceInput inline>
+
+        <shortDescription>End directions for odd powers.</shortDescription>
+
+        <choice>the same direction</choice>
+
+        <choice credit="1">opposite directions</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+
+  <p>
+    Changing the sign of the coefficient reflects
+    the graph across the
+
+    <answer name="powerReflectionAxis">
+
+      <choiceInput inline>
+
+        <shortDescription>Axis of reflection.</shortDescription>
+
+        <choice credit="1">x-axis</choice>
+
+        <choice>y-axis</choice>
+
+      </choiceInput>
+
+    </answer>.
+  </p>
+
+
+</section>
+  <section>
+
+  <title>Other Types of Power Functions</title>
+
+  <p>
+    Power functions may also have negative integer
+    exponents or fractional exponents.
+    Explore how the coefficient and exponent
+    affect the end behavior of each function.
+  </p>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <section boxed>
+
+      <title>Negative Even Integer Exponents</title>
+
+      <p>
+        <mathInput name="negativeEvenK" prefill="1">
+
+          <label>Coefficient:</label>
+
+          <description>
+            Enter a nonzero coefficient.
+          </description>
+
+        </mathInput>
+      </p>
+
+      <p>
+        <mathInput name="negativeEvenN" prefill="2">
+
+          <label>Exponent magnitude:</label>
+
+          <description>
+            Enter a positive even integer,
+            such as 2, 4, or 6.
+          </description>
+
+        </mathInput>
+      </p>
+
+
+      <math name="negativeEvenFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $negativeEvenK*x^(-$negativeEvenN)
+
+      </math>
+
+      <me>f(x)=$negativeEvenFormula</me>
+
+
+      <graph
+        size="small"
+        xMin="-6" xMax="6"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Graph of a power function with a
+          negative even integer exponent.
+          The coefficient and exponent can be
+          changed using the inputs above.
+        </shortDescription>
+
+        <function styleNumber="1">
+
+          $negativeEvenFormula
+
+        </function>
+
+      </graph>
+
+
+      <p>
+        As <m>x\rightarrow-\infty</m>,
+
+        <answer name="powerNegativeEvenLeftEnd">
+          <label><m>f(x)\rightarrow</m></label>
+          0
+        </answer>.
+      </p>
+
+      <p>
+        As <m>x\rightarrow\infty</m>,
+
+        <answer name="powerNegativeEvenRightEnd">
+          <label><m>f(x)\rightarrow</m></label>
+          0
+        </answer>.
+      </p>
+
+    </section>
+
+
+    <section boxed>
+
+      <title>Negative Odd Integer Exponents</title>
+
+      <p>
+        <mathInput name="negativeOddK" prefill="1">
+
+          <label>Coefficient:</label>
+
+          <description>
+            Enter a nonzero coefficient.
+          </description>
+
+        </mathInput>
+      </p>
+
+      <p>
+        <mathInput name="negativeOddN" prefill="3">
+
+          <label>Exponent magnitude:</label>
+
+          <description>
+            Enter a positive odd integer,
+            such as 1, 3, or 5.
+          </description>
+
+        </mathInput>
+      </p>
+
+
+      <math name="negativeOddFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $negativeOddK*x^(-$negativeOddN)
+
+      </math>
+
+      <me>g(x)=$negativeOddFormula</me>
+
+
+      <graph
+        size="small"
+        xMin="-6" xMax="6"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Graph of a power function with a
+          negative odd integer exponent.
+          The coefficient and exponent can be
+          changed using the inputs above.
+        </shortDescription>
+
+        <function styleNumber="2">
+
+          $negativeOddFormula
+
+        </function>
+
+      </graph>
+
+
+      <p>
+        As <m>x\rightarrow-\infty</m>,
+
+         <answer name="powerNegativeOddLeftEnd">
+          <label><m>g(x)\rightarrow</m></label>
+          0
+        </answer>.
+      </p>
+
+      <p>
+        As <m>x\rightarrow\infty</m>,
+
+        <answer name="powerNegativeOddRightEnd">
+          <label><m>g(x)\rightarrow</m></label>
+          0
+        </answer>.
+      </p>
+
+    </section>
+
+  </sideBySide>
+
+
+  <p>
+    Explore different exponent magnitudes
+    with both positive and negative coefficients.
+    Observe whether the direction from which
+    the graph approaches the <m>x</m>-axis changes.
+  </p>
+
+
+  <hr/>
+
+
+  <sideBySide widths="48% 48%" vAlign="top">
+
+    <section boxed>
+
+      <title>Even Radical Index</title>
+
+      <p>
+        <mathInput name="evenRadicalK" prefill="1">
+
+          <label>Coefficient:</label>
+
+          <description>
+            Enter a nonzero coefficient.
+          </description>
+
+        </mathInput>
+      </p>
+
+      <p>
+        <mathInput name="evenRadicalN" prefill="2">
+
+          <label>Radical index:</label>
+
+          <description>
+            Enter a positive even integer,
+            such as 2, 4, or 6.
+          </description>
+
+        </mathInput>
+      </p>
+
+
+      <math name="evenRadicalFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $evenRadicalK*x^(1/$evenRadicalN)
+
+      </math>
+
+
+      <me>h(x)=$evenRadicalFormula</me>
+
+      <me>
+        h(x)=$evenRadicalK\sqrt[$evenRadicalN]{x}
+      </me>
+
+
+      <graph
+        size="small"
+        xMin="-10" xMax="10"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Graph of a radical function with
+          an even radical index.
+          The graph is defined only for
+          nonnegative inputs.
+        </shortDescription>
+
+        <function
+          domain="[0,infinity)"
+          styleNumber="1">
+
+          $evenRadicalFormula
+
+        </function>
+
+      </graph>
+
+
+      <p>
+        <answer name="powerEvenRadicalLeftEnd">
+
+          <choiceInput inline>
+
+            <label> As <m>x\rightarrow-\infty</m>, <m>h(x)\rightarrow</m></label>
+
+            <choice><m>\infty</m></choice>
+
+            <choice><m>-\infty</m></choice>
+
+            <choice><m>0</m></choice>
+
+            <choice credit="1">
+            DNE
+            </choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+
+      <p>
+        As <m>x\rightarrow\infty</m>,
+
+        <answer name="powerEvenRadicalRightEnd">
+
+          <choiceInput inline>
+
+            <label><m>h(x)\rightarrow</m></label>
+
+            <choice credit="$evenRadicalK > 0">
+
+              <m>\infty</m>
+
+            </choice>
+
+            <choice credit="$evenRadicalK &lt; 0">
+
+              <m>-\infty</m>
+
+            </choice>
+
+            <choice>0</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+    </section>
+
+
+    <section boxed>
+
+      <title>Odd Radical Index</title>
+
+      <p>
+        <mathInput name="oddRadicalK" prefill="1">
+
+          <label>Coefficient:</label>
+
+          <description>
+            Enter a nonzero coefficient.
+          </description>
+
+        </mathInput>
+      </p>
+
+      <p>
+        <mathInput name="oddRadicalN" prefill="3">
+
+          <label>Radical index:</label>
+
+          <description>
+            Enter a positive odd integer
+            greater than 1,
+            such as 3, 5, or 7.
+          </description>
+
+        </mathInput>
+      </p>
+
+
+      <math name="oddRadicalFormula"
+        simplify="numbersPreserveOrder" hide>
+
+        $oddRadicalK*x^(1/$oddRadicalN)
+
+      </math>
+
+
+      <me>q(x)=$oddRadicalFormula</me>
+
+      <me>
+        q(x)=$oddRadicalK\sqrt[$oddRadicalN]{x}
+      </me>
+
+
+      <graph
+        size="small"
+        xMin="-10" xMax="10"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Graph of a radical function with
+          an odd radical index.
+          The graph extends across both
+          negative and positive inputs.
+        </shortDescription>
+
+        <piecewiseFunction
+          name="oddRadicalGraphFunction"
+          symbolic="false"
+          styleNumber="2">
+
+          <function domain="(-infinity,0)">
+
+            -$oddRadicalK*(-x)^(1/$oddRadicalN)
+
+          </function>
+
+          <function domain="[0,infinity)">
+
+            $oddRadicalK*x^(1/$oddRadicalN)
+
+          </function>
+
+        </piecewiseFunction>
+
+      </graph>
+
+
+      <p>
+        As <m>x\rightarrow-\infty</m>,
+
+        <answer name="powerOddRadicalLeftEnd">
+
+          <choiceInput inline>
+
+            <label><m>q(x)\rightarrow</m></label>
+
+            <choice credit="$oddRadicalK &lt; 0">
+
+              <m>\infty</m>
+
+            </choice>
+
+            <choice credit="$oddRadicalK > 0">
+
+              <m>-\infty</m>
+
+            </choice>
+
+            <choice>0</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+
+      <p>
+        As <m>x\rightarrow\infty</m>,
+
+        <answer name="powerOddRadicalRightEnd">
+
+          <choiceInput inline>
+
+            <label><m>q(x)\rightarrow</m></label>
+
+            <choice credit="$oddRadicalK > 0">
+
+              <m>\infty</m>
+
+            </choice>
+
+            <choice credit="$oddRadicalK &lt; 0">
+
+              <m>-\infty</m>
+
+            </choice>
+
+            <choice>0</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+    </section>
+
+  </sideBySide>
+
+
+  <p>
+    Change the radical indices and coefficients.
+    Observe how these changes affect the
+    direction of the graph at its ends.
+  </p>
+</section>
+  <section>
+
+  <title>Connecting Power and Polynomial Functions</title>
+
+  <p>
+    Compare the following algebraic structures.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <section boxed>
+
+      <title>Power Function</title>
+
+      <me>f(x)=kx^p</me>
+
+      <ul>
+
+        <li>
+          Can be expressed as a single term.
+        </li>
+
+        <li>
+          The exponent is a fixed real number.
+        </li>
+
+        <li>
+          The exponent can be positive,
+          negative, fractional, or zero.
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <section boxed>
+
+      <title>Polynomial Function</title>
+
+      <me>
+        f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+      </me>
+
+      <ul>
+
+        <li>
+          Contains a finite number of terms.
+        </li>
+
+        <li>
+          Each exponent is a nonnegative integer.
+        </li>
+
+        <li>
+          Each coefficient is a real number.
+        </li>
+
+        <li>
+          For a nonzero polynomial,
+          <m>a_n\ne 0</m>.
+        </li>
+
+      </ul>
+
+    </section>
+
+  </sideBySide>
+
+
+  <problem boxed>
+
+    <title>Classifying Functions</title>
+
+    <setup>
+
+      <selectFromSequence name="classifyA"
+        from="2" to="7"/>
+
+      <selectFromSequence name="classifyB"
+        from="2" to="6"/>
+
+      <selectFromSequence name="classifyN"
+        from="3" to="7"/>
+
+      <math name="classifyPolynomial"
+        simplify="numbersPreserveOrder">
+
+        $classifyA x^$classifyN-$classifyB x+3
+
+      </math>
+
+    </setup>
+
+
+    <p>
+      Classify each function as a power function only,
+      a polynomial function only, both, or neither.
+      Simplify the expression first when necessary.
+    </p>
+
+
+    <ol>
+
+      <li>
+
+        <answer name="powerPolynomialClassifyF">
+
+          <choiceInput inline>
+
+            <label><m>f(x)=$classifyA x^$classifyN</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice credit="1">Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyG">
+
+          <choiceInput inline>
+
+            <label><m>g(x)=$classifyPolynomial</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice credit="1">Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyH">
+
+          <choiceInput inline>
+
+            <label><m>h(x)=\frac{$classifyA}{x^2}</m></label>
+
+            <choice credit="1">Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyP">
+
+          <choiceInput inline>
+
+            <label><m>p(x)=$classifyB\sqrt{x}</m></label>
+
+            <choice credit="1">Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+         <answer name="powerPolynomialClassifyQ">
+
+          <choiceInput inline>
+
+            <label><m>q(x)=x^3+\sqrt{x}</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice credit="1">Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyR">
+
+          <choiceInput inline>
+
+            <label><m>r(x)=$classifyA</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice credit="1">Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyS">
+
+          <choiceInput inline>
+
+            <label><m>s(x)=$classifyA^x</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice credit="1">Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyT">
+
+          <choiceInput inline>
+
+            <label><m>t(x)=($classifyB x^2)^3</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice>Polynomial function only</choice>
+
+            <choice credit="1">Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyU">
+
+          <choiceInput inline>
+
+            <label><m>u(x)=\frac{x+3}{$classifyA}</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice credit="1">Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+
+      <li>
+
+        <answer name="powerPolynomialClassifyV">
+
+          <choiceInput inline>
+
+            <label><m>v(x)=(x-2)(x+3)</m></label>
+
+            <choice>Power function only</choice>
+
+            <choice credit="1">Polynomial function only</choice>
+
+            <choice>Both</choice>
+
+            <choice>Neither</choice>
+
+          </choiceInput>
+
+        </answer>
+
+      </li>
+
+    </ol>
+
+  </problem>
+
+</section>
+  <section>
+
+  <title>Exploring the Structure of Polynomial Functions</title>
+
+  <problem boxed>
+
+    <setup>
+
+      <selectFromSequence name="structureA"
+        from="2" to="6"/>
+
+      <selectFromSequence name="structureB"
+        from="2" to="8"/>
+
+      <selectFromSequence name="structureC"
+        from="2" to="9"/>
+
+      <selectFromSequence name="structureN"
+        from="4" to="7"/>
+
+      <math name="structureOriginal"
+        simplify="numbersPreserveOrder">
+
+        $structureA x^2-$structureB x^$structureN
+        +$structureC-x
+
+      </math>
+
+      <math name="structureOrdered"
+        simplify="numbersPreserveOrder">
+
+        -$structureB x^$structureN
+        +$structureA x^2-x+$structureC
+
+      </math>
+
+      <math name="structureLeadingTerm"
+        simplify="numbersPreserveOrder">
+
+        -$structureB x^$structureN
+
+      </math>
+
+    </setup>
+
+
+    <title>Consider the polynomial function: <m>f(x)=$structureOriginal</m>.</title>
+
+  <p>
+      
+    <answer
+      name="structureOrderAnswer"
+      symbolicEquality
+      simplifyOnCompare="numbersPreserveOrder">
+
+      <label>Standard form<m>f(x)=</m></label>
+<description>Rewrite the function in descending order
+      of the exponents.</description>
+      $structureOrdered
+
+    </answer></p>
+
+
+    <p>
+      Identify the term containing the
+      greatest exponent.
+    </p>
+
+    <answer name="structureTermAnswer">
+
+      <label>Term:</label>
+
+      $structureLeadingTerm
+
+    </answer>
+
+
+    <conditionalContent
+      condition="$structureTermAnswer.creditAchieved=1">
+
+      <p>
+        The term containing the greatest exponent
+        is called the leading term.
+      </p>
+
+      <me>$structureLeadingTerm</me>
+
+      <p>
+        <answer name="polyStructureLeadingExponent">
+
+          <label>
+            Exponent of the leading term:
+          </label>
+
+          $structureN
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="polyStructureLeadingCoefficient">
+
+          <label>
+            Coefficient of the leading term:
+          </label>
+
+          -$structureB
+
+        </answer>
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <aside>
+
+    <title>Degree and Leading Coefficient</title>
+
+    <p>
+      Consider a nonzero polynomial written
+      in standard form.
+    </p>
+
+    <me>
+      f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+    </me>
+
+    <ul>
+
+      <li>
+        The degree is the greatest exponent
+        with a nonzero coefficient.
+      </li>
+
+      <li>
+        The leading term is <m>a_nx^n</m>.
+      </li>
+
+      <li>
+        The leading coefficient is <m>a_n</m>.
+      </li>
+
+      <li>
+        The constant term is <m>a_0</m>.
+      </li>
+
+    </ul>
+
+    <p>
+      Combine like terms before determining
+      the degree and leading coefficient.
+    </p>
+
+  </aside>
+
+
+  <problem boxed>
+
+    <title>When the Highest Powers Cancel</title>
+
+    <setup>
+
+      <selectFromSequence name="cancelHigh"
+        from="2" to="6"/>
+
+      <selectFromSequence name="cancelMiddle"
+        from="2" to="8"/>
+
+      <selectFromSequence name="cancelConstant"
+        from="1" to="9"/>
+
+      <selectFromSequence name="cancelDegree"
+        from="2" to="4"/>
+
+      <math name="cancelResult"
+        simplify="numbersPreserveOrder">
+
+        -$cancelMiddle x^$cancelDegree
+        +$cancelConstant
+
+      </math>
+
+    </setup>
+
+
+    <p>Consider the function:</p>
+
+    <me>
+      f(x)=$cancelHigh x^6
+      -$cancelMiddle x^$cancelDegree
+      -$cancelHigh x^6
+      +$cancelConstant
+    </me>
+
+
+     
+
+    <p><answer name="polyCancelSixthCoefficient"><label>What is the coefficient of the sixth-degree
+      term after combining like terms?</label>0</answer></p>
+
+
+    <p>Simplify the polynomial function.</p>
+
+    <answer name="cancelAnswer">
+
+      <label><m>f(x)=</m></label>
+
+      $cancelResult
+
+    </answer>
+
+
+    <p>
+      <answer name="polyCancelDegreeAnswer">
+
+        <label>Degree:</label>
+
+        $cancelDegree
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCancelLeadingCoefficient">
+
+        <label>Leading coefficient:</label>
+
+        -$cancelMiddle
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>Polynomials in Factored Form</title>
+
+    <setup>
+
+      <selectFromSequence name="factorA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="factorB"
+        from="2" to="4"/>
+
+      <selectFromSequence name="factorM"
+        from="2" to="4"/>
+
+      <selectFromSequence name="factorN"
+        from="1" to="3"/>
+
+      <selectFromSequence name="factorC"
+        from="1" to="5"/>
+
+      <selectFromSequence name="factorD"
+        from="1" to="5"/>
+
+      <number name="factorDegree">
+        $factorM+$factorN
+      </number>
+
+      <number name="factorLC">
+        -$factorA*$factorB
+      </number>
+
+      <math name="factorLeadTerm"
+        simplify="numbersPreserveOrder">
+
+        $factorLC x^$factorDegree
+
+      </math>
+
+    </setup>
+
+
+    <p>
+      Consider the following polynomial function: <m>
+      f(x)=(-$factorA x^$factorM+$factorC)
+      ($factorB x^$factorN-$factorD)
+    </m>.
+    </p>
+
+    <p>
+      Determine the following without
+      fully expanding the polynomial.
+    </p>
+
+    <p>
+      <answer name="polyFactorFirstLeadingTerm">
+
+        <label>
+          Leading term of the first factor:
+        </label>
+
+        -$factorA x^$factorM
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyFactorSecondLeadingTerm">
+
+        <label>
+          Leading term of the second factor:
+        </label>
+
+        $factorB x^$factorN
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyFactorProductLeadingTerm">
+
+        <label>
+          Leading term of the product:
+        </label>
+
+        $factorLeadTerm
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyFactorDegreeAnswer">
+
+        <label>Degree of <m>f</m>:</label>
+
+        $factorDegree
+
+      </answer>
+    </p>
+
+    <p>
+       <answer name="polyFactorLeadingCoefficient">
+
+        <label>Leading coefficient of <m>f</m>:</label>
+
+        $factorLC
+
+      </answer>
+    </p>
+
+  </problem>
+
+</section>
+  <problems boxed>
+
+  <title>Final Check</title>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="checkPowerK"
+        from="2" to="9"/>
+
+      <selectFromSequence name="checkPowerN"
+        from="2" to="5"/>
+
+    </setup>
+
+    <p>
+      Rewrite the function in the form
+      <m>f(x)=kx^p</m>.
+    </p>
+
+    <me>
+      f(x)=\frac{-$checkPowerK}{x^$checkPowerN}
+    </me>
+
+    <p>
+      <answer name="powerCheckCoefficient">
+
+        <label><m>k=</m></label>
+
+        -$checkPowerK
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="powerCheckExponent">
+
+        <label><m>p=</m></label>
+
+        -$checkPowerN
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="powerCheckRewriteAnswer">
+
+        <label><m>f(x)=</m></label>
+
+        -$checkPowerK x^(-$checkPowerN)
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="checkEndK"
+        from="-5" to="5" exclude="0"/>
+
+      <selectFromSequence name="checkEndN"
+        from="2" to="9"/>
+
+      <math name="checkEndFormula"
+        simplify="numbersPreserveOrder">
+
+        $checkEndK x^$checkEndN
+
+      </math>
+
+      <number name="checkLeftSign">
+        $checkEndK*(-1)^$checkEndN
+      </number>
+
+    </setup>
+
+    <p>
+      Without graphing, determine the end behavior
+      of the power function:  <m>f(x)=$checkEndFormula</m>.
+    </p>
+
+    <p>
+      As <m>x\rightarrow-\infty</m>,
+
+      <answer name="powerCheckLeftEnd">
+
+        <choiceInput inline>
+
+          <label><m>f(x)\rightarrow</m></label>
+
+          <choice credit="$checkLeftSign > 0">
+
+            <m>\infty</m>
+
+          </choice>
+
+          <choice credit="$checkLeftSign &lt; 0">
+
+            <m>-\infty</m>
+
+          </choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+    <p>
+      As <m>x\rightarrow\infty</m>,
+
+       <answer name="powerCheckRightEnd">
+
+        <choiceInput inline>
+
+          <label><m>f(x)\rightarrow</m></label>
+
+          <choice credit="$checkEndK > 0">
+
+            <m>\infty</m>
+
+          </choice>
+
+          <choice credit="$checkEndK &lt; 0">
+
+            <m>-\infty</m>
+
+          </choice>
+
+        </choiceInput>
+
+      </answer>.
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="checkClassA"
+        from="2" to="8"/>
+
+      <selectFromSequence name="checkClassN"
+        from="2" to="6"/>
+
+    </setup>
+
+    <p>
+    <answer shuffleOrder>
+<label>Which of the following functions
+      is a polynomial function?</label>
+      <choice>
+
+        <m>f(x)=x^$checkClassN+\frac{1}{x}</m>
+
+      </choice>
+
+      <choice>
+
+        <m>f(x)=x^$checkClassN+\sqrt{x}</m>
+
+      </choice>
+
+      <choice credit="1">
+
+        <m>f(x)=\frac{1}{$checkClassA}x^$checkClassN-4x+2</m>
+
+      </choice>
+
+      <choice>
+
+        <m>f(x)=$checkClassA^x+3</m>
+
+      </choice>
+
+      <choice>
+
+        <m>f(x)=\frac{x+1}{x-2}</m>
+
+      </choice>
+
+    </answer></p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="checkDegreeA"
+        from="2" to="8"/>
+
+      <selectFromSequence name="checkDegreeB"
+        from="-7" to="7" exclude="0"/>
+
+      <selectFromSequence name="checkDegreeN"
+        from="4" to="9"/>
+
+      <selectFromSequence name="checkDegreeC"
+        from="1" to="9"/>
+
+      <math name="checkDegreeFormula"
+        simplify="numbersPreserveOrder">
+
+        $checkDegreeA x^2+$checkDegreeC
+        +$checkDegreeB x^$checkDegreeN-3x
+
+      </math>
+
+      <math name="checkDegreeLT"
+        simplify="numbersPreserveOrder">
+
+        $checkDegreeB x^$checkDegreeN
+
+      </math>
+
+    </setup>
+
+
+    <p>Consider the polynomial function:  <m>f(x)=$checkDegreeFormula</m></p>
+
+    <p>
+     <answer name="polyCheckDegreeAnswer">
+
+        <label>Degree:</label>
+
+        $checkDegreeN
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckLeadingTerm">
+
+        <label>Leading term:</label>
+
+        $checkDegreeLT
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckLeadingCoefficient">
+
+        <label>Leading coefficient:</label>
+
+        $checkDegreeB
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckConstantTerm">
+
+        <label>Constant term:</label>
+
+        $checkDegreeC
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="checkCancelA"
+        from="2" to="8"/>
+
+      <selectFromSequence name="checkCancelB"
+        from="2" to="7"/>
+
+      <selectFromSequence name="checkCancelN"
+        from="2" to="5"/>
+
+      <selectFromSequence name="checkCancelC"
+        from="1" to="9"/>
+
+      <number name="checkCancelLC">
+        -2*$checkCancelB
+      </number>
+
+      <math name="checkCancelFormula"
+        simplify="numbersPreserveOrder">
+
+        $checkCancelLC x^$checkCancelN
+        +$checkCancelC
+
+      </math>
+
+    </setup>
+
+
+    <p>Consider the polynomial function: <m>
+      f(x)=$checkCancelA x^7
+      -$checkCancelB x^$checkCancelN
+      -$checkCancelA x^7
+      -$checkCancelB x^$checkCancelN
+      +$checkCancelC
+    </m>.</p>
+
+    <p>
+      Combine like terms and write
+      the simplified polynomial.
+    </p>
+
+    <p>
+      <answer name="polyCheckCancelFormula">
+
+        <label><m>f(x)=</m></label>
+
+        $checkCancelFormula
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckCancelDegree">
+
+        <label>Degree:</label>
+
+        $checkCancelN
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckCancelLeadingCoefficient">
+
+        <label>Leading coefficient:</label>
+
+        $checkCancelLC
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="checkFactorA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="checkFactorB"
+        from="2" to="5"/>
+
+      <selectFromSequence name="checkFactorN"
+        from="2" to="4"/>
+
+      <selectFromSequence name="checkFactorC"
+        from="1" to="5"/>
+
+      <selectFromSequence name="checkFactorD"
+        from="1" to="5"/>
+
+      <number name="checkFactorDegree">
+        2*$checkFactorN+1
+      </number>
+
+      <number name="checkFactorLC">
+        -$checkFactorA^2*$checkFactorB
+      </number>
+
+      <math name="checkFactorLT"
+        simplify="numbersPreserveOrder">
+
+        $checkFactorLC x^$checkFactorDegree
+
+      </math>
+
+    </setup>
+
+
+    <p>
+      Consider the polynomial function: <m>
+      f(x)=($checkFactorA x^$checkFactorN-$checkFactorC)^2
+      (-$checkFactorB x+$checkFactorD)
+    </m>.
+    </p>
+
+    <p>
+      Without fully expanding the polynomial,
+      determine the following.
+    </p>
+
+    <p>
+      <answer name="polyCheckFactorDegree">
+
+        <label>Degree:</label>
+
+        $checkFactorDegree
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckFactorLeadingTerm">
+
+        <label>Leading term:</label>
+
+        $checkFactorLT
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckFactorLeadingCoefficient">
+
+        <label>Leading coefficient:</label>
+
+        $checkFactorLC
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="polyCheckFactorParity">
+
+        <choiceInput inline>
+
+          <label>Is the degree even or odd?</label>
+
+          <choice>Even</choice>
+
+          <choice credit="1">Odd</choice>
+
+        </choiceInput>
+
+      </answer>
+    </p>
+
+  </problem>
+
+</problems>
+</document>
