@@ -97,7 +97,7 @@
       <answer unorderedCompare matchPartial name="fgraph">
         <award>
           <when>
-            <mathList>$A $B $C $D $E</mathList> = <mathList>(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)</mathList>
+            <list type="math">$A $B $C $D $E</list> = <list type="math">(0,$t0) (1,$t1) (2,$t2) (3,$t3) (4,$t4)</list>
           </when>
         </award>
       </answer>
@@ -179,7 +179,7 @@
       <answer unorderedCompare matchPartial name="ggraph">
         <award>
           <when>
-            <mathList>$a $b $c $d $e</mathList> = <mathList>($gx0,$gy0) ($gx1,$gy1) ($gx2,$gy2) ($gx3,$gy3) ($gx4,$gy4)</mathList>
+            <list type="math">$a $b $c $d $e</list> = <list type="math">($gx0,$gy0) ($gx1,$gy1) ($gx2,$gy2) ($gx3,$gy3) ($gx4,$gy4)</list>
           </when>
         </award>
       </answer>
@@ -1120,7 +1120,7 @@
         <answer unorderedCompare matchPartial name="hgraph">
           <award>
             <when>
-              <mathList>$v $w $x $y $z</mathList> = <mathList>(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</mathList>
+              <list type="math">$v $w $x $y $z</list> = <list type="math">(-4,$t4) (-3,$t3) (-2,$t2) (-1,$t1) (0,$t0)</list>
             </when>
           </award>
         </answer>
