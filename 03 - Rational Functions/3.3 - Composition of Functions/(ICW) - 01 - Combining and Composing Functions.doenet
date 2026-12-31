@@ -24,48 +24,69 @@
 </section>
 
 <aside>
-  <title>Instructions for Circuit Training</title>
+
+  <title>Directions: Pretzel Activity</title>
 
   <ul>
-    <li>Begin with the problem numbered 1.</li>
 
     <li>
-      Solve the problem and record your mathematical work
-      on paper.
+      Choose any problem to begin and enter 1
+      in its response box.
     </li>
 
     <li>
-      Locate your answer and enter the next number in the box associated with that answer.
+      Solve the problem and show your mathematical
+      work on paper.
     </li>
 
     <li>
-      Solve the corresponding problem and continue until you return to the starting problem.
+      Locate your answer among the displayed answers.
+      Enter the next number in the response box
+      associated with that answer.
     </li>
 
     <li>
-      There are 30 stations, but only 26 are part of the correct circuit.
+      Solve the corresponding problem and repeat
+      this process until you return to your
+      starting problem.
     </li>
 
     <li>
-      Mark the four remaining distractor stations with an X.
+      There are 30 problems, but only 26 belong
+      to the correct sequence. The other four
+      are distractors.
     </li>
 
     <li>
-      If you cannot locate your answer, reconsider your mathematical reasoning and calculations.
+      If you cannot locate your answer, check your
+      calculations. If your starting problem is a
+      distractor, choose a different starting problem.
     </li>
 
     <li>
-      When a question requests both an expression and its domain, match both parts of the answer.
+      After completing the sequence, enter an
+      uppercase X in each of the four unused boxes.
     </li>
 
     <li>
-      Give exact answers and express domains.
+      When a problem requests both an expression
+      and its domain, match both parts of the answer.
+    </li>
+
+    <li>
+      Use exact answers and express all domains
+      using interval notation.
+    </li>
+
+    <li>
+      Submit your work after completing all
+      30 response boxes.
     </li>
 
   </ul>
-</aside>
 
-<pretzel name="compositefunctions" mode="circuit" maxNumColumns="2">
+</aside>
+<pretzel name="compositefunctions" mode="pretzel" maxNumColumns="2">
 
   <!-- Station 1 -->
 
@@ -466,8 +487,8 @@
       <me>g(x)=3x+1</me>
 
       <p>
-        Find <m>(g\circ f)(x)</m> and evaluate
-        the result at <m>x=-2</m>.
+        Use the composition <m>(g\circ f)(x)</m>
+        to evaluate <m>(g\circ f)(-2)</m>.
       </p>
 
     </statement>
@@ -855,7 +876,7 @@
     </statement>
 
     <givenAnswer>
-      <p><m>5</m></p>
+      <p><m>x=-2,5</m></p>
     </givenAnswer>
   </problem>
 
