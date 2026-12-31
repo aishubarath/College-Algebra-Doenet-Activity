@@ -1,0 +1,2527 @@
+<document>
+<title>Exploring Exponential Functions</title>
+<stylePalette palette="okabeIto" />
+<section boxed>
+  <title>Learning Target</title>
+
+  <p>
+    I can evaluate, construct, and graph exponential
+    functions by connecting multiplicative patterns,
+    equations, and transformations to their
+    graphical behavior.
+  </p>
+</section>
+
+<section boxed>
+
+  <title>Discovering Exponential Change</title>
+
+  <p>
+    Take a sheet of paper. Fold it in half
+    repeatedly, counting the number of layers
+    after each fold.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+      <cell endBorder="minor">Number of folds</cell>
+      <cell>0</cell>
+      <cell>1</cell>
+      <cell>2</cell>
+      <cell>3</cell>
+      <cell>4</cell>
+    </row>
+
+    <row>
+      <cell endBorder="minor">Number of layers</cell>
+
+      <cell>
+        <answer name="answer001">
+          <shortDescription>Layers before folding</shortDescription>
+          1
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="answer002">
+          <shortDescription>Layers after one fold</shortDescription>
+          2
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="answer003">
+          <shortDescription>Layers after two folds</shortDescription>
+          4
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="answer004">
+          <shortDescription>Layers after three folds</shortDescription>
+          8
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="answer005">
+          <shortDescription>Layers after four folds</shortDescription>
+          16
+        </answer>
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <p>
+    Compare the change in the number of layers
+    between consecutive folds.
+  </p>
+
+  <p>
+    <answer name="answer006">
+      <label>Increase from fold 2 to fold 3:</label>
+      4
+    </answer>
+  </p>
+
+  <p>
+    <answer name="answer007">
+      <label>Increase from fold 3 to fold 4:</label>
+      8
+    </answer>
+  </p>
+
+  <p>
+    <answer name="answer008">
+      <label>Common multiplier between consecutive folds:</label>
+      2
+    </answer>
+  </p>
+
+  <p>
+    <answer name="answer009">
+      <choiceInput inline>
+        <label>Each additional fold changes the number of layers by</label>
+        <choice>adding a constant</choice>
+        <choice credit="1">multiplying by a constant</choice>
+      </choiceInput>
+    </answer>.
+  </p>
+
+  <p>
+    Let <m>x</m> represent the number of folds
+    and <m>f(x)</m> represent the number of layers.
+  </p>
+
+  <p>
+    <answer name="answer010">
+      <label><m>f(x)=</m></label>
+      2^x
+    </answer>
+  </p>
+
+  <p>
+    Without physically folding the paper again,
+    predict the number of layers after 10 folds.
+  </p>
+
+  <p>
+    <answer name="answer011">
+      <label><m>f(10)=</m></label>
+      1024
+    </answer>
+  </p>
+
+  <aside>
+
+    <title>Additive and Multiplicative Change</title>
+
+    <p>
+      Linear functions have a constant additive
+      change over equal input intervals.
+    </p>
+
+    <me>f(x+1)=f(x)+m</me>
+
+    <p>
+      Exponential functions have a constant
+      multiplicative change over equal input intervals.
+    </p>
+
+    <me>f(x+1)=b f(x)</me>
+
+  </aside>
+
+</section>
+
+
+<section boxed>
+
+  <title>Comparing Linear and Exponential Patterns</title>
+
+  <setup>
+
+    <selectFromSequence name="expCompareA"
+      from="2" to="5"/>
+
+    <selectFromSequence name="expCompareB"
+      from="2" to="3"/>
+
+    <number name="expCompareM">
+      $expCompareA*($expCompareB-1)
+    </number>
+
+    <function name="expCompareF">
+      $expCompareA*$expCompareB^x
+    </function>
+
+    <function name="expCompareG">
+      $expCompareM*x+$expCompareA
+    </function>
+
+  </setup>
+
+  <p>
+    Consider the values of two functions
+    represented in the following table.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <tabular
+        hAlign="center"
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor">
+
+        <row header bottomBorder="medium">
+          <cell endBorder="minor"><m>x</m></cell>
+          <cell endBorder="minor"><m>f(x)</m></cell>
+          <cell><m>g(x)</m></cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor">0</cell>
+          <cell endBorder="minor">$$expCompareF(0)</cell>
+          <cell>$$expCompareG(0)</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor">1</cell>
+          <cell endBorder="minor">$$expCompareF(1)</cell>
+          <cell>$$expCompareG(1)</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor">2</cell>
+          <cell endBorder="minor">$$expCompareF(2)</cell>
+          <cell>$$expCompareG(2)</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell endBorder="minor">3</cell>
+          <cell endBorder="minor">$$expCompareF(3)</cell>
+          <cell>$$expCompareG(3)</cell>
+        </row>
+
+        <row>
+          <cell endBorder="minor">4</cell>
+          <cell endBorder="minor">$$expCompareF(4)</cell>
+          <cell>$$expCompareG(4)</cell>
+        </row>
+
+      </tabular>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        <answer name="answer012">
+          <label>Constant difference in g:</label>
+          $expCompareM
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer013">
+          <label>Constant ratio in f:</label>
+          $expCompareB
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer014">
+          <choiceInput inline>
+            <label>Function f is</label>
+            <choice>linear</choice>
+            <choice credit="1">exponential</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="answer015">
+          <choiceInput inline>
+            <label>Function g is</label>
+            <choice credit="1">linear</choice>
+            <choice>exponential</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    Write an equation for each function.
+  </p>
+
+  <p>
+    <answer name="answer016">
+      <label><m>g(x)=</m></label>
+      $expCompareM*x+$expCompareA
+    </answer>
+  </p>
+
+  <p>
+    <answer name="answer017">
+      <label><m>f(x)=</m></label>
+      $expCompareA*$expCompareB^x
+    </answer>
+  </p>
+
+  <aside>
+
+    <title>Structure of an Exponential Function</title>
+
+    <me>f(x)=ab^x</me>
+
+    <ul>
+      <li>
+        <m>a</m> is the initial value, since
+        <m>f(0)=a</m>.
+      </li>
+
+      <li>
+        <m>b</m> is the common multiplier,
+        where <m>b>0</m> and <m>b\ne1</m>.
+      </li>
+
+      <li>
+        For positive initial values, <m>b>1</m>
+        represents exponential growth.
+      </li>
+
+      <li>
+        For positive initial values, <m>0&lt;b&lt;1</m>
+        represents exponential decay.
+      </li>
+    </ul>
+
+    <p>
+      For consecutive inputs, the common multiplier
+      can be determined using
+    </p>
+
+    <me>b=\frac{f(x+1)}{f(x)}</me>
+
+  </aside>
+
+</section>
+  <problems boxed>
+
+  <title>Constructing Exponential Equations</title>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="eqA"
+        from="2" to="6"/>
+
+      <selectFromSequence name="eqB"
+        from="2" to="4"/>
+
+      <number name="eqOne">
+        $eqA*$eqB
+      </number>
+
+    </setup>
+
+    <p>
+      An exponential function satisfies
+      <m>f(0)=$eqA</m> and
+      <m>f(1)=$eqOne</m>.
+    </p>
+
+    <p>
+      <answer name="answer018">
+        <label>Initial value:</label>
+        $eqA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer019">
+        <label>Common multiplier:</label>
+        $eqB
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer020">
+        <label><m>f(x)=</m></label>
+        $eqA*$eqB^x
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer021">
+        <label><m>f(4)=</m></label>
+        $eqA*$eqB^4
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="nonconA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="nonconRatio"
+        from="3" to="7" step="2"/>
+
+      <number name="nonconOutput">
+        $nonconA*$nonconRatio
+      </number>
+
+    </setup>
+
+    <p>
+      An exponential function satisfies
+      <m>g(0)=$nonconA</m> and
+      <m>g(2)=$nonconOutput</m>.
+    </p>
+
+
+    <p>
+      <answer name="answer022">
+        <label>Initial value:</label>
+        $nonconA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer023">
+        <label><m>b^2=</m></label>
+        $nonconRatio
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer024">
+        <label><m>b=</m></label>
+
+        <description>
+          Enter an exact answer using a radical
+          or fractional exponent.
+        </description>
+
+        sqrt($nonconRatio)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer025">
+        <label><m>g(x)=</m></label>
+        $nonconA*$nonconRatio^(x/2)
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="decayFirst"
+        from="4" to="10" step="2"/>
+
+      <selectFromSequence name="decayDivisor"
+        from="2" to="4"/>
+
+      <math name="decaySecond" simplify>
+        $decayFirst/$decayDivisor
+      </math>
+
+      <number name="decayInitial">
+        $decayFirst*$decayDivisor
+      </number>
+
+    </setup>
+
+    <p>
+      An exponential function satisfies
+      <m>h(1)=$decayFirst</m> and
+      <m>h(2)=$decaySecond</m>.
+    </p>
+
+    <p>
+      <answer name="answer026">
+        <label>Common multiplier:</label>
+        1/$decayDivisor
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer027">
+        <label>Initial value:</label>
+        $decayInitial
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer028">
+        <label><m>h(x)=</m></label>
+        $decayInitial*(1/$decayDivisor)^x
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="phoneInitial"
+        from="500" to="900" step="100"/>
+
+      <selectFromSequence name="phoneRate"
+        from="10" to="30" step="5"/>
+
+      <math name="phoneFactor" simplify>
+        1-$phoneRate/100
+      </math>
+
+      <number name="phoneFirstYear">
+        $phoneInitial*(1-$phoneRate/100)
+      </number>
+
+      <number name="phoneThirdYear">
+        $phoneInitial*(1-$phoneRate/100)^3
+      </number>
+
+    </setup>
+
+    <p>
+      A student purchases a smartphone for
+      $phoneInitial dollars. Its resale value
+      decreases by $phoneRate percent each year.
+      Assume that its value follows an
+      exponential model.
+    </p>
+
+    <p>
+      Let <m>V(t)</m> represent the resale value
+      after <m>t</m> years.
+    </p>
+
+    <p>
+      <answer name="answer029">
+        <label>Initial value:</label>
+        $phoneInitial
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer030">
+        <label>Decay factor:</label>
+        $phoneFactor
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer031">
+        <label><m>V(t)=</m></label>
+        $phoneInitial*$phoneFactor^t
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer032">
+        <label>Value after one year, in dollars:</label>
+        $phoneFirstYear
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer033"
+        allowedErrorInNumbers="0.005"
+        allowedErrorIsAbsolute>
+
+        <label>Value after three years, in dollars:</label>
+
+        <description>
+          Round your answer to the nearest cent.
+        </description>
+
+        $phoneThirdYear
+
+      </answer>
+    </p>
+
+  </problem>
+
+</problems>
+  <section boxed>
+
+  <title>Connecting Equations, Tables, and Graphs</title>
+
+  <setup>
+
+    <selectFromSequence name="parentBase"
+      from="2" to="3"/>
+
+    <function name="growthParent">
+      $parentBase^x
+    </function>
+
+    <function name="decayParent">
+      (1/$parentBase)^x
+    </function>
+
+  </setup>
+
+  <p>
+    Consider the following exponential functions.
+  </p>
+
+  <md>
+    <mrow>f(x)&amp;=$parentBase^x</mrow>
+    <mrow>g(x)&amp;=\left(\frac{1}{$parentBase}\right)^x</mrow>
+  </md>
+
+  <p>
+    Complete the table using the properties
+    of exponents. Enter exact values.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+      <cell endBorder="minor"><m>x</m></cell>
+      <cell endBorder="minor"><m>f(x)</m></cell>
+      <cell><m>g(x)</m></cell>
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">-2</cell>
+
+      <cell endBorder="minor">
+        <answer name="growthNegTwo">
+          <shortDescription>f of negative two</shortDescription>
+          $$growthParent(-2)
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="decayNegTwo">
+          <shortDescription>g of negative two</shortDescription>
+          $$decayParent(-2)
+        </answer>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">0</cell>
+
+      <cell endBorder="minor">
+        <answer name="growthZero">
+          <shortDescription>f of zero</shortDescription>
+          1
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="decayZero">
+          <shortDescription>g of zero</shortDescription>
+          1
+        </answer>
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">2</cell>
+
+      <cell endBorder="minor">
+        <answer name="growthTwo">
+          <shortDescription>f of two</shortDescription>
+          $$growthParent(2)
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="decayTwo">
+          <shortDescription>g of two</shortDescription>
+          $$decayParent(2)
+        </answer>
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <conditionalContent
+    condition="
+      $growthNegTwo.creditAchieved=1
+      and $growthZero.creditAchieved=1
+      and $growthTwo.creditAchieved=1
+      and $decayNegTwo.creditAchieved=1
+      and $decayZero.creditAchieved=1
+      and $decayTwo.creditAchieved=1">
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <title>Exponential Growth</title>
+
+        <graph
+          size="small"
+          xMin="-4" xMax="4"
+          yMin="-2" yMax="11"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An increasing exponential function
+            passing through (0,1), approaching the
+            x-axis toward the left.
+          </shortDescription>
+
+          <function styleNumber="1">
+            $parentBase^x
+          </function>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="3"
+            draggable="false">
+            y=0
+          </line>
+
+          <point coords="(-2,$$growthParent(-2))"
+            fixed styleNumber="2"/>
+
+          <point coords="(0,1)"
+            fixed styleNumber="2"/>
+
+          <point coords="(2,$$growthParent(2))"
+            fixed styleNumber="2"/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <title>Exponential Decay</title>
+
+        <graph
+          size="small"
+          xMin="-4" xMax="4"
+          yMin="-2" yMax="11"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A decreasing exponential function
+            passing through (0,1), approaching the
+            x-axis toward the right.
+          </shortDescription>
+
+          <function styleNumber="2">
+            (1/$parentBase)^x
+          </function>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="3"
+            draggable="false">
+            y=0
+          </line>
+
+          <point coords="(-2,$$decayParent(-2))"
+            fixed styleNumber="1"/>
+
+          <point coords="(0,1)"
+            fixed styleNumber="1"/>
+
+          <point coords="(2,$$decayParent(2))"
+            fixed styleNumber="1"/>
+
+        </graph>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Compare the graphs and identify their
+      common characteristics.
+    </p>
+
+    <p>
+      <answer name="answer034">
+        <label>Domain of both functions:</label>
+
+        <description>
+          Use interval notation.
+          Type infinity for the infinity symbol.
+        </description>
+
+        (-infinity,infinity)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer035">
+        <label>Range of both functions:</label>
+        <description>Use interval notation.</description>
+        (0,infinity)
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer036">
+        <label>Common <m>y</m>-intercept:</label>
+        <description>Enter an ordered pair.</description>
+        (0,1)
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer037" type="text">
+        <label>Common x-intercept:</label>
+
+        <description>
+          Enter DNE if no x-intercept exists.
+        </description>
+
+        DNE
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer038">
+        <label>Common horizontal asymptote:</label>
+        <description>Enter an equation.</description>
+        y=0
+      </answer>
+    </p>
+
+    <p>
+      Complete the table using arrow notation.
+      Type infinity when appropriate.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">Input behavior</cell>
+
+        <cell endBorder="minor">
+          Growth: <m>f(x)\to</m>
+        </cell>
+
+        <cell>
+          Decay: <m>g(x)\to</m>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x\to-\infty</m>
+        </cell>
+
+        <cell endBorder="minor">
+          <answer name="answer039">
+            <shortDescription>
+              Growth function left end behavior
+            </shortDescription>
+            0
+          </answer>
+        </cell>
+
+        <cell>
+          <answer name="answer040">
+            <shortDescription>
+              Decay function left end behavior
+            </shortDescription>
+            infinity
+          </answer>
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          <m>x\to\infty</m>
+        </cell>
+
+        <cell endBorder="minor">
+          <answer name="answer041">
+            <shortDescription>
+              Growth function right end behavior
+            </shortDescription>
+            infinity
+          </answer>
+        </cell>
+
+        <cell>
+          <answer name="answer042">
+            <shortDescription>
+              Decay function right end behavior
+            </shortDescription>
+            0
+          </answer>
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      Think and discuss:
+      Why can neither of these functions
+      have a zero even though both approach zero?
+    </p>
+
+  </conditionalContent>
+
+</section>
+  <section boxed>
+
+  <title>Exploring Exponential Transformations</title>
+<aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+  </ul>
+
+</aside>
+  <p>
+    Consider the parent function
+    <m>f(x)=2^x</m> and its transformed function.
+  </p>
+
+  <me>g(x)=a2^{s(x-h)}+k</me>
+
+  <p>
+    Change the parameters below and observe
+    how the transformed graph changes.
+    Use nonzero values for a and use
+    either 1 or -1 for s.
+  </p>
+
+  <sideBySide widths="42% 54%">
+
+    <stack>
+
+      <mathInput name="exploreExpA" prefill="1">
+        <label><m>a=</m></label>
+        <description>Vertical scaling and reflection</description>
+      </mathInput>
+
+      <mathInput name="exploreExpS" prefill="1">
+        <label><m>s=</m></label>
+        <description>Use 1 or negative 1.</description>
+      </mathInput>
+
+      <mathInput name="exploreExpH" prefill="0">
+        <label><m>h=</m></label>
+        <description>Horizontal translation</description>
+      </mathInput>
+
+      <mathInput name="exploreExpK" prefill="0">
+        <label><m>k=</m></label>
+        <description>Vertical translation</description>
+      </mathInput>
+
+      <math name="exploreExpFormula"
+        simplify="numbersPreserveOrder">
+
+        $exploreExpA*2^($exploreExpS*(x-$exploreExpH))
+        +$exploreExpK
+
+      </math>
+
+      <p>Current transformed function:</p>
+
+      <me>g(x)=$exploreExpFormula</me>
+
+      <p>
+        Reset the parameters to
+        <m>a=1,\;s=1,\;h=0,\;k=0</m>
+        before investigating a different transformation.
+      </p>
+
+    </stack>
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-5" xMax="5"
+        yMin="-10" yMax="10"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The parent exponential function and
+          a transformed exponential function.
+          Changing the parameters adjusts the
+          transformed graph and its horizontal asymptote.
+        </shortDescription>
+
+        <function styleNumber="1">
+          2^x
+        </function>
+
+        <function styleNumber="2">
+          $exploreExpA*2^($exploreExpS*(x-$exploreExpH))
+          +$exploreExpK
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false">
+
+          y=$exploreExpK
+
+        </line>
+
+        <point
+          coords="($exploreExpH,
+            $exploreExpA+$exploreExpK)"
+          styleNumber="2"
+          fixed>
+
+          <label>P</label>
+
+        </point>
+
+      </graph>
+
+    </stack>
+
+  </sideBySide>
+
+  <problems>
+
+    <title>Investigate and Explain</title>
+
+    <problem>
+
+      <p>
+        Set <m>a=2</m>, keeping the remaining
+        parameters at their original values.
+      </p>
+
+      <p>
+        <answer name="answer043">
+          <choiceInput inline>
+            <label>The transformed graph experiences a vertical</label>
+            <choice credit="1">stretch</choice>
+            <choice>compression</choice>
+            <choice>translation</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="answer044">
+          <label>New <m>y</m>-intercept:</label>
+          (0,2)
+        </answer>
+      </p>
+
+    </problem>
+
+    <problem>
+
+      <p>
+        Set <m>a=-1</m> and reset the other
+        parameters to their original values.
+      </p>
+
+      <p>
+        <answer name="answer045">
+          <choiceInput inline>
+            <label>The parent graph is reflected across the</label>
+            <choice credit="1">x-axis</choice>
+            <choice>y-axis</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="answer046">
+          <choiceInput inline>
+            <label>The reflected function is</label>
+            <choice>increasing</choice>
+            <choice credit="1">decreasing</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="answer047">
+          <label>New range:</label>
+          (-infinity,0)
+        </answer>
+      </p>
+
+    </problem>
+
+    <problem>
+
+      <p>
+        Set <m>s=-1</m> and reset the other
+        parameters to their original values.
+      </p>
+
+      <p>
+        <answer name="answer048">
+          <choiceInput inline>
+            <label>The parent graph is reflected across the</label>
+            <choice>x-axis</choice>
+            <choice credit="1">y-axis</choice>
+          </choiceInput>
+        </answer>.
+      </p>
+
+      <p>
+        <answer name="answer049">
+          <label>
+            Rewrite <m>2^{-x}</m> using a positive
+            fractional base raised to x.
+          </label>
+          (1/2)^x
+        </answer>
+      </p>
+
+    </problem>
+
+    <problem>
+
+      <p>
+        Set <m>h=2</m> and <m>k=-3</m>.
+        Use <m>a=1</m> and <m>s=1</m>.
+      </p>
+
+      <p>
+        <answer name="answer050">
+          <choiceInput inline>
+            <label>The graph shifts horizontally to the</label>
+            <choice>left</choice>
+            <choice credit="1">right</choice>
+          </choiceInput>
+        </answer>
+
+        by
+
+        <answer name="answer051">
+          <shortDescription>
+            Number of units of horizontal translation
+          </shortDescription>
+          2
+        </answer>
+
+        units.
+      </p>
+
+      <p>
+        <answer name="answer052">
+          <choiceInput inline>
+            <label>The graph shifts vertically</label>
+            <choice>up</choice>
+            <choice credit="1">down</choice>
+          </choiceInput>
+        </answer>
+
+        by
+
+        <answer name="answer053">
+          <shortDescription>
+            Number of units of vertical translation
+          </shortDescription>
+          3
+        </answer>
+
+        units.
+      </p>
+
+      <p>
+        <answer name="answer054">
+          <label>New horizontal asymptote:</label>
+          y=-3
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer055">
+          <label>New range:</label>
+          (-3,infinity)
+        </answer>
+      </p>
+
+    </problem>
+
+  </problems>
+
+  <aside>
+
+    <title>Connecting Transformations and Characteristics</title>
+
+    <p>
+      For an exponential function of the form
+    </p>
+
+    <me>g(x)=ab^{x-h}+k</me>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+        <cell endBorder="minor">Parameter</cell>
+        <cell>Effect on the graph</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor"><m>a</m></cell>
+        <cell>
+          Vertical scaling and reflection
+          across the x-axis when a is negative
+        </cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor"><m>h</m></cell>
+        <cell>Horizontal translation</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor"><m>k</m></cell>
+        <cell>
+          Vertical translation and location of
+          the horizontal asymptote
+        </cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor"><m>b</m></cell>
+        <cell>
+          Common multiplier determining the
+          behavior of the underlying exponential function
+        </cell>
+      </row>
+
+    </tabular>
+
+    <p>
+      The horizontal asymptote is <m>y=k</m>.
+      The transformed exponential curve never
+      touches or crosses this asymptote.
+    </p>
+
+    <p>
+      The sign of a determines whether the graph
+      lies above or below its horizontal asymptote.
+    </p>
+
+    <p>
+      The point <m>(0,1)</m> on the parent graph
+      becomes <m>(h,a+k)</m> on the transformed graph.
+    </p>
+
+  </aside>
+
+</section>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+  </ul>
+
+</aside>
+  <problems boxed>
+
+  <title>Putting It All Together</title>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalExpA"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="finalExpS"
+        from="-1" to="1" exclude="0"/>
+
+      <selectFromSequence name="finalExpH"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="finalExpK"
+        from="-3" to="3" exclude="0"/>
+
+      <math name="finalExpFormula"
+        simplify="numbersPreserveOrder">
+
+        $finalExpA*2^($finalExpS*(x-$finalExpH))
+        +$finalExpK
+
+      </math>
+
+      <function name="finalExpFunction">
+        $finalExpFormula
+      </function>
+
+      <number name="finalExpXOne">
+        $finalExpH
+      </number>
+
+      <number name="finalExpXTwo">
+        $finalExpH+$finalExpS
+      </number>
+
+      <number name="finalExpYOne">
+        $finalExpA+$finalExpK
+      </number>
+
+      <number name="finalExpYTwo">
+        2*$finalExpA+$finalExpK
+      </number>
+
+      <math name="finalExpYIntercept" simplify>
+        $$finalExpFunction(0)
+      </math>
+
+      <boolean name="finalExpIncreasing">
+        $finalExpA*$finalExpS > 0
+      </boolean>
+
+      <boolean name="hideFinalExpCurve">
+
+        not (
+          $finalExpGraphAnswer.creditAchieved=1
+          and $finalExpAsymptoteAnswer.creditAchieved=1
+        )
+
+      </boolean>
+
+      <boolean name="hideFinalExpAsymptote">
+        not ($finalExpAsymptoteAnswer.creditAchieved=1)
+      </boolean>
+
+    </setup>
+
+    <p>
+      Consider the exponential function.
+    </p>
+
+    <me>f(x)=$finalExpFormula</me>
+
+    <p>
+      Analyze the function algebraically
+      before constructing its graph.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+<problem boxed>
+        <title>Transformations</title>
+
+        <p>
+          <answer name="answer056">
+            <label><m>a=</m></label>
+            $finalExpA
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer057">
+            <label><m>s=</m></label>
+            $finalExpS
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer058">
+            <label><m>h=</m></label>
+            $finalExpH
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer059">
+            <label><m>k=</m></label>
+            $finalExpK
+          </answer>
+        </p>
+</problem>
+      </stack>
+
+      <stack>
+<problem boxed>
+        <title>Characteristics</title>
+
+        <p>
+          <answer name="answer060">
+            <label>Domain:</label>
+            <description>Use interval notation.</description>
+            (-infinity,infinity)
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer061">
+
+            <mathInput name="finalExpRangeInput">
+
+              <label>Range:</label>
+
+              <description>
+                Use interval notation.
+                Type infinity when appropriate.
+              </description>
+
+            </mathInput>
+
+            <award>
+
+              <when>
+                ($finalExpA > 0
+                 and $finalExpRangeInput =
+                   ($finalExpK,infinity))
+                or
+                ($finalExpA &lt; 0
+                 and $finalExpRangeInput =
+                   (-infinity,$finalExpK))
+              </when>
+
+            </award>
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer062">
+            <label><m>y</m>-intercept:</label>
+            <description>Enter an ordered pair.</description>
+            (0,$finalExpYIntercept)
+          </answer>
+        </p>
+
+        <p>
+          <answer name="finalExpAsymptoteAnswer">
+
+            <label>Horizontal asymptote:</label>
+
+            <description>
+              Enter the complete equation.
+            </description>
+
+            y=$finalExpK
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer063">
+            <choiceInput inline>
+
+              <label>The function is</label>
+
+              <choice credit="$finalExpIncreasing">
+                increasing
+              </choice>
+
+              <choice credit="not $finalExpIncreasing">
+                decreasing
+              </choice>
+
+            </choiceInput>
+          </answer>.
+        </p>
+</problem>
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Evaluate the function at the following inputs.
+    </p>
+
+    <p>
+      <answer name="answer064">
+        <label><m>f($finalExpXOne)=</m></label>
+        $finalExpYOne
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer065">
+        <label><m>f($finalExpXTwo)=</m></label>
+        $finalExpYTwo
+      </answer>
+    </p>
+
+    <sideBySide widths="54% 42%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-6" xMax="6"
+          yMin="-10" yMax="10"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A graph with two draggable points P and Q.
+            Position the points using your calculated
+            function values. The horizontal asymptote
+            and exponential curve appear after the
+            relevant answers have been checked.
+          </shortDescription>
+
+          <line
+            hide="$hideFinalExpAsymptote"
+            lineStyle="dashed"
+            styleNumber="3"
+            draggable="false">
+
+            y=$finalExpK
+
+          </line>
+
+          <point name="finalExpPointP"
+            coords="($finalExpXOne,0)"
+            draggable="true"
+            styleNumber="2">
+
+            <label>P</label>
+
+            <constrainToGrid/>
+
+          </point>
+
+          <point name="finalExpPointQ"
+            coords="($finalExpXTwo,0)"
+            draggable="true"
+            styleNumber="2">
+
+            <label>Q</label>
+
+            <constrainToGrid/>
+
+          </point>
+
+          <function
+            hide="$hideFinalExpCurve"
+            styleNumber="1">
+
+            $finalExpFormula
+
+          </function>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <p>
+          Move P to the point whose x-coordinate
+          is $finalExpXOne.
+        </p>
+
+        <p>
+          Move Q to the point whose x-coordinate
+          is $finalExpXTwo.
+        </p>
+
+        <answer name="finalExpGraphAnswer">
+
+          <shortDescription>
+            Check both plotted points.
+          </shortDescription>
+
+          <award>
+
+            <when>
+
+              $finalExpPointP.x=$finalExpXOne
+
+              and $finalExpPointP.y=$finalExpYOne
+
+              and $finalExpPointQ.x=$finalExpXTwo
+
+              and $finalExpPointQ.y=$finalExpYTwo
+
+            </when>
+
+          </award>
+
+        </answer>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Describe the end behavior of the function.
+    </p>
+
+    <p>
+      <answer name="answer066">
+
+        <mathInput name="finalExpLeftEnd">
+
+          <label>
+            As <m>x\to-\infty</m>,
+            <m>f(x)\to</m>
+          </label>
+
+          <description>
+            Type infinity when appropriate.
+          </description>
+
+        </mathInput>
+
+        <award>
+
+          <when>
+
+            ($finalExpS=1
+             and $finalExpLeftEnd=$finalExpK)
+
+            or
+
+            ($finalExpS=-1
+             and $finalExpA>0
+             and $finalExpLeftEnd=infinity)
+
+            or
+
+            ($finalExpS=-1
+             and $finalExpA&lt;0
+             and $finalExpLeftEnd=-infinity)
+
+          </when>
+
+        </award>
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer067">
+
+        <mathInput name="finalExpRightEnd">
+
+          <label>
+            As <m>x\to\infty</m>,
+            <m>f(x)\to</m>
+          </label>
+
+          <description>
+            Type infinity when appropriate.
+          </description>
+
+        </mathInput>
+
+        <award>
+
+          <when>
+
+            ($finalExpS=-1
+             and $finalExpRightEnd=$finalExpK)
+
+            or
+
+            ($finalExpS=1
+             and $finalExpA>0
+             and $finalExpRightEnd=infinity)
+
+            or
+
+            ($finalExpS=1
+             and $finalExpA&lt;0
+             and $finalExpRightEnd=-infinity)
+
+          </when>
+
+        </award>
+
+      </answer>
+    </p>
+
+  </problem>
+    <repeatForSequence
+  from="1"
+  to="2"
+  valueName="extraExpCase"
+  asList="false">
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="extraExpMagnitude"
+        from="1" to="2"/>
+
+      <selectFromSequence name="extraExpBase"
+        from="2" to="3"/>
+
+      <selectFromSequence name="extraExpH"
+        from="-2" to="2" exclude="0"/>
+
+      <selectFromSequence name="extraExpRootPower"
+        from="0" to="1"/>
+
+      <number name="extraExpSign">
+        3-2*$extraExpCase
+      </number>
+
+      <number name="extraExpA">
+        $extraExpSign*$extraExpMagnitude
+      </number>
+
+      <math name="extraExpB" simplify>
+        1/$extraExpBase
+      </math>
+
+      <number name="extraExpK">
+        -$extraExpMagnitude*
+        $extraExpBase^$extraExpRootPower
+      </number>
+
+      <math name="extraExpFormula"
+        simplify="numbersPreserveOrder">
+
+        $extraExpA*($extraExpB)^(x-$extraExpH)
+        +$extraExpK
+
+      </math>
+
+      <function name="extraExpFunction">
+        $extraExpFormula
+      </function>
+
+      <number name="extraExpHasZero">
+        2-$extraExpCase
+      </number>
+
+      <number name="extraExpNoZero">
+        $extraExpCase-1
+      </number>
+
+      <number name="extraExpZero">
+        $extraExpH-$extraExpRootPower
+      </number>
+
+      <math name="extraExpYIntercept" simplify>
+        $$extraExpFunction(0)
+      </math>
+
+      <number name="extraExpXOne">
+        $extraExpH
+      </number>
+
+      <number name="extraExpXTwo">
+        $extraExpH-1
+      </number>
+
+      <number name="extraExpYOne">
+        $extraExpA+$extraExpK
+      </number>
+
+      <number name="extraExpYTwo">
+        $extraExpA*$extraExpBase+$extraExpK
+      </number>
+
+      <boolean name="extraExpHideCurve">
+
+        $extraExpP.x=$extraExpQ.x
+
+        or $extraExpP.y=$extraExpQ.y
+
+        or
+
+        ($extraExpP.y-$extraExpC.y)*
+        ($extraExpQ.y-$extraExpC.y)
+        &lt;=0
+
+      </boolean>
+
+    </setup>
+
+    <p>Consider the exponential function.</p>
+
+    <me>f(x)=$extraExpFormula</me>
+
+    <p>
+      Analyze the function algebraically
+      before constructing its graph.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+<problem boxed>
+        <title>Transformation Parameters</title>
+
+        <p>
+          Use the form
+          <m>f(x)=ab^{x-h}+k</m>.
+        </p>
+
+        <p>
+          <answer name="answer068">
+            <label><m>a=</m></label>
+            $extraExpA
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer069">
+            <label><m>b=</m></label>
+            $extraExpB
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer070">
+            <label><m>h=</m></label>
+            $extraExpH
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer071">
+            <label><m>k=</m></label>
+            $extraExpK
+          </answer>
+        </p>
+</problem>
+      </stack>
+
+      <stack>
+<problem boxed>
+        <title>Graphical Characteristics</title>
+
+        <p>
+          <answer name="answer072">
+
+            <label>Domain:</label>
+
+            <description>
+              Enter your answer using interval notation.
+            </description>
+
+            (-infinity,infinity)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer073">
+
+            <label>Range:</label>
+
+            <description>
+              Use interval notation.
+              Type infinity when appropriate.
+            </description>
+
+            <award credit="$extraExpHasZero">
+              ($extraExpK,infinity)
+            </award>
+
+            <award credit="$extraExpNoZero">
+              (-infinity,$extraExpK)
+            </award>
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer074">
+
+            <label><m>y</m>-intercept:</label>
+
+            <description>
+              Enter an exact ordered pair (x,y).
+            </description>
+
+            (0,$extraExpYIntercept)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer075">
+
+            <label>Horizontal asymptote:</label>
+
+            <description>
+              Enter the complete equation.
+            </description>
+
+            y=$extraExpK
+
+          </answer>
+        </p>
+</problem>
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Determine whether the equation
+      <m>f(x)=0</m> has a real solution.
+    </p>
+
+    <p>
+      <answer
+        name="extraExpZeroAnswer"
+        type="text"
+        caseInsensitiveMatch>
+
+        <label>Zero of the function:</label>
+
+        <description>
+          Enter the integer x-value only.
+          Enter DNE if no real zero exists.
+        </description>
+
+        <award credit="$extraExpHasZero">
+          <text>$extraExpZero</text>
+        </award>
+
+        <award credit="$extraExpNoZero">
+          DNE
+        </award>
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$extraExpZeroAnswer.creditAchieved=1
+        and $extraExpHasZero=1">
+
+      <p>
+        <answer name="answer076">
+
+          <label>x-intercept:</label>
+
+          <description>
+            Enter an ordered pair (x,y).
+          </description>
+
+          ($extraExpZero,0)
+
+        </answer>
+      </p>
+
+    </conditionalContent>
+
+    <conditionalContent
+      condition="$extraExpZeroAnswer.creditAchieved=1
+        and $extraExpNoZero=1">
+
+      <p>
+        Since the function has no real zero,
+        its x-intercept does not exist.
+      </p>
+
+    </conditionalContent>
+
+    <p>
+      <answer name="answer077">
+
+        <choiceInput inline>
+
+          <label>
+            The underlying exponential function
+            <m>b^x</m> represents
+          </label>
+
+          <choice>growth</choice>
+
+          <choice credit="1">decay</choice>
+
+        </choiceInput>
+
+      </answer>.
+
+    </p>
+
+    <p>
+      <answer name="answer078">
+
+        <choiceInput inline>
+
+          <label>
+            After applying all transformations,
+            the function is
+          </label>
+
+          <choice credit="$extraExpNoZero">
+            increasing
+          </choice>
+
+          <choice credit="$extraExpHasZero">
+            decreasing
+          </choice>
+
+        </choiceInput>
+
+      </answer>
+
+      over its entire domain.
+    </p>
+
+    <p>
+      Determine the end behavior of the function
+      using arrow notation.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">
+          Input behavior
+        </cell>
+
+        <cell>
+          Output behavior
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x\to-\infty</m>
+        </cell>
+
+        <cell>
+
+          <answer name="answer079">
+
+            <label><m>f(x)\to</m></label>
+
+            <description>
+              Type infinity for the infinity symbol.
+            </description>
+
+            <award credit="$extraExpHasZero">
+              infinity
+            </award>
+
+            <award credit="$extraExpNoZero">
+              -infinity
+            </award>
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          <m>x\to\infty</m>
+        </cell>
+
+        <cell>
+
+          <answer name="answer080">
+
+            <label><m>f(x)\to</m></label>
+
+            $extraExpK
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      Calculate two points on the function.
+    </p>
+
+    <p>
+      <answer name="answer081">
+
+        <label><m>f($extraExpXOne)=</m></label>
+
+        $extraExpYOne
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer082">
+
+        <label><m>f($extraExpXTwo)=</m></label>
+
+        $extraExpYTwo
+
+      </answer>
+    </p>
+
+    <p>
+      Construct the exponential graph using
+      your calculated characteristics.
+    </p>
+
+    <graph
+      size="medium"
+      xMin="-6" xMax="6"
+      yMin="-14" yMax="14"
+      grid="1 1"
+      fixAxes="true"
+      showNavigation="false">
+
+      <shortDescription>
+        An interactive exponential function
+        with three draggable points.
+        Point C controls the horizontal asymptote.
+        Points P and Q control the position
+        and shape of the exponential curve.
+      </shortDescription>
+
+      <!-- Horizontal asymptote -->
+
+      <point name="extraExpC"
+        coords="(-5,0)"
+        draggable="true"
+        styleNumber="3"
+        showCoordsWhenDragging="true">
+
+        <label>C</label>
+
+        <constrainToGrid/>
+
+      </point>
+
+      <line
+        lineStyle="dashed"
+        styleNumber="3"
+        draggable="false">
+
+        y=$extraExpC.y
+
+      </line>
+
+      <!-- First point on the curve -->
+
+      <point name="extraExpP"
+        coords="($extraExpXOne,1)"
+        draggable="true"
+        styleNumber="2"
+        showCoordsWhenDragging="true">
+
+        <label>P</label>
+
+        <constrainToGrid/>
+
+      </point>
+
+      <!-- Second point on the curve -->
+
+      <point name="extraExpQ"
+        coords="($extraExpXTwo,2)"
+        draggable="true"
+        styleNumber="2"
+        showCoordsWhenDragging="true">
+
+        <label>Q</label>
+
+        <constrainToGrid/>
+
+      </point>
+
+      <!-- Dynamic exponential curve -->
+
+      <function
+        hide="$extraExpHideCurve"
+        styleNumber="1">
+
+        $extraExpC.y
+
+        +
+
+        ($extraExpP.y-$extraExpC.y)
+
+        *
+
+        (
+          ($extraExpQ.y-$extraExpC.y)/
+          ($extraExpP.y-$extraExpC.y)
+        )^
+
+        (
+          (x-$extraExpP.x)/
+          ($extraExpQ.x-$extraExpP.x)
+        )
+
+      </function>
+
+    </graph>
+
+    <conditionalContent
+      condition="$extraExpHideCurve">
+
+      <p>
+        Points P and Q must have different
+        x-values and different y-values
+        and must lie on the same side
+        of the horizontal asymptote.
+      </p>
+
+    </conditionalContent>
+
+    <answer name="extraExpGraphAnswer">
+
+      <shortDescription>
+        Check the horizontal asymptote
+        and both plotted points.
+      </shortDescription>
+
+      <award>
+
+        <when>
+
+          $extraExpC.y=$extraExpK
+
+          and $extraExpP.x=$extraExpXOne
+
+          and $extraExpP.y=$extraExpYOne
+
+          and $extraExpQ.x=$extraExpXTwo
+
+          and $extraExpQ.y=$extraExpYTwo
+
+        </when>
+
+      </award>
+
+    </answer>
+
+  </problem>
+
+</repeatForSequence>
+
+</problems>
+  <section boxed>
+
+  <title>The Natural Exponential Function</title>
+
+  <p>
+    One of the most important exponential bases
+    in mathematics is the irrational constant
+    <m>e</m>, known as Euler's number.
+  </p>
+
+  <me>e\approx 2.718281828</me>
+
+  <p>
+    The function <m>f(x)=e^x</m> is called
+    the natural exponential function.
+    It has the same fundamental characteristics
+    as other exponential growth functions.
+  </p>
+
+  <problem noAutoTitle>
+
+    <setup>
+
+      <selectFromSequence name="naturalA"
+        from="2" to="4"/>
+
+      <selectFromSequence name="naturalS"
+        from="-1" to="1" exclude="0"/>
+
+      <math name="naturalFormula"
+        simplify="numbersPreserveOrder">
+
+        $naturalA*e^($naturalS*x)
+
+      </math>
+
+      <function name="naturalFunction">
+        $naturalFormula
+      </function>
+
+    </setup>
+
+    <p>
+      Consider the exponential function.
+    </p>
+
+    <me>f(x)=$naturalFormula</me>
+
+    <p>
+      Use your scientific calculator to evaluate
+      the function at the following inputs.
+      Round your answers to three decimal places.
+    </p>
+
+    <p>
+      <answer name="answer083"
+        allowedErrorInNumbers="0.0005"
+        allowedErrorIsAbsolute>
+
+        <label><m>f(-1)=</m></label>
+
+        $$naturalFunction(-1)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer084">
+        <label><m>f(0)=</m></label>
+        $naturalA
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer085"
+        allowedErrorInNumbers="0.0005"
+        allowedErrorIsAbsolute>
+
+        <label><m>f(1)=</m></label>
+
+        $$naturalFunction(1)
+
+      </answer>
+    </p>
+
+    <p>
+      Determine the exact common multiplier
+      between consecutive inputs.
+    </p>
+
+    <p>
+      <answer name="answer086">
+
+        <label><m>b=</m></label>
+
+        <description>
+          Enter an exact expression involving e.
+        </description>
+
+        e^($naturalS)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer087">
+        <choiceInput inline>
+
+          <label>The function represents exponential</label>
+
+          <choice credit="$naturalS=1">
+            growth
+          </choice>
+
+          <choice credit="$naturalS=-1">
+            decay
+          </choice>
+
+        </choiceInput>
+      </answer>.
+    </p>
+
+  </problem>
+
+  <aside>
+
+    <title>Connecting Natural Exponential Functions</title>
+
+    <p>
+      Using the properties of exponents,
+    </p>
+
+    <me>e^{-x}=\left(\frac{1}{e}\right)^x</me>
+
+    <p>
+      Since <m>e>1</m>, the function
+      <m>f(x)=e^x</m> represents exponential growth.
+    </p>
+
+    <p>
+      Since <m>0&lt;\frac{1}{e}&lt;1</m>,
+      the function <m>g(x)=e^{-x}</m>
+      represents exponential decay.
+    </p>
+
+    <p>
+      Natural exponential functions are commonly
+      used to model continuously changing quantities,
+      including population growth, radioactive decay,
+      and continuously compounded interest.
+    </p>
+
+  </aside>
+
+</section>
+  </document>
