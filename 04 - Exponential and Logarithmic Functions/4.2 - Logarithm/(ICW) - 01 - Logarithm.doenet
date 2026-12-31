@@ -1,0 +1,1268 @@
+<document>
+  <title>Introduction to Logarithms</title>
+<stylePalette palette="okabeIto" />
+<section boxed>
+
+  <title>Learning Target</title>
+
+  <p>
+    I can interpret logarithms as exponents,
+    convert between exponential and logarithmic
+    forms, and evaluate logarithmic expressions,
+    including common and natural logarithms.
+  </p>
+
+</section>
+<aside boxed>
+
+  <title>Directions: Entering Exponential and Logarithmic Expressions</title>
+
+  <ul>
+
+    <li>
+      To enter an exponent, type <c>^</c>.
+      For example, to enter <m>2^x</m>,
+      type <c>2^x</c>.
+    </li>
+
+    <li>
+      For an exponent containing multiple terms,
+      enter the entire expression in the exponent.
+      Example: <m>3^{x-2}</m>.
+      Use the right arrow key to exit the exponent.
+    </li>
+
+    <li>
+      To enter a logarithm with a specified base,
+      type <c>log</c> followed by an underscore
+      (<c>_</c>) and the base.
+      Use the right arrow key to exit the base
+      before entering the argument.
+      Example: <m>\log_2(x)</m>.
+    </li>
+
+    <li>
+      Give exact answers unless the problem
+      specifically requests a decimal approximation.
+    </li>
+  </ul>
+
+</aside>
+<section boxed>
+
+  <title>Discovering Logarithms</title>
+
+  <setup>
+
+    <selectFromSequence name="introLogBase"
+      from="2" to="5"/>
+
+    <selectFromSequence name="introLogExponent"
+      from="2" to="3"/>
+
+    <number name="introLogOutput">
+      $introLogBase^$introLogExponent
+    </number>
+
+  </setup>
+
+  <p>
+    Consider the following equations involving
+    exponents. Although the equations are related,
+    the unknown quantity is different in each one.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor">Unknown quantity</cell>
+
+      <cell endBorder="minor">Equation</cell>
+
+      <cell>Value of x</cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        Output
+      </cell>
+
+      <cell endBorder="minor">
+        <m>$introLogBase^{$introLogExponent}=x</m>
+      </cell>
+
+      <cell>
+        <answer name="introOutputAnswer">
+
+          <shortDescription>
+            Find the unknown output.
+          </shortDescription>
+
+          $introLogOutput
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        Positive base
+      </cell>
+
+      <cell endBorder="minor">
+        <m>x^{$introLogExponent}=$introLogOutput</m>
+      </cell>
+
+      <cell>
+        <answer name="introBaseAnswer">
+
+          <shortDescription>
+            Find the positive base.
+          </shortDescription>
+
+          $introLogBase
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">
+        Exponent
+      </cell>
+
+      <cell endBorder="minor">
+        <m>$introLogBase^x=$introLogOutput</m>
+      </cell>
+
+      <cell>
+        <answer name="introExponentAnswer">
+
+          <shortDescription>
+            Find the unknown exponent.
+          </shortDescription>
+
+          $introLogExponent
+
+        </answer>
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <conditionalContent name="introLogDiscoveryConditional"
+    condition="
+      $introOutputAnswer.creditAchieved=1
+      and $introBaseAnswer.creditAchieved=1
+      and $introExponentAnswer.creditAchieved=1">
+
+    <p>
+      When the output is unknown, we evaluate
+      the exponential expression.
+      When the base is unknown, we can use roots.
+      When the exponent is unknown,
+      we can use logarithms.
+    </p>
+
+    <p>
+      The equation
+      <m>$introLogBase^x=$introLogOutput</m>
+      can be rewritten using logarithmic notation.
+    </p>
+
+    <me>
+      x=\log_{$introLogBase}($introLogOutput)
+    </me>
+
+    <p>
+      A logarithm asks:
+      To what exponent must the base be raised
+      to obtain the given number?
+    </p>
+
+    <p>
+      <answer name="answer001">
+        <label>
+          <m>\log_{$introLogBase}($introLogOutput)=</m>
+        </label>
+        $introLogExponent
+      </answer>
+    </p>
+
+    <aside>
+
+      <title>Connecting Exponential and Logarithmic Forms</title>
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <title>Exponential Form</title>
+
+          <me>b^x=y</me>
+
+          <p>
+            Base: <m>b</m>
+          </p>
+
+          <p>
+            Exponent: <m>x</m>
+          </p>
+
+          <p>
+            Output: <m>y</m>
+          </p>
+
+        </stack>
+
+        <stack>
+
+          <title>Logarithmic Form</title>
+
+          <me>\log_b(y)=x</me>
+
+          <p>
+            Base: <m>b</m>
+          </p>
+
+          <p>
+            Argument: <m>y</m>
+          </p>
+
+          <p>
+            Logarithm value: <m>x</m>
+          </p>
+
+        </stack>
+
+      </sideBySide>
+
+      <me>b^x=y\iff\log_b(y)=x</me>
+
+      <p>
+        Both equations express the same
+        mathematical relationship.
+        The logarithm gives the exponent.
+      </p>
+
+      <p>
+        For real logarithms, the base must be
+        positive and different from 1,
+        and the argument must be positive.
+      </p>
+
+      <me>b>0,\quad b\ne1,\quad y>0</me>
+
+    </aside>
+
+  </conditionalContent>
+
+</section>
+  <section boxed>
+
+  <title>Evaluating Logarithms</title>
+
+  <setup>
+
+    <selectFromSequence name="evalLogBase"
+      from="2" to="5"/>
+
+    <selectFromSequence name="evalLogPower"
+      from="2" to="4"/>
+
+    <number name="evalLogPositiveArgument">
+      $evalLogBase^$evalLogPower
+    </number>
+
+    <math name="evalLogNegativeArgument" simplify>
+      $evalLogBase^(-$evalLogPower)
+    </math>
+
+    <math name="evalLogFractionBase" simplify>
+      1/$evalLogBase
+    </math>
+
+    <number name="evalLogSquaredBase">
+      $evalLogBase^2
+    </number>
+
+    <number name="evalLogCubedBase">
+      $evalLogBase^3
+    </number>
+
+  </setup>
+
+  <p>
+    Evaluate each logarithm without using
+    a calculator.
+  </p>
+
+  <p>
+    Think about the corresponding exponential
+    equation and identify the missing exponent.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor">Logarithmic expression</cell>
+
+      <cell endBorder="minor">Exponential relationship</cell>
+
+      <cell>Value</cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+
+        <m>
+          \log_{$evalLogBase}
+          ($evalLogPositiveArgument)
+        </m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>
+          $evalLogBase^x=$evalLogPositiveArgument
+        </m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer002">
+
+          <shortDescription>
+            Evaluate the logarithm in the first row.
+          </shortDescription>
+
+          $evalLogPower
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+
+        <m>
+          \log_{$evalLogBase}
+          ($evalLogNegativeArgument)
+        </m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>
+          $evalLogBase^x=$evalLogNegativeArgument
+        </m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer003">
+
+          <shortDescription>
+            Evaluate the logarithm in the second row.
+          </shortDescription>
+
+          -$evalLogPower
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+
+        <m>\log_{$evalLogBase}(1)</m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>$evalLogBase^x=1</m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer004">
+
+          <shortDescription>
+            Determine the logarithm of one.
+          </shortDescription>
+
+          0
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+
+        <m>\log_{$evalLogBase}($evalLogBase)</m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>$evalLogBase^x=$evalLogBase</m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer005">
+
+          <shortDescription>
+            Determine the logarithm of the base itself.
+          </shortDescription>
+
+          1
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+
+        <m>
+          \log_{$evalLogFractionBase}
+          ($evalLogPositiveArgument)
+        </m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>
+          ($evalLogFractionBase)^x
+          =$evalLogPositiveArgument
+        </m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer006">
+
+          <shortDescription>
+            Evaluate the logarithm with a fractional base.
+          </shortDescription>
+
+          -$evalLogPower
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+
+        <m>
+          \log_{$evalLogSquaredBase}
+          ($evalLogBase)
+        </m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>
+          $evalLogSquaredBase^x=$evalLogBase
+        </m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer007">
+
+          <shortDescription>
+            Evaluate the logarithm in the sixth row.
+          </shortDescription>
+
+          1/2
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">
+
+        <m>
+          \log_{$evalLogCubedBase}
+          ($evalLogSquaredBase)
+        </m>
+
+      </cell>
+
+      <cell endBorder="minor">
+
+        <m>
+          $evalLogCubedBase^x=$evalLogSquaredBase
+        </m>
+
+      </cell>
+
+      <cell>
+
+        <answer name="answer008">
+
+          <shortDescription>
+            Evaluate the logarithm in the seventh row.
+          </shortDescription>
+
+          2/3
+
+        </answer>
+
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <aside>
+
+    <title>Connecting Properties of Exponents</title>
+
+    <p>
+      Since <m>b^0=1</m>,
+    </p>
+
+    <me>\log_b(1)=0</me>
+
+    <p>
+      Since <m>b^1=b</m>,
+    </p>
+
+    <me>\log_b(b)=1</me>
+
+    <p>
+      Logarithms can have positive, negative,
+      zero, or fractional values.
+      These values represent exponents.
+    </p>
+
+  </aside>
+
+  <problem noAutoTitle>
+
+    <p>
+      Recall that an exponential expression
+      with a positive base always produces
+      a positive output.
+    </p>
+
+    <p>
+      Evaluate the following logarithms
+      or enter DNE if no real value exists.
+    </p>
+
+    <p>
+      <answer name="answer009" type="text" caseInsensitiveMatch>
+
+        <label><m>\log_{$evalLogBase}(0)=</m></label>
+
+        <award>DNE</award>
+
+        <award>undefined</award>
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer010" type="text" caseInsensitiveMatch>
+
+        <label>
+          <m>\log_{$evalLogBase}(-$evalLogBase)=</m>
+        </label>
+
+        <award>DNE</award>
+
+        <award>undefined</award>
+
+      </answer>
+    </p>
+
+    <p>
+      Think and discuss:
+      Why can a logarithm have a negative value,
+      even though its argument cannot be negative?
+    </p>
+
+  </problem>
+
+</section>
+  <section boxed>
+
+  <title>Common and Natural Logarithms</title>
+
+  <setup>
+
+    <selectFromSequence name="commonPower"
+      from="2" to="4"/>
+
+    <selectFromSequence name="naturalPower"
+      from="2" to="5"/>
+
+    <selectFromSequence name="calculatorArgument"
+      from="12" to="98"/>
+
+    <number name="commonPositive"
+      displayDigits="8">
+
+      10^$commonPower
+
+    </number>
+
+    <math name="commonNegative" simplify>
+      10^(-$commonPower)
+    </math>
+
+  </setup>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <title>Common Logarithms</title>
+
+      <me>\log(x)=\log_{10}(x)</me>
+
+      <p>
+        A common logarithm asks what exponent
+        must be applied to 10 to obtain x.
+      </p>
+
+      <me>10^y=x\iff\log(x)=y</me>
+
+      <p>
+        The base 10 is usually omitted
+        when writing a common logarithm.
+      </p>
+
+    </stack>
+
+    <stack>
+
+      <title>Natural Logarithms</title>
+
+      <me>\ln(x)=\log_e(x)</me>
+
+      <p>
+        A natural logarithm asks what exponent
+        must be applied to e to obtain x.
+      </p>
+
+      <me>e^y=x\iff\ln(x)=y</me>
+
+      <p>
+        Recall that <m>e\approx2.71828</m>.
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <p>
+    Evaluate each logarithm exactly
+    without using a calculator.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <p>
+        <answer name="answer011">
+
+          <label>
+            <m>\log($commonPositive)=</m>
+          </label>
+
+          $commonPower
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer012">
+
+          <label>
+            <m>\log($commonNegative)=</m>
+          </label>
+
+          -$commonPower
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer013">
+
+          <label><m>\log(1)=</m></label>
+
+          0
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer014">
+
+          <label><m>\log(10)=</m></label>
+
+          1
+
+        </answer>
+      </p>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        <answer name="answer015">
+
+          <label>
+            <m>\ln(e^{$naturalPower})=</m>
+          </label>
+
+          $naturalPower
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer016">
+
+          <label>
+            <m>\ln(e^{-$naturalPower})=</m>
+          </label>
+
+          -$naturalPower
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer017">
+
+          <label><m>\ln(1)=</m></label>
+
+          0
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer018">
+
+          <label><m>\ln(e)=</m></label>
+
+          1
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <problem noAutoTitle>
+
+    <p>
+      Unlike the previous examples, some logarithms
+      cannot be evaluated as simple exact numerical
+      values using familiar powers.
+    </p>
+
+    <p>
+      Use your scientific calculator to evaluate
+      the following expressions.
+      Round your answers to three decimal places.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <answer name="answer019" allowedErrorInNumbers="0.0005"
+          allowedErrorIsAbsolute>
+
+          <label>
+            <m>\log($calculatorArgument)=</m>
+          </label>
+
+          log10($calculatorArgument)
+
+        </answer>
+
+      </stack>
+
+      <stack>
+
+        <answer name="answer020" allowedErrorInNumbers="0.0005"
+          allowedErrorIsAbsolute>
+
+          <label>
+            <m>\ln($calculatorArgument)=</m>
+          </label>
+
+          ln($calculatorArgument)
+
+        </answer>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      Both logarithms have the same argument,
+      but their values are different.
+    </p>
+
+    <p>
+      <answer name="answer021" shuffleOrder>
+
+        <label>
+          Why do these logarithms have different values?
+        </label>
+
+        <choice credit="1">
+          They represent exponents of different bases.
+        </choice>
+
+        <choice>
+          Natural logarithms always have
+          integer values.
+        </choice>
+
+        <choice>
+          Common logarithms require positive
+          arguments, but natural logarithms do not.
+        </choice>
+
+        <choice>
+          The calculator changes the argument
+          of the logarithm.
+        </choice>
+
+      </answer>
+    </p>
+
+  </problem>
+
+</section>
+  
+  <problems boxed>
+
+  <title>Putting It All Together</title> 
+    <problem>
+      <p>
+      Rewrite each logarithmic equation as an exponential equation. 
+    </p>
+      <p>
+      <answer name="answer022">
+        <label><m>\log_7(a)=3</m> is equivalent to </label>
+        7^3 = a
+      </answer></p>
+     
+   
+     <p> <answer name="answer023">
+        <label><m>\log_b(5)=2</m> is equivalent to </label>
+        b^2=5
+      </answer></p>
+    
+   
+     <p> <answer name="answer024">
+        <label><m>\ln (4) = x</m> is equivalent to </label>
+        e^x = 4
+      </answer></p>
+      
+    </problem>
+    <problem>
+       <p>
+    To evaluate a logarithm like <m>\log_2(16)</m>, it is helpful to write the exponential equation 
+    <me>2^{\underline{\quad}} = 16</me>
+    and attempt to fill in the blank. In this case, <m>16=2^4</m> so <m>\log_2(16)=4</m>. 
+  </p>
+      <p>Evaluate each of the following logarithms without using a calculator. </p>
+      <p><answer name="ex1" symbolicEquality>
+        <label><m>\log_{10}(100) = </m></label>
+        2
+      </answer></p>
+     <p> <answer name="ex2" symbolicEquality>
+        <label><m>\log_5(\frac{1}{25}) = </m></label>
+        -2
+      </answer></p>
+      <p><answer name="ex3" symbolicEquality>
+        <label><m>\log_7(7^8) = </m></label>
+        8
+      </answer></p>
+     <p> <answer name="ex4" symbolicEquality>
+        <label><m>\ln(e^5) = </m></label>
+        5
+      </answer></p>
+     
+    </problem>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalLogBase"
+        from="2" to="5"/>
+
+      <selectFromSequence name="finalLogPower"
+        from="2" to="4"/>
+
+      <math name="finalLogArgument" simplify>
+        $finalLogBase^(-$finalLogPower)
+      </math>
+
+    </setup>
+
+    <p>
+      Determine the value of <m>x</m> without
+      using a calculator.
+    </p>
+
+    <me>
+      \log_{$finalLogBase}
+      ($finalLogArgument)=x
+    </me>
+
+    <p>
+      <answer name="answer025">
+        <label><m>x=</m></label>
+        -$finalLogPower
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalFractionBase"
+        from="2" to="4"/>
+
+      <selectFromSequence name="finalFractionPower"
+        from="1" to="3"/>
+
+      <number name="finalFractionArgument">
+        $finalFractionBase^$finalFractionPower
+      </number>
+
+    </setup>
+
+    <p>
+      Evaluate the logarithm without using
+      a calculator.
+    </p>
+
+    <p>
+      <answer name="answer026">
+
+        <label>
+
+          <m>
+            \log_{\frac{1}{$finalFractionBase}}
+            ($finalFractionArgument)=
+          </m>
+
+        </label>
+
+        -$finalFractionPower
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalRadicalBase"
+        from="2" to="5"/>
+
+      <selectFromSequence name="finalRadicalIndex"
+        from="2" to="4"/>
+
+    </setup>
+
+    <p>
+      Evaluate the following logarithm.
+      Enter an exact value.
+    </p>
+
+    <p>
+      <answer name="answer027">
+
+        <label>
+
+          <m>
+            \log_{$finalRadicalBase}
+            \left(
+              \sqrt[$finalRadicalIndex]
+              {$finalRadicalBase}
+            \right)=
+          </m>
+
+        </label>
+
+        1/$finalRadicalIndex
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalUnknownBase"
+        from="2" to="5"/>
+
+      <selectFromSequence name="finalUnknownPower"
+        from="2" to="3"/>
+
+      <number name="finalUnknownArgument">
+        $finalUnknownBase^$finalUnknownPower
+      </number>
+
+    </setup>
+
+    <p>
+      Determine the unknown base:  <m>
+      \log_b($finalUnknownArgument)
+      =$finalUnknownPower
+    </m>.
+    </p>
+
+   
+
+    <p>
+      <answer name="answer028">
+        <label><m>b=</m></label>
+        $finalUnknownBase
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalCommonPower"
+        from="-4" to="-1"/>
+
+    </setup>
+
+    <p>
+      Determine the missing argument:  <m>\log(x)=$finalCommonPower</m>.
+    </p>
+
+   
+
+    <p>
+      <answer name="answer029">
+
+        <label><m>x=</m></label>
+
+        <description>
+          Enter an exact value.
+        </description>
+
+        10^$finalCommonPower
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="finalNaturalPower"
+        from="-3" to="3" exclude="0"/>
+
+    </setup>
+
+    <p>
+      Determine the missing argument:  <m>\ln(x)=$finalNaturalPower</m>.
+    </p>
+
+   
+
+    <p>
+      <answer name="answer030">
+
+        <label><m>x=</m></label>
+
+        <description>
+          Enter an exact expression involving e.
+          Do not approximate using a decimal.
+        </description>
+
+        e^($finalNaturalPower)
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <p>
+      Three students make the following statements:
+    </p>
+
+    <ul>
+
+      <li>
+        Student A:
+        A logarithm is another way of writing division.
+      </li>
+
+      <li>
+        Student B:
+        A logarithm represents the exponent
+        required to produce a given number.
+      </li>
+
+      <li>
+        Student C:
+        A logarithm cannot have a negative value.
+      </li>
+
+    </ul>
+
+    <answer name="answer031" shuffleOrder>
+
+      <label>
+        Which student correctly describes logarithms?
+      </label>
+
+      <choice>Student A</choice>
+
+      <choice credit="1">Student B</choice>
+
+      <choice>Student C</choice>
+
+      <choice>All three students</choice>
+
+    </answer>
+
+  </problem>
+</problems>
+   <p>
+    From the properties we know about exponents, we get corresponding properties of logarithms. First, knowing that <m>b^0=1</m> and <m>b^1 = b</m> gives us 
+  </p>
+  <me>
+    \log_b(1) = 0 \qquad \qquad \log_b(b)=1
+  </me>
+
+  <p>
+    Next, the correspondence between logarithms and exponents gives us
+  </p>
+  <me>
+    \log_b(b^x) = x \qquad \qquad b^{\log_b(x)} = x
+  </me>
+
+  <exercises boxed>
+    <title>Using logarithm rules I</title>
+    <introduction>Evaluate each of the following expressions without using a calculator. </introduction>
+    <exercise>
+      <answer name="answer032" symbolicEquality>
+        <label><m>\log_3(3) = </m></label>
+        1
+      </answer>
+    </exercise>
+    <exercise>
+      <answer name="answer033" symbolicEquality>
+        <label><m>10^{\log_{10}(7)} = </m></label>
+        7
+      </answer>
+    </exercise>
+    <exercise>
+      <answer name="answer034" symbolicEquality>
+        <label><m>\ln(1)= </m></label>
+        0
+      </answer>
+    </exercise>
+    <exercise>
+      <answer name="answer035" symbolicEquality>
+        <label><m>\log_4(4^{-12}) </m></label>
+        -12
+      </answer>
+    </exercise>
+    <exercise>
+      <answer name="answer036" symbolicEquality>
+        <label><m>\log_2(1) = </m></label>
+        0
+      </answer>
+    </exercise>
+  </exercises>
+</document>
