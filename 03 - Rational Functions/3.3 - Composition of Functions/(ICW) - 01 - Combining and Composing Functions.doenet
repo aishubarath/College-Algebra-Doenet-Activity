@@ -1,0 +1,968 @@
+<title>Combining and Composing Functions</title>
+<stylePalette palette="okabeIto" />
+<setup>
+
+  <selectFromSequence name="a" from="2" to="4"/>
+  <selectFromSequence name="b" from="5" to="7"/>
+
+  <math name="twoA" simplify="full">2*$a</math>
+  <math name="negativeB" simplify="full">-$b</math>
+  <math name="bMinusFour" simplify="full">$b-4</math>
+  <math name="decompValue" simplify="full">
+    9+3*$a+$b
+  </math>
+<math name="bSquared" simplify="full">$b^2</math>
+
+<math name="negativeA" simplify="full">-$a</math>
+</setup>
+<section boxed>
+  <title>Learning Target</title>
+  <p>
+  I can combine and compose functions
+  in multiple representations and determine their domains.
+</p>
+</section>
+
+<aside>
+  <title>Instructions for Circuit Training</title>
+
+  <ul>
+    <li>Begin with the problem numbered 1.</li>
+
+    <li>
+      Solve the problem and record your mathematical work
+      on paper.
+    </li>
+
+    <li>
+      Locate your answer and enter the next number in the box associated with that answer.
+    </li>
+
+    <li>
+      Solve the corresponding problem and continue until you return to the starting problem.
+    </li>
+
+    <li>
+      There are 30 stations, but only 26 are part of the correct circuit.
+    </li>
+
+    <li>
+      Mark the four remaining distractor stations with an X.
+    </li>
+
+    <li>
+      If you cannot locate your answer, reconsider your mathematical reasoning and calculations.
+    </li>
+
+    <li>
+      When a question requests both an expression and its domain, match both parts of the answer.
+    </li>
+
+    <li>
+      Give exact answers and express domains.
+    </li>
+
+  </ul>
+</aside>
+
+<pretzel name="compositefunctions" mode="circuit" maxNumColumns="2">
+
+  <!-- Station 1 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\sqrt{x-$a}</me>
+
+      <me>g(x)=\sqrt{x-$b}</me>
+
+      <p>
+        Find <m>(f+g)(x)</m> and determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p>
+        <m>\sqrt{x-$a}+\sqrt{x-$b}</m>
+      </p>
+
+      <p>
+        Domain: <m>[$b,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 2 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=x^2+1</me>
+      <me>g(x)=2x-3</me>
+      <me>h(x)=x+4</me>
+
+      <p>Evaluate  <m>(f+g)(h(-2))</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>6</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 3 -->
+
+  <problem>
+    <statement>
+
+      <p>Use the following function values.</p>
+
+      <tabular
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor"
+        hAlign="center">
+
+        <row>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>x</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="medium">
+            <m>f(x)</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>x</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>g(x)</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">1</cell>
+          <cell bottomBorder="minor" endBorder="medium">-3</cell>
+          <cell bottomBorder="minor" endBorder="minor">1</cell>
+          <cell bottomBorder="minor" endBorder="minor">1</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">2</cell>
+          <cell bottomBorder="minor" endBorder="medium">8</cell>
+          <cell bottomBorder="minor" endBorder="minor">4</cell>
+          <cell bottomBorder="minor" endBorder="minor">2</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">3</cell>
+          <cell bottomBorder="minor" endBorder="medium">11</cell>
+          <cell bottomBorder="minor" endBorder="minor">9</cell>
+          <cell bottomBorder="minor" endBorder="minor">3</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">4</cell>
+          <cell bottomBorder="minor" endBorder="medium">14</cell>
+          <cell bottomBorder="minor" endBorder="minor">16</cell>
+          <cell bottomBorder="minor" endBorder="minor">4</cell>
+        </row>
+
+      </tabular>
+
+      <p>Evaluate <m>(f\circ g)(9)</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>11</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 4 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\frac{1}{x-$b}</me>
+
+      <me>g(x)=x^2+$bMinusFour</me>
+
+      <p>
+        Find and simplify <m>(f\circ g)(x)</m>.
+        Determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>\frac{1}{x^2-4}</m></p>
+
+      <p>
+        Domain:
+        <m>(-\infty,-2)\cup(-2,2)\cup(2,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 5: Distractor -->
+
+  <problem isDistractor="true">
+    <statement>
+
+      <me>f(x)=2x+1</me>
+      <me>g(x)=x^2</me>
+
+      <p>Evaluate <m>(f\circ g)(4)</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>258</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 6 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\frac{1}{x+1}</me>
+
+      <p>
+        Find and simplify <m>(f\circ f)(x)</m>.
+        Determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>\frac{x+1}{x+2}</m></p>
+
+      <p>
+        Domain:
+        <m>(-\infty,-2)\cup(-2,-1)\cup(-1,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 7 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=x+3</me>
+      <me>g(x)=x^2</me>
+
+      <p>Evaluate <m>(fg)(2)-(f\circ g)(2)</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>13</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 8 -->
+
+  <problem>
+    <statement>
+      <graph
+        size="small"
+        xMin="-4" xMax="5"
+        yMin="-2" yMax="10"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Function f is an upward-opening parabola
+          with vertex (0,-1).
+          Function g is a decreasing line passing
+          through (-1,3) and (0,2).
+          Function h is a V-shaped graph with
+          vertex (0,1).
+        </shortDescription>
+
+        <function styleNumber="1">
+          x^2-1
+        </function>
+
+        <function styleNumber="2">
+          2-x
+        </function>
+
+        <function styleNumber="3">
+          abs(x)+1
+        </function>
+
+        <latex anchor="(2.8,8.5)" fixed="true">
+          f
+        </latex>
+
+        <latex anchor="(-2.7,5.5)" fixed="true">
+          g
+        </latex>
+
+        <latex anchor="(4,5.6)" fixed="true">
+          h
+        </latex>
+
+      </graph>
+
+      <p>Evaluate.</p>
+
+      <me>(h\circ g)(-1)+(f\circ g)(-1)</me>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>12</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 9 -->
+
+ <problem>
+  <statement>
+
+    <me>f(x)=\frac{2}{x-3}</me>
+
+    <me>g(x)=x^2+1</me>
+
+    <p>
+      Find and simplify <m>(g\circ f)(x)</m>.
+    </p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p>
+      <m>\frac{x^2-6x+13}{(x-3)^2}</m>
+    </p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 10 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\sqrt{x-$a}</me>
+
+      <me>g(x)=x-$b</me>
+
+      <p>
+        Find the following function and determine
+        its domain.
+      </p>
+
+      <me>\left(\frac{f}{g}\right)(x)</me>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p>
+        <m>\frac{\sqrt{x-$a}}{x-$b}</m>
+      </p>
+
+      <p>
+        Domain:
+        <m>[$a,$b)\cup($b,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 11: Decomposition -->
+
+ <problem>
+  <statement>
+
+    <me>H(x)=(2x-3)^4</me>
+
+    <me>H(x)=(f\circ g)(x)</me>
+
+    <p>Determine both <m>f(x)</m>and <m>g(x)</m>.</p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p><m>f(x)=x^4</m></p>
+
+    <p><m>g(x)=2x-3</m></p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 12: Distractor -->
+
+  <problem isDistractor="true">
+    <statement>
+
+      <me>f(x)=3x-1</me>
+      <me>g(x)=x+2</me>
+
+      <p>Evaluate <m>(g\circ f)(-7)</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>x+$b</m></p>
+
+      <p>
+        Domain: <m>(-\infty,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 13 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=x^2</me>
+      <me>g(x)=2x+1</me>
+      <me>h(x)=x-3</me>
+   <p>Find <m>f((g+h)(x))</m></p>
+    </statement>
+
+    <givenAnswer>
+      <p><m>(3x-2)^2</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 14 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\frac{1}{x-2}</me>
+      <me>g(x)=3x+1</me>
+
+      <p>
+        Find <m>(g\circ f)(x)</m> and evaluate
+        the result at <m>x=-2</m>.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>\frac{1}{4}</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 15 -->
+
+  <problem>
+  <statement>
+
+    <me>H(x)=\frac{1}{x^2+$a x+$b}</me>
+
+    <p>
+      Express H as a composition of two functions
+      such that
+    </p>
+
+    <me>H(x)=(f\circ g)(x)</me>
+
+    <p>Determine both <m>f(x)</m> and <m>g(x)</m>.</p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p><m>f(x)=\frac{1}{x}</m></p>
+
+    <p><m>g(x)=x^2+$a x+$b</m></p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 16 -->
+
+  <problem>
+    <statement>
+
+      <p>Use the following table.</p>
+
+      <tabular
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor"
+        hAlign="center">
+
+        <row>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>x</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>f(x)</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>g(x)</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">-2</cell>
+          <cell bottomBorder="minor" endBorder="minor">3</cell>
+          <cell bottomBorder="minor" endBorder="minor">1</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">-1</cell>
+          <cell bottomBorder="minor" endBorder="minor">0</cell>
+          <cell bottomBorder="minor" endBorder="minor">-2</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">0</cell>
+          <cell bottomBorder="minor" endBorder="minor">11</cell>
+          <cell bottomBorder="minor" endBorder="minor">2</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">1</cell>
+          <cell bottomBorder="minor" endBorder="minor">-1</cell>
+          <cell bottomBorder="minor" endBorder="minor">3</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">2</cell>
+          <cell bottomBorder="minor" endBorder="minor">4</cell>
+          <cell bottomBorder="minor" endBorder="minor">-1</cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">3</cell>
+          <cell bottomBorder="minor" endBorder="minor">8</cell>
+          <cell bottomBorder="minor" endBorder="minor">0</cell>
+        </row>
+
+      </tabular>
+
+      <p>Evaluate  <m>(f-g)(g(-2))</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>-4</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 17 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\frac{x^2-$b x}{x-$b}</me>
+
+      <me>g(x)=x+2</me>
+
+      <p>
+        Find and expand <m>(fg)(x)</m>.
+        Determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>x^2+2x</m></p>
+
+      <p>
+        Domain:
+        <m>(-\infty,$b)\cup($b,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 18 -->
+
+  <problem>
+    <statement>
+
+      <graph
+        size="small"
+        xMin="-4" xMax="6"
+        yMin="-5" yMax="8"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          Function f is a V-shaped graph with
+          vertex (-1,0), passing through (0,1)
+          and (2,3).
+          Function g is an increasing line
+          passing through (0,-2), (2,0),
+          and (3,1).
+        </shortDescription>
+
+        <function styleNumber="1">
+          abs(x+1)
+        </function>
+
+        <function styleNumber="2">
+          x-2
+        </function>
+
+        <latex anchor="(4.5,6.2)" fixed="true">
+          f
+        </latex>
+
+        <latex anchor="(4.5,2)" fixed="true">
+          g
+        </latex>
+
+      </graph>
+
+      <p>Evaluate   <m>g(f(2))+f(g(2))</m>.</p>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>2</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 19: Distractor -->
+
+ <problem isDistractor="true">
+  <statement>
+
+    <me>H(x)=(3x+5)^3</me>
+
+    <p>Express <m>H(x)=(f\circ g)(x)</m></p>
+
+    <p>Determine both <m>f(x)</m> and <m>g(x)</m>.</p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p><m>f(x)=x^2</m></p>
+
+    <p><m>g(x)=2x-3</m></p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 20 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\sqrt{x}</me>
+
+      <me>g(x)=$a-x^2</me>
+
+      <p>
+        Find <m>(f\circ g)(x)</m> and determine
+        its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>\sqrt{$a-x^2}</m></p>
+
+      <p>
+        Domain:
+        <m>[-\sqrt{$a},\sqrt{$a}]</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 21 -->
+
+ <problem>
+  <statement>
+
+    <p>
+      A college student works part-time at a sneaker store and earns a 3% commission on annual sales exceeding 4,000 dollars. Let <m>x</m> represent total annual sales, with <m>f(x)=x-4000</m> and <m>g(x)=0.03x</m>, and calculate the commission on annual sales of 8,600 dollars.
+    </p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p><m>138</m></p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 22 -->
+
+ <problem>
+  <statement>
+
+    <me>f(x)=\frac{1}{\sqrt{x}}</me>
+
+    <me>g(x)=x^2-$bSquared</me>
+
+    <p>
+      Determine the domain of
+      <m>(f\circ g)(x)</m>.
+    </p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p>
+      <m>
+        (-\infty,$negativeB)\cup($b,\infty)
+      </m>
+    </p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 23 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\frac{x+2}{x-$a}</me>
+
+      <me>g(x)=\frac{3}{x-$a}</me>
+
+      <p>
+        Find <m>(f-g)(x)</m> and determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>\frac{x-1}{x-$a}</m></p>
+
+      <p>
+        Domain:
+        <m>(-\infty,$a)\cup($a,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 24 -->
+
+  <problem>
+  <statement>
+
+    <me>H(x)=\sqrt{4x^2-12x+9}</me>
+
+    <me>H(x)=(f\circ g)(x)</me>
+
+    <p>Determine both <m>f(x)</m> and <m>g(x)</m>.</p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p><m>f(x)=\sqrt{x}</m></p>
+
+    <p><m>g(x)=4x^2-12x+9</m></p>
+
+  </givenAnswer>
+</problem>
+
+
+  <!-- Station 25: Distractor -->
+
+  <problem isDistractor="true">
+    <statement>
+
+      <me>f(x)=x+3</me>
+
+      <me>g(x)=2x</me>
+
+      <p>
+        Find and simplify <m>(f\circ g)(x)</m>.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>\frac{x+1}{x+2}</m></p>
+
+      <p>
+        Domain:
+        <m>(-\infty,-2)\cup(-2,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 26 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=x^2+1</me>
+
+      <me>g(x)=2x-3</me>
+
+      <p>
+        Find all values of <m>x</m> satisfying the
+        following equation.
+      </p>
+      <me>(f\circ g)(x)=50</me>
+
+    </statement>
+
+    <givenAnswer>
+      <p><m>5</m></p>
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 27 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\sqrt{x-$a}</me>
+
+      <me>g(x)=\sqrt{$b-x}</me>
+
+      <p>
+        Express <m>(fg)(x)</m> and determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p>
+        <m>\sqrt{(x-$a)($b-x)}</m>
+      </p>
+
+      <p>
+        Domain: <m>[$a,$b]</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+
+
+  <!-- Station 28 -->
+
+  <problem>
+    <statement>
+
+      <me>f(x)=\sqrt{x+$b}</me>
+
+      <me>g(x)=x^2</me>
+
+      <p>
+        Find and simplify <m>(g\circ f)(x)</m>.
+        Determine its domain.
+      </p>
+
+    </statement>
+
+    <givenAnswer>
+
+      <p><m>x+$b</m></p>
+
+      <p>
+        Domain: <m>[$negativeB,\infty)</m>
+      </p>
+
+    </givenAnswer>
+  </problem>
+  <!-- Station 29 -->
+
+<problem>
+  <statement>
+
+    <me>f(x)=\sqrt{x+$a}</me>
+
+    <me>g(x)=\sqrt{$b-x}</me>
+
+    <p>
+      Determine the domain of
+      <m>(f+g)(x)</m>.
+    </p>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p><m>[$negativeA,$b]</m></p>
+
+  </givenAnswer>
+</problem>
+  <!-- Station 30 -->
+
+<problem>
+  <statement>
+
+    <me>f(x)=\sqrt{$b-x}</me>
+
+    <me>g(x)=x-$a</me>
+
+    <p>
+      Determine the domain of the following function.
+    </p>
+
+    <me>\left(\frac{f}{g}\right)(x)</me>
+
+  </statement>
+
+  <givenAnswer>
+
+    <p>
+      <m>
+        (-\infty,$a)\cup($a,$b]
+      </m>
+    </p>
+
+  </givenAnswer>
+</problem>
+
+</pretzel>
