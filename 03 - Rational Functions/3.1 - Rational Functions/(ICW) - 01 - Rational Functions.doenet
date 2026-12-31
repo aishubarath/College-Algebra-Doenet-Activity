@@ -1952,9 +1952,8 @@
 
         <shortDescription>
           A rational function with a removable
-          discontinuity at ($holeH,$holeY)
-          and a vertical asymptote at x equals
-          $holeV. An open circle identifies
+          discontinuity at (x,y)
+          and a vertical asymptote. An open circle identifies
           the missing point.
         </shortDescription>
 
