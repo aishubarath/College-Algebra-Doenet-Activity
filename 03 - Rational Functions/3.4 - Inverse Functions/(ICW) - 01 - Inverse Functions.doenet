@@ -1,0 +1,2528 @@
+<document>
+  <stylePalette palette="okabeIto" />
+<title>Exploring Inverse Functions</title>
+
+<setup>
+
+  <!-- Randomized function evaluation -->
+
+  <selectFromSequence name="tableA" from="2" to="3"/>
+  <selectFromSequence name="tableB" from="1" to="3"/>
+
+  <math name="tableOutputOne" simplify="full">
+    -$tableA+$tableB
+  </math>
+
+  <math name="tableOutputTwo" simplify="full">
+    $tableB
+  </math>
+
+  <math name="tableOutputThree" simplify="full">
+    $tableA+$tableB
+  </math>
+
+  <math name="tableOutputFour" simplify="full">
+    2*$tableA+$tableB
+  </math>
+
+
+  <!-- Randomized linear inverse -->
+
+  <selectFromSequence name="linearA" from="2" to="5"/>
+  <selectFromSequence name="linearB" from="2" to="7"/>
+  <selectFromSequence name="linearInput" from="-4" to="4"/>
+
+  <math name="linearOutput" simplify="full">
+    $linearA*$linearInput+$linearB
+  </math>
+
+  <math name="linearInverseFormula">
+    (x-$linearB)/$linearA
+  </math>
+
+
+  <!-- Randomized quadratic inverse -->
+
+  <selectFromSequence name="quadH" from="1" to="4"/>
+  <selectFromSequence name="quadK" from="2" to="5"/>
+
+  <math name="quadTarget" simplify="full">
+    $quadK+9
+  </math>
+
+  <math name="quadInverseValue" simplify="full">
+    $quadH+3
+  </math>
+
+
+  <!-- Randomized rational inverse -->
+
+  <selectFromSequence name="rationalA" from="2" to="5"/>
+  <selectFromSequence name="rationalB" from="1" to="3"/>
+  <selectFromSequence name="rationalC" from="2" to="4"/>
+
+  <math name="rationalInverseFormula">
+    $rationalB+$rationalA/(x-$rationalC)
+  </math>
+
+</setup>
+<section boxed><title>Learning Target</title>
+<p>
+  I can determine, represent,
+  and verify inverse functions using algebraic,
+  numerical, and graphical relationships.
+</p>
+</section>
+ <introduction>
+  <p>
+    A function connects an input to an output.
+    An inverse reverses this relationship by
+    exchanging the roles of the input and output.
+  </p>
+
+  <p>
+    For example, if a function converts Celsius
+    temperatures to Fahrenheit, its inverse converts
+    Fahrenheit temperatures back to Celsius.
+  </p>
+
+  <p>
+    However, reversing a function does not always
+    produce another function. In this activity,
+    we will investigate when an inverse exists
+    and how it can be represented numerically,
+    graphically, and algebraically.
+  </p>
+</introduction> 
+
+<section>
+  <title>Reversing Inputs and Outputs</title>
+
+  <p>
+    Consider the function represented by the
+    following table. Complete the second table
+    by reversing the input-output relationships
+    of the original function.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <p>Original Function <m>f</m></p>
+
+      <tabular
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor"
+        hAlign="center">
+
+        <row>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>x</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>f(x)</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            -1
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputOne
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            0
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputTwo
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            1
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputThree
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            2
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputFour
+          </cell>
+        </row>
+
+      </tabular>
+
+    </stack>
+
+
+    <stack>
+
+      <p>Inverse Function</p>
+
+      <tabular
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor"
+        hAlign="center">
+
+        <row>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>x</m>
+          </cell>
+          <cell bottomBorder="medium" endBorder="minor">
+            <m>f^{-1}(x)</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputOne
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            <answer>
+              <shortDescription>
+                Inverse output in row one
+              </shortDescription>
+              -1
+            </answer>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputTwo
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            <answer>
+              <shortDescription>
+                Inverse output in row two
+              </shortDescription>
+              0
+            </answer>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputThree
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            <answer>
+              <shortDescription>
+                Inverse output in row three
+              </shortDescription>
+              1
+            </answer>
+          </cell>
+        </row>
+
+        <row>
+          <cell bottomBorder="minor" endBorder="minor">
+            $tableOutputFour
+          </cell>
+          <cell bottomBorder="minor" endBorder="minor">
+            <answer>
+              <shortDescription>
+                Inverse output in row four
+              </shortDescription>
+              2
+            </answer>
+          </cell>
+        </row>
+
+      </tabular>
+
+    </stack>
+
+  </sideBySide>
+
+  <p>Use the tables to evaluate the following.</p>
+
+  <p>
+    <answer>
+      <label>
+        <m>f(2)=</m>
+      </label>
+      $tableOutputFour
+    </answer>
+  </p>
+
+  <p>
+    <answer>
+      <label>
+        <m>f^{-1}($tableOutputFour)=</m>
+      </label>
+      2
+    </answer>
+  </p>
+
+  <p>
+    <answer>
+      <label>
+        <m>f^{-1}(f(2))=</m>
+      </label>
+      2
+    </answer>
+  </p>
+
+  <p>
+    <answer>
+      <label>
+        <m>f(f^{-1}($tableOutputFour))=</m>
+      </label>
+      $tableOutputFour
+    </answer>
+  </p>
+
+  
+  <problem boxed>
+
+    <title>Connecting Domain and Range</title>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+          <label>
+            The domain of an inverse function
+            corresponds to the
+          </label>
+
+          <choice>domain</choice>
+          <choice credit="1">range</choice>
+
+        </choiceInput>
+      </answer>
+
+      of the original function.
+
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+          <label>
+            The range of an inverse function
+            corresponds to the
+          </label>
+
+          <choice credit="1">domain</choice>
+          <choice>range</choice>
+
+        </choiceInput>
+      </answer>
+
+      of the original function.
+
+    </p>
+
+  </problem>
+
+  <aside>
+
+    <title>Understanding Inverse Notation</title>
+
+    <p>
+      The notation <m>f^{-1}(x)</m> represents
+      the inverse function of<m>f</m>.
+    </p>
+
+    <p>
+      It does not represent the reciprocal
+      of<m>f</m>.
+    </p>
+
+    <me>f^{-1}(x)\ne\frac{1}{f(x)}</me>
+
+    <p>in general.</p>
+
+  </aside>
+
+</section>
+
+
+<section>
+  <title>When Does an Inverse Function Exist?</title>
+
+  <p>
+    Consider the functions
+    <m>f(x)=2x+1</m> and <m>g(x)=x^2</m>.
+    Move the horizontal line in each graph and
+    observe the number of intersection points.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <p><m>f(x)=2x+1</m></p>
+
+      <graph
+        size="small"
+        xMin="-6" xMax="6"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An increasing linear function and a
+          movable horizontal line. Drag point H
+          vertically to change the line's height.
+        </shortDescription>
+
+        <function styleNumber="1">
+          2x+1
+        </function>
+
+        <line name="inverseTrackOne" hide>
+          x=0
+        </line>
+
+        <point
+          name="inverseHeightOne"
+          coords="(0,3)"
+          styleNumber="2">
+
+          <label>H</label>
+
+          <constrainTo>
+            $inverseTrackOne
+          </constrainTo>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <line
+          through="(-5,$inverseHeightOne.y)
+                   (5,$inverseHeightOne.y)"
+          draggable="false"
+          styleNumber="2"/>
+
+      </graph>
+
+      <p>
+        Move H to different heights.
+      </p>
+
+      <p>
+        <answer>
+          <label>
+            Greatest possible number of
+            intersections:
+          </label>
+          1
+        </answer>
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+            <label>The function is</label>
+
+            <choice credit="1">one-to-one</choice>
+            <choice>not one-to-one</choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+    </stack>
+
+
+    <stack>
+
+      <p><m>g(x)=x^2</m></p>
+
+      <graph
+        size="small"
+        xMin="-6" xMax="6"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An upward-opening parabola and a
+          movable horizontal line. Drag point H
+          to change the height of the line.
+        </shortDescription>
+
+        <function styleNumber="1">
+          x^2
+        </function>
+
+        <line name="inverseTrackTwo" hide>
+          x=0
+        </line>
+
+        <point
+          name="inverseHeightTwo"
+          coords="(0,4)"
+          styleNumber="2">
+
+          <label>H</label>
+
+          <constrainTo>
+            $inverseTrackTwo
+          </constrainTo>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <line
+          through="(-5,$inverseHeightTwo.y)
+                   (5,$inverseHeightTwo.y)"
+          draggable="false"
+          styleNumber="2"/>
+
+      </graph>
+
+      <p>
+        Move H to different heights.
+      </p>
+
+      <p>
+        <answer>
+          <label>
+            Greatest possible number of
+            intersections:
+          </label>
+          2
+        </answer>
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+            <label>The function is</label>
+
+            <choice>one-to-one</choice>
+            <choice credit="1">not one-to-one</choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <problem boxed>
+
+    <title>Investigating the Reversed Relationship</title>
+
+    <p>Given <m>g(x)=x^2</m>, solve the equation  <m>g(x)=4</m></p>
+    <p>
+      <answer
+        name="inverseRepeatedOutput"
+        unorderedCompare>
+
+        <label>Solution(s):</label>
+
+        <description>
+          Enter all x-values that satisfy the
+          equation. Separate multiple values
+          with commas.
+        </description>
+
+        -2,2
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$inverseRepeatedOutput.creditAchieved = 1">
+
+      <p>
+        If we reverse the input-output
+        relationship, the input 4 would correspond
+        to outputs -2 and 2.
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+            <label>
+              The reversed relationship
+            </label>
+
+            <choice>is a function</choice>
+            <choice credit="1">is not a function</choice>
+
+          </choiceInput>
+        </answer>
+
+        because one input corresponds to more
+        than one output.
+
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>The Horizontal Line Test</title>
+
+    <p>
+      A function is one-to-one if every horizontal
+      line intersects its graph at most once.
+    </p>
+
+    <p>
+      A one-to-one function has an inverse function
+      defined on its range.
+    </p>
+
+
+  </aside>
+
+</section>
+
+
+<section>
+  <title>Constructing the Graph of an Inverse</title>
+
+  <p>
+    Consider the one-to-one function:  <m>f(x)=2x+1</m>
+  </p>
+
+  <p>
+    Points A and B lie on the graph of<m>f</m>.
+    Determine the corresponding points on
+    the inverse function by reversing their
+    coordinates.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The graph of f, two fixed points A and B,
+          and the dashed line y equals x.
+          Points P and Q are movable and determine
+          the student's proposed inverse line.
+        </shortDescription>
+
+        <function styleNumber="1">
+          2x+1
+        </function>
+
+        <line
+          styleNumber="3"
+          lineStyle="dashed"
+          draggable="false">
+
+          y=x
+
+        </line>
+
+        <point
+          name="originalA"
+          coords="(-2,-3)"
+          fixed="true"
+          styleNumber="1">
+
+          <label>A</label>
+
+        </point>
+
+        <point
+          name="originalB"
+          coords="(2,5)"
+          fixed="true"
+          styleNumber="1">
+
+          <label>B</label>
+
+        </point>
+
+        <point
+          name="inverseP"
+          coords="(-4,4)"
+          styleNumber="2">
+
+          <label>P</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point
+          name="inverseQ"
+          coords="(4,-2)"
+          styleNumber="2">
+
+          <label>Q</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <line
+          through="$inverseP $inverseQ"
+          styleNumber="2"
+          draggable="false"/>
+
+        <latex
+          anchor="(1,5)"
+          fixed="true">
+          f(x)
+        </latex>
+
+        <latex
+          anchor="(-4.5,-5)"
+          fixed="true">
+          y=x
+        </latex>
+
+      </graph>
+
+      <p>
+        Drag P and Q to construct the graph of
+        the inverse function.
+      </p>
+
+      <answer name="inverseGraphCheck">
+
+  <award referencesAreResponses>
+
+    <when>
+      (
+        $inverseP.x = $originalA.y
+        and $inverseP.y = $originalA.x
+        and $inverseQ.x = $originalB.y
+        and $inverseQ.y = $originalB.x
+      )
+      or
+      (
+        $inverseP.x = $originalB.y
+        and $inverseP.y = $originalB.x
+        and $inverseQ.x = $originalA.y
+        and $inverseQ.y = $originalA.x
+      )
+    </when>
+
+  </award>
+
+</answer>
+
+    </stack>
+
+
+    <stack>
+
+      <p>Analyze the relationship between the graphs.</p>
+
+      <p>
+        <answer>
+          <label>Coordinates of A:</label>
+          (-2,-3)
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Corresponding inverse point:</label>
+          (-3,-2)
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Coordinates of B:</label>
+          (2,5)
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Corresponding inverse point:</label>
+          (5,2)
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>Slope of<m>f</m>:</label>
+          2
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+          <label>
+            Slope of the inverse function:
+          </label>
+          1/2
+        </answer>
+      </p>
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+            <label>
+              The inverse graph is a reflection
+              of<m>f</m>across the line
+            </label>
+
+            <choice><m>y=0</m></choice>
+            <choice><m>x=0</m></choice>
+            <choice credit="1"><m>y=x</m></choice>
+            <choice><m>y=-x</m></choice>
+
+          </choiceInput>
+        </answer>.
+
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+  <conditionalContent
+    condition="$inverseGraphCheck.creditAchieved = 1">
+
+    <p>
+      You have correctly constructed the
+      inverse graph.
+    </p>
+
+    <p>
+      Notice that exchanging the coordinates
+      of each point produces a reflection
+      across the line <m>y=x</m>.
+    </p>
+
+    <me>(a,b)\longrightarrow(b,a)</me>
+
+  </conditionalContent>
+
+
+</section>
+<aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices, intercepts, and holes as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts or holes, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+  </ul>
+
+</aside>
+
+<section>
+  <title>Restricting the Domain</title>
+
+  <p>
+    Earlier, we observed that the quadratic function <m>f(x)=x^2</m>  is not one-to-one over its entire domain. Investigate what happens when we reverse its relationship.
+  </p>
+  
+  <graph
+    size="medium"
+    xMin="-6" xMax="6"
+    yMin="-6" yMax="6"
+    grid="1 1"
+    fixAxes="true"
+    identicalAxisScales="true"
+    showNavigation="false">
+
+    <shortDescription>
+      A quadratic function and its reflected
+      relation. The reflected relation consists
+      of an upper square-root branch and a
+      lower negative square-root branch.
+    </shortDescription>
+
+    <function styleNumber="1">
+      x^2
+    </function>
+
+    <function
+      styleNumber="2"
+      domain="[0,infinity)">
+
+      sqrt(x)
+
+    </function>
+
+    <function
+      styleNumber="2"
+      domain="[0,infinity)">
+
+      -sqrt(x)
+
+    </function>
+
+    <line
+      lineStyle="dashed"
+      styleNumber="3"
+      draggable="false">
+
+      y=x
+
+    </line>
+
+    <line
+      lineStyle="dotted"
+      draggable="false">
+
+      x=4
+
+    </line>
+
+    <point coords="(4,2)" fixed="true"/>
+
+    <point coords="(4,-2)" fixed="true"/>
+
+  </graph>
+
+  <p>
+
+    <answer>
+      <choiceInput inline>
+
+        <label>
+          The reflected relation
+        </label>
+
+        <choice>passes</choice>
+        <choice credit="1">fails</choice>
+
+      </choiceInput>
+    </answer>
+
+    the vertical line test.
+
+  </p>
+
+  <problem boxed>
+
+    <title>Restriction 1: Right Branch</title>
+
+    <p>
+      Restrict the domain of the original
+      quadratic function to nonnegative inputs.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-5" xMax="6"
+          yMin="-5" yMax="6"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            The right branch of the quadratic
+            function, beginning at the origin.
+            Its inverse graph is revealed after
+            the inverse expression is entered
+            correctly.
+          </shortDescription>
+
+          <function
+            domain="[0,infinity)"
+            styleNumber="1">
+
+            x^2
+
+          </function>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="3"
+            draggable="false">
+
+            y=x
+
+          </line>
+
+          <conditionalContent
+            condition="$rightBranchInverse.creditAchieved = 1">
+
+            <function
+              domain="[0,infinity)"
+              styleNumber="2">
+
+              sqrt(x)
+
+            </function>
+
+          </conditionalContent>
+
+        </graph>
+
+      </stack>
+
+
+      <stack>
+
+        <p>
+          <answer>
+            <label>Restricted domain of <m>f</m>:</label>
+            [0,infinity)
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Range of <m>f</m>:</label>
+            [0,infinity)
+          </answer>
+        </p>
+
+        <p>
+          <answer
+            name="rightBranchInverse"
+            symbolicEquality
+            simplifyOnCompare="full">
+
+            <label>
+              <m>f^{-1}(x)=</m>
+            </label>
+
+            sqrt(x)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Domain of the inverse:</label>
+            [0,infinity)
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Range of the inverse:</label>
+            [0,infinity)
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>Restriction 2: Left Branch</title>
+
+    <p>
+      Now restrict the domain of the original
+      quadratic function to nonpositive inputs.
+    </p>
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <graph
+          size="small"
+          xMin="-5" xMax="6"
+          yMin="-6" yMax="6"
+          grid="1 1"
+          fixAxes="true"
+          identicalAxisScales="true"
+          showNavigation="false">
+
+          <shortDescription>
+            The left branch of the quadratic
+            function, including the origin.
+            Its inverse graph is revealed after
+            the inverse expression is entered
+            correctly.
+          </shortDescription>
+
+          <function
+            domain="(-infinity,0]"
+            styleNumber="1">
+
+            x^2
+
+          </function>
+
+          <line
+            lineStyle="dashed"
+            styleNumber="3"
+            draggable="false">
+
+            y=x
+
+          </line>
+
+          <conditionalContent
+            condition="$leftBranchInverse.creditAchieved = 1">
+
+            <function
+              domain="[0,infinity)"
+              styleNumber="2">
+
+              -sqrt(x)
+
+            </function>
+
+          </conditionalContent>
+
+        </graph>
+
+      </stack>
+
+
+      <stack>
+
+        <p>
+          <answer>
+            <label>Restricted domain of <m>f</m>:</label>
+            (-infinity,0]
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Range of <m>f</m>:</label>
+            [0,infinity)
+          </answer>
+        </p>
+
+        <p>
+          <answer
+            name="leftBranchInverse"
+            symbolicEquality
+            simplifyOnCompare="full">
+
+            <label>
+              <m>f^{-1}(x)=</m>
+            </label>
+
+            -sqrt(x)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Domain of the inverse:</label>
+            [0,infinity)
+          </answer>
+        </p>
+
+        <p>
+          <answer>
+            <label>Range of the inverse:</label>
+            (-infinity,0]
+          </answer>
+        </p>
+
+      </stack>
+
+    </sideBySide>
+
+  </problem>
+
+ 
+
+</section>
+
+  <problem boxed> <title>Finding an Inverse Algebraically</title>
+<p>Consider  <m>f(x)=$linearA x+$linearB</m></p>
+    <p>
+      Write the function in terms of <m>x</m> and <m>y</m>.
+    </p>
+
+    <p>
+      <answer
+        name="inverseAlgebraStepOne"
+        symbolicEquality
+        simplifyOnCompare="full">
+
+        <label><m>y=</m></label>
+
+        $linearA x+$linearB
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$inverseAlgebraStepOne.creditAchieved = 1">
+
+      <p>
+        Interchange <m>x</m> and <m>y</m> to reverse the
+        input-output relationship.
+      </p>
+
+      <p>
+        <answer
+          name="inverseAlgebraStepTwo"
+          symbolicEquality
+          simplifyOnCompare="full">
+
+          <label><m>x=</m></label>
+
+          $linearA y+$linearB
+
+        </answer>
+      </p>
+
+      <conditionalContent
+        condition="$inverseAlgebraStepTwo.creditAchieved = 1">
+
+        <p>
+          Solve the resulting equation for <m>y</m>.
+        </p>
+
+        <p>
+          <answer name="inverseAlgebraStepThree">
+
+            <label><m>y=</m></label>
+
+            (x-$linearB)/$linearA
+
+          </answer>
+        </p>
+
+        <conditionalContent
+          condition="$inverseAlgebraStepThree.creditAchieved = 1">
+
+          <p>
+            Express your result using inverse
+            function notation.
+          </p>
+
+          <p>
+            <answer name="linearInverseAnswer">
+
+              <label><m>f^{-1}(x)=</m></label>
+
+              $linearInverseFormula
+
+            </answer>
+          </p>
+
+          <conditionalContent
+            condition="$linearInverseAnswer.creditAchieved = 1">
+
+            <section>
+
+              <title>
+                Connecting the Function and Its Inverse
+              </title>
+
+              <sideBySide widths="48% 48%">
+
+                <stack>
+
+                  <graph
+                    size="small"
+                    xMin="-10" xMax="10"
+                    yMin="-10" yMax="10"
+                    grid="1 1"
+                    fixAxes="true"
+                    identicalAxisScales="true"
+                    showNavigation="false">
+
+                    <shortDescription>
+                      The randomized linear function
+                      and its inverse, reflected across
+                      the dashed line y equals x.
+                    </shortDescription>
+
+                    <function styleNumber="1">
+
+                      $linearA*x+$linearB
+
+                    </function>
+
+                    <function styleNumber="2">
+
+                      (x-$linearB)/$linearA
+
+                    </function>
+
+                    <line
+                      lineStyle="dashed"
+                      styleNumber="3"
+                      draggable="false">
+
+                      y=x
+
+                    </line>
+
+                  </graph>
+
+                </stack>
+
+                <stack>
+
+                  <p>
+                    <answer>
+                      <label>Domain of <m>f</m>:</label>
+                      (-infinity,infinity)
+                    </answer>
+                  </p>
+
+                  <p>
+                    <answer>
+                      <label>Range of <m>f</m>:</label>
+                      (-infinity,infinity)
+                    </answer>
+                  </p>
+
+                  <p>
+                    <answer>
+                      <label>Domain of the inverse:</label>
+                      (-infinity,infinity)
+                    </answer>
+                  </p>
+
+                  <p>
+                    <answer>
+                      <label>Range of the inverse:</label>
+                      (-infinity,infinity)
+                    </answer>
+                  </p>
+
+                  <p>
+                    <answer>
+                      <label>
+                        <m>f($linearInput)=</m>
+                      </label>
+
+                      $linearOutput
+
+                    </answer>
+                  </p>
+
+                  <p>
+                    <answer>
+                      <label>
+                        <m>f^{-1}($linearOutput)=</m>
+                      </label>
+
+                      $linearInput
+
+                    </answer>
+                  </p>
+
+                </stack>
+
+              </sideBySide>
+
+            </section>
+
+          </conditionalContent>
+
+        </conditionalContent>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+<problems boxed>
+
+  <title>Finding the Inverse of Rational Functions</title>
+
+  <introduction>
+
+    <p>
+      Find the inverse of each rational function algebraically.
+      Interchange <m>x</m> and <m>y</m>, solve for <m>y</m>, and express
+      your answer using inverse function notation.
+    </p>
+
+  </introduction>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="invRatOneA"
+        from="2" to="6"/>
+
+      <selectFromSequence name="invRatOneH"
+        from="-4" to="4" exclude="0"/>
+
+      <selectFromSequence name="invRatOneK"
+        from="-4" to="4" exclude="0"/>
+
+      <math name="invRatOneFormula"
+        simplify="numbersPreserveOrder">
+
+        $invRatOneA/(x-$invRatOneH)+$invRatOneK
+
+      </math>
+
+      <math name="invRatOneInverse"
+        simplify="numbersPreserveOrder">
+
+        $invRatOneA/(x-$invRatOneK)+$invRatOneH
+
+      </math>
+
+    </setup>
+
+    <p>
+      Find the inverse of the rational function:
+      <m>f(x)=$invRatOneFormula</m>.
+    </p>
+
+    <p>
+      <answer>
+
+        <label><m>f^{-1}(x)=</m></label>
+
+        <description>
+          Enter the inverse function in terms of x.
+        </description>
+
+        $invRatOneInverse
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="invRatTwoA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="invRatTwoB"
+        from="1" to="6"/>
+
+      <selectFromSequence name="invRatTwoC"
+        from="2" to="5"/>
+
+      <math name="invRatTwoNumerator"
+        simplify="numbersPreserveOrder">
+
+        $invRatTwoA*x-$invRatTwoB
+
+      </math>
+
+      <math name="invRatTwoDenominator"
+        simplify="numbersPreserveOrder">
+
+        x+$invRatTwoC
+
+      </math>
+
+      <math name="invRatTwoInverse"
+        simplify="numbersPreserveOrder">
+
+        ($invRatTwoC*x+$invRatTwoB)/
+        ($invRatTwoA-x)
+
+      </math>
+
+    </setup>
+
+    <p>
+      Find the inverse of the rational function:
+      <m>
+        g(x)=\frac{$invRatTwoNumerator}
+        {$invRatTwoDenominator}
+      </m>.
+    </p>
+
+    <p>
+      <answer>
+
+        <label><m>g^{-1}(x)=</m></label>
+
+        <description>
+          Enter the inverse function in terms of x.
+        </description>
+
+        $invRatTwoInverse
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="invRatThreeA"
+        from="3" to="7" step="2"/>
+
+      <selectFromSequence name="invRatThreeB"
+        from="1" to="5"/>
+
+      <selectFromSequence name="invRatThreeC"
+        from="2" to="4" step="2"/>
+
+      <selectFromSequence name="invRatThreeD"
+        from="2" to="6"/>
+
+      <math name="invRatThreeNumerator"
+        simplify="numbersPreserveOrder">
+
+        $invRatThreeA*x-$invRatThreeB
+
+      </math>
+
+      <math name="invRatThreeDenominator"
+        simplify="numbersPreserveOrder">
+
+        $invRatThreeC*x+$invRatThreeD
+
+      </math>
+
+      <math name="invRatThreeInverse"
+        simplify="numbersPreserveOrder">
+
+        ($invRatThreeD*x+$invRatThreeB)/
+        ($invRatThreeA-$invRatThreeC*x)
+
+      </math>
+
+    </setup>
+
+    <p>
+      Find the inverse of the rational function:
+      <m>
+        h(x)=\frac{$invRatThreeNumerator}
+        {$invRatThreeDenominator}
+      </m>.
+    </p>
+
+    <p>
+      <answer>
+
+        <label><m>h^{-1}(x)=</m></label>
+
+        <description>
+          Enter the inverse function in terms of x.
+        </description>
+
+        $invRatThreeInverse
+
+      </answer>
+    </p>
+
+  </problem>
+
+</problems>
+  <problem boxed> <title>Verifying Inverse Functions</title>
+    <p>Consider the functions
+
+  <m>f(x)=$linearA x+$linearB</m> and <m>g(x)=\frac{x-$linearB}{$linearA}</m></p>
+
+    <p>
+      Find and simplify the composition
+      <m>(f\circ g)(x)</m>.
+    </p>
+
+    <p>
+      <answer name="verifyCompositionOne">
+
+        <label><m>f(g(x))=</m></label>
+
+        x
+
+      </answer>
+    </p>
+
+    <p>
+      Find and simplify the composition
+      <m>(g\circ f)(x)</m>.
+    </p>
+
+    <p>
+      <answer name="verifyCompositionTwo">
+
+        <label><m>g(f(x))=</m></label>
+
+        x
+
+      </answer>
+    </p>
+
+    <conditionalContent
+      condition="$verifyCompositionOne.creditAchieved = 1
+      and $verifyCompositionTwo.creditAchieved = 1">
+
+      <p>
+
+        <answer>
+          <choiceInput inline>
+
+            <label>The functions are</label>
+
+            <choice credit="1">inverses</choice>
+            <choice>not inverses</choice>
+
+          </choiceInput>
+        </answer>
+
+        of each other because both compositions
+        produce the identity function.
+
+      </p>
+
+      <me>f(g(x))=g(f(x))=x</me>
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>Is One Composition Enough?</title>
+
+    <p>
+      Consider the functions <m>p(x)=x^2</m> and  <m>q(x)=\sqrt{x}</m>
+    </p>
+
+    <p>
+      Assume p has its natural domain of all
+      real numbers and q has domain
+      <m>[0,\infty)</m>.
+    </p>
+
+    <p>
+      <answer>
+        <label>
+          <m>p(q(x))=</m>
+        </label>
+        x
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+        <label>
+          <m>q(p(x))=</m>
+        </label>
+        abs(x)
+      </answer>
+    </p>
+
+    <p>
+      <answer>
+        <label>
+          <m>q(p(-3))=</m>
+        </label>
+        3
+      </answer>
+    </p>
+
+    <p>
+
+      <answer>
+        <choiceInput inline>
+
+          <label>
+            Over their stated domains, these
+            functions are
+          </label>
+
+          <choice>inverses</choice>
+          <choice credit="1">not inverses</choice>
+
+        </choiceInput>
+      </answer>
+
+      of each other.
+
+    </p>
+
+   
+
+    <p>
+      <answer>
+        <label>Restricted domain of p:</label>
+        [0,infinity)
+      </answer>
+    </p>
+
+  </problem>
+
+  <aside>
+
+    <title>Verifying Inverse Relationships</title>
+
+    <p>
+      Two functions<m>f</m>and g are inverses when
+      their compositions satisfy
+    </p>
+
+    <me>g(f(x))=x</me>
+
+    <p>for every x in the domain of <m>f</m>, and</p>
+
+    <me>f(g(x))=x</me>
+
+    <p>for every x in the domain of g.</p>
+
+    <p>
+      Always consider the domains when
+      verifying inverse functions.
+    </p>
+
+  </aside>
+<aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices, intercepts, and holes as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts or holes, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+  </ul>
+
+</aside>
+
+<problems boxed><title>Apply and Check It!</title>
+  
+ <problem>
+
+  <p>
+    Consider the function:
+    <m>f(x)=(x-$quadH)^2+$quadK</m>
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="12"
+        yMin="-7" yMax="12"
+        grid="1 1"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The graph of a quadratic function.
+          After the domain is correctly restricted,
+          only the increasing branch is displayed.
+          After the inverse function is correctly determined,
+          its graph appears along with the dashed line
+          y equals x.
+        </shortDescription>
+
+        <function
+          styleNumber="1"
+          hide="$quadDomainAnswer.creditAchieved = 1">
+
+          (x-$quadH)^2+$quadK
+
+        </function>
+
+        <function
+          domain="[$quadH,infinity)"
+          styleNumber="1"
+          hide="$quadDomainAnswer.creditAchieved = 0">
+
+          (x-$quadH)^2+$quadK
+
+        </function>
+
+        <function
+          domain="[$quadK,infinity)"
+          styleNumber="2"
+          hide="$independentQuadInverse.creditAchieved = 0">
+
+          sqrt(x-$quadK)+$quadH
+
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false"
+          hide="$independentQuadInverse.creditAchieved = 0">
+
+          y=x
+
+        </line>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Restrict the domain of <m>f</m> to the increasing
+        branch so that its inverse is a function.
+      </p>
+
+      <p>
+        <answer name="quadDomainAnswer">
+
+          <label>Restricted domain of <m>f</m>:</label>
+
+          [$quadH,infinity)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="independentQuadInverse">
+
+          <label><m>f^{-1}(x)=</m></label>
+
+          sqrt(x-$quadK)+$quadH
+
+        </answer>
+      </p>
+
+      <p>
+        <answer>
+
+          <label>
+            <m>f^{-1}($quadTarget)=</m>
+          </label>
+
+          $quadInverseValue
+
+        </answer>
+      </p>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+  <problem>
+    <p>Consider the function:  <m>
+      f(x)=\frac{$rationalA}{x-$rationalB}
+      +$rationalC
+    </m></p>
+
+    <p>
+      <answer>
+
+        <label><m>f^{-1}(x)=</m></label>
+
+        $rationalInverseFormula
+
+      </answer>
+    </p>
+
+  </problem>
+  <problem>
+
+  <setup>
+
+    <selectFromSequence name="disStart" from="-4" to="0"/>
+
+    <selectFromSequence name="disSlope"
+      from="-2" to="2" exclude="0"/>
+
+    <selectFromSequence name="disIntercept"
+      from="-3" to="3"/>
+
+    <selectFromSequence name="disIndex"
+      from="0" to="4"/>
+
+    <number name="disX1">$disStart</number>
+    <number name="disX2">$disStart+1</number>
+    <number name="disX3">$disStart+2</number>
+    <number name="disX4">$disStart+3</number>
+    <number name="disX5">$disStart+4</number>
+
+    <number name="disY1">$disSlope*$disX1+$disIntercept</number>
+    <number name="disY2">$disSlope*$disX2+$disIntercept</number>
+    <number name="disY3">$disSlope*$disX3+$disIntercept</number>
+    <number name="disY4">$disSlope*$disX4+$disIntercept</number>
+    <number name="disY5">$disSlope*$disX5+$disIntercept</number>
+
+    <number name="disEvalX">$disStart+$disIndex</number>
+
+    <number name="disEvalY">
+      $disSlope*$disEvalX+$disIntercept
+    </number>
+
+    <math name="disDomain">
+      {$disX1,$disX2,$disX3,$disX4,$disX5}
+    </math>
+
+    <math name="disRange">
+      {$disY1,$disY2,$disY3,$disY4,$disY5}
+    </math>
+
+    <math name="disPairs">
+      {($disX1,$disY1),
+       ($disX2,$disY2),
+       ($disX3,$disY3),
+       ($disX4,$disY4),
+       ($disX5,$disY5)}
+    </math>
+
+    <math name="disInversePairs">
+      {($disY1,$disX1),
+       ($disY2,$disX2),
+       ($disY3,$disX3),
+       ($disY4,$disX4),
+       ($disY5,$disX5)}
+    </math>
+
+  </setup>
+
+  <p>
+    Let <m>f</m> be defined by the following ordered pairs.
+  </p>
+
+  <me>$disPairs</me>
+
+  <sideBySide widths="44% 52%">
+
+    <stack>
+
+      <graph
+        size="small"
+        grid="1 1"
+        xMin="-6" xMax="6"
+        yMin="-12" yMax="12"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A discrete function represented by five points.
+          The ordered pairs are
+          ($disX1,$disY1),
+          ($disX2,$disY2),
+          ($disX3,$disY3),
+          ($disX4,$disY4), and
+          ($disX5,$disY5).
+        </shortDescription>
+
+        <point fixed>($disX1,$disY1)</point>
+        <point fixed>($disX2,$disY2)</point>
+        <point fixed>($disX3,$disY3)</point>
+        <point fixed>($disX4,$disY4)</point>
+        <point fixed>($disX5,$disY5)</point>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <p>
+        Enter domain and range values as a list separated
+        by commas inside curly brackets.
+        Example: <m>\{a,b,c\}</m>.
+      </p>
+
+      <ol>
+
+        <li>
+          <p>
+            <answer symbolicEquality unorderedCompare>
+              <label>Domain of <m>f</m>:</label>
+              <math>$disDomain</math>
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality unorderedCompare>
+              <label>Range of <m>f</m>:</label>
+              <math>$disRange</math>
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label><m>f($disEvalX)=</m></label>
+              $disEvalY
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>
+                Is<m>f</m>one-to-one? Use the Horizontal Line Test.
+              </label>
+
+              <choice credit="1">Yes</choice>
+              <choice>No</choice>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality unorderedCompare>
+
+              <label>
+                Ordered pairs for <m>f^{-1}</m>:
+              </label>
+
+              <description>
+                Enter the ordered pairs separated by commas
+                inside curly brackets.
+              </description>
+
+              <math>$disInversePairs</math>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality unorderedCompare>
+              <label>Domain of the inverse:</label>
+              <math>$disRange</math>
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality unorderedCompare>
+              <label>Range of the inverse:</label>
+              <math>$disDomain</math>
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>
+                <m>f^{-1}($disEvalY)=</m>
+              </label>
+              $disEvalX
+            </answer>
+          </p>
+        </li>
+
+      </ol>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+  <problem>
+
+  <setup>
+
+    <selectFromSequence name="invLinA"
+      from="2" to="4"/>
+
+    <selectFromSequence name="invLinOffset"
+  from="1" to="3"/>
+
+<floor name="invLinWrap">
+  ($invLinA+$invLinOffset-2)/4
+</floor>
+
+<number name="invLinC">
+  $invLinA+$invLinOffset-4*$invLinWrap
+</number>
+
+    <selectFromSequence name="invLinB"
+      from="1" to="2"/>
+
+    <number name="invLinConstant">
+      $invLinA*$invLinC*$invLinB
+    </number>
+
+    <number name="invLinXIntercept">
+      $invLinConstant/$invLinA
+    </number>
+
+    <number name="invLinYIntercept">
+      $invLinConstant/$invLinC
+    </number>
+
+    <math name="invLinFormula">
+      ($invLinConstant-$invLinA*x)/$invLinC
+    </math>
+
+    <math name="invLinXPair">
+      ($invLinXIntercept,0)
+    </math>
+
+    <math name="invLinYPair">
+      (0,$invLinYIntercept)
+    </math>
+
+  </setup>
+
+  <p>
+    Let
+    <m>
+      f(x)=\frac{$invLinConstant-$invLinA x}{$invLinC}
+    </m>.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        grid="1 1"
+        xMin="-4" xMax="12"
+        yMin="-4" yMax="12"
+        fixAxes="true"
+        identicalAxisScales="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A decreasing linear function with an x-intercept
+          at ($invLinXIntercept,0) and a y-intercept
+          at (0,$invLinYIntercept).
+        </shortDescription>
+
+        <function styleNumber="1">
+          $invLinFormula
+        </function>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <ol>
+
+        <li>
+          <p>
+            <answer>
+              <label>Domain of <m>f</m>:</label>
+              (-infinity,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>Range of <m>f</m>:</label>
+              (-infinity,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label><m>f(0)=</m></label>
+              $invLinYIntercept
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality>
+
+              <label><m>x</m>-intercept of<m>f</m>:</label>
+
+              <description>
+                Enter the intercept as an ordered pair
+                in the form (x,y).
+              </description>
+
+              <math>$invLinXPair</math>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality>
+
+              <label><m>y</m>-intercept of<m>f</m>:</label>
+
+              <description>
+                Enter the intercept as an ordered pair
+                in the form (x,y).
+              </description>
+
+              <math>$invLinYPair</math>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+
+              <label>
+                Is<m>f</m>one-to-one? Use the Horizontal Line Test.
+              </label>
+
+              <choice credit="1">Yes</choice>
+              <choice>No</choice>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>Domain of the inverse:</label>
+              (-infinity,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>Range of the inverse:</label>
+              (-infinity,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+
+              <label>
+                <m>f^{-1}($invLinYIntercept)=</m>
+              </label>
+
+              0
+
+            </answer>
+          </p>
+        </li>
+
+      </ol>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+  <problem>
+
+  <setup>
+
+    <selectFromSequence name="invRadA"
+      from="1" to="3"/>
+
+    <selectFromSequence name="invRadB"
+      from="1" to="3"/>
+
+   <selectFromSequence name="invRadOffset"
+  from="1" to="3"/>
+
+<floor name="invRadWrap">
+  ($invRadB+$invRadOffset-1)/4
+</floor>
+
+<number name="invRadN">
+  $invRadB+$invRadOffset-4*$invRadWrap
+</number>
+
+    <number name="invRadShift">
+      $invRadB^2
+    </number>
+
+    <number name="invRadEndpoint">
+      -$invRadShift
+    </number>
+
+    <number name="invRadEvalX">
+      $invRadN^2-$invRadShift
+    </number>
+
+    <number name="invRadEvalY">
+      $invRadA*$invRadN
+    </number>
+
+    <number name="invRadYIntercept">
+      $invRadA*$invRadB
+    </number>
+
+    <math name="invRadFormula"
+      simplify="numbersPreserveOrder">
+      $invRadA*sqrt(x+$invRadShift)
+    </math>
+
+    <math name="invRadXPair">
+      ($invRadEndpoint,0)
+    </math>
+
+    <math name="invRadYPair">
+      (0,$invRadYIntercept)
+    </math>
+
+  </setup>
+
+  <p>
+    Let <m>f(x)=$invRadFormula</m>.
+  </p>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <graph
+        size="small"
+        grid="1 1"
+        xMin="-11" xMax="17"
+        yMin="-3" yMax="14"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An increasing square root function beginning
+          at ($invRadEndpoint,0) and passing through
+          (0,$invRadYIntercept).
+          The curve continues upward and to the right.
+        </shortDescription>
+
+        <function
+          domain="[$invRadEndpoint,infinity)"
+          styleNumber="1">
+
+          $invRadFormula
+
+        </function>
+
+        <point fixed>
+          ($invRadEndpoint,0)
+        </point>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+      <ol>
+
+        <li>
+          <p>
+            <answer>
+              <label>Domain of <m>f</m>:</label>
+              [$invRadEndpoint,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>Range of <m>f</m>:</label>
+              [0,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label><m>f($invRadEvalX)=</m></label>
+              $invRadEvalY
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality>
+
+              <label><m>x</m>-intercept of<m>f</m>:</label>
+
+              <description>
+                Enter the intercept as an ordered pair
+                in the form (x,y).
+              </description>
+
+              <math>$invRadXPair</math>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer symbolicEquality>
+
+              <label><m>y</m>-intercept of<m>f</m>:</label>
+
+              <description>
+                Enter the intercept as an ordered pair
+                in the form (x,y).
+              </description>
+
+              <math>$invRadYPair</math>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+
+              <label>
+                Is<m>f</m>one-to-one? Use the Horizontal Line Test.
+              </label>
+
+              <choice credit="1">Yes</choice>
+              <choice>No</choice>
+
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>Domain of the inverse:</label>
+              [0,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+              <label>Range of the inverse:</label>
+              [$invRadEndpoint,infinity)
+            </answer>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <answer>
+
+              <label>
+                <m>f^{-1}($invRadEvalY)=</m>
+              </label>
+
+              $invRadEvalX
+
+            </answer>
+          </p>
+        </li>
+
+      </ol>
+
+    </stack>
+
+  </sideBySide>
+
+</problem>
+</problems>
+  </document>
