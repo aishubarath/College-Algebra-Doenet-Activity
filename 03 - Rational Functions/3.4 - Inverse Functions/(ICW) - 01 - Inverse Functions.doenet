@@ -1047,7 +1047,9 @@
               <m>f^{-1}(x)=</m>
             </label>
 
-            sqrt(x)
+            <award>sqrt(x)</award>
+
+            <award>x^(1/2)</award>
 
           </answer>
         </p>
@@ -1164,7 +1166,9 @@
               <m>f^{-1}(x)=</m>
             </label>
 
-            -sqrt(x)
+             <award>-sqrt(x)</award>
+
+             <award>-x^(1/2)</award>
 
           </answer>
         </p>
@@ -1672,6 +1676,8 @@
         <label>
           <m>q(p(x))=</m>
         </label>
+        <description> To enter an absolute value, type <c>abs(x)</c>
+          for <m>|x|</m>.</description>
         abs(x)
       </answer>
     </p>
@@ -1770,6 +1776,17 @@
       the ordered pairs separated by commas.
       Example: <m>(-2,0),(3,0)</m>.
     </li>
+    <li>
+    To enter a square root, type <c>sqrt</c>
+    followed by the expression inside the radical.
+    For example, <m>\sqrt{x}</m> may also be
+   written as <m>x^{1/2}</m>.
+  </li>
+
+  <li>
+    To enter an absolute value, type <c>abs(x)</c>
+    for <m>|x|</m>.
+  </li>
 
   </ul>
 
