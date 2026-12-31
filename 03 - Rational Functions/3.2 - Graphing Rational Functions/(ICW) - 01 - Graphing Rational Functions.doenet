@@ -14,6 +14,64 @@
     </p>
 
   </section>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+     <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
 
   <section boxed>
 
@@ -71,7 +129,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="parentDomainAnswer">
 
             <label>Domain:</label>
 
@@ -83,7 +141,7 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="parentRangeAnswer">
 
             <label>Range:</label>
 
@@ -95,14 +153,14 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="parentVAAnswer">
             <label>Vertical asymptote:</label>
             x=0
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="parentHAAnswer">
             <label>Horizontal asymptote:</label>
             y=0
           </answer>
@@ -350,6 +408,65 @@
       </p>
 
     </aside>
+    <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
 <setup>
 
   <selectFromSequence name="selectedLinearH"
@@ -477,7 +594,7 @@
         <stack>
 
           <p>
-            <answer>
+            <answer name="transQuotientAnswer">
               <label>Quotient:</label>
               $transK
             </answer>
@@ -488,7 +605,7 @@
         <stack>
 
           <p>
-            <answer>
+            <answer name="transRemainderAnswer">
               <label>Remainder:</label>
               $transA
             </answer>
@@ -526,21 +643,21 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="transAAnswer">
             <label><m>a=</m></label>
             $transA
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="transHAnswer">
             <label><m>h=</m></label>
             $transH
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="transKAnswer">
             <label><m>k=</m></label>
             $transK
           </answer>
@@ -793,7 +910,7 @@
 
 
   <p>
-    <answer>
+    <answer name="quadHoleDomainAnswer">
 
       <label>Domain:</label>
 
@@ -802,8 +919,8 @@
       </description>
 
         (-infinity,$quadHoleLeft)
-        U ($quadHoleLeft,$quadHoleRight)
-        U ($quadHoleRight,infinity)
+        union ($quadHoleLeft,$quadHoleRight)
+        union ($quadHoleRight,infinity)
       
 
     </answer>
@@ -838,7 +955,7 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="quadHoleQuotientAnswer">
             <label>Quotient:</label>
             $quadHoleK
           </answer>
@@ -849,7 +966,7 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="quadHoleRemainderAnswer">
             <label>Remainder:</label>
             $quadHoleA
           </answer>
@@ -886,21 +1003,21 @@
       <p>Identify the transformation parameters.</p>
 
       <p>
-        <answer>
+        <answer name="quadHoleAAnswer">
           <label><m>a=</m></label>
           $quadHoleA
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="quadHoleHAnswer">
           <label><m>h=</m></label>
           $quadHoleH
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="quadHoleKAnswer">
           <label><m>k=</m></label>
           $quadHoleK
         </answer>
@@ -913,7 +1030,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="quadHoleXAnswer">
           <label><m>x</m>-coordinate of the hole:</label>
           $quadHoleX
         </answer>
@@ -1106,7 +1223,65 @@
 
 </repeat>
 </problems>
-    
+    <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
 
   <problem boxed>
 <title>Putting It All Together: Graphing Rational Functions</title>
@@ -1185,7 +1360,7 @@
     </p>
 
     <p>
-      <answer symbolicEquality simplifyOnCompare="full">
+      <answer name="graphFactoredDenAnswer" symbolicEquality simplifyOnCompare="full">
         <label>Factored form of the denominator:</label>
         $graphFactoredDen
       </answer>
@@ -1201,8 +1376,8 @@
         </description>
 
           (-infinity,$graphL)
-          U ($graphL,$graphR)
-          U ($graphR,infinity)
+          union ($graphL,$graphR)
+          union ($graphR,infinity)
        
 
       </answer>
@@ -1289,7 +1464,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="graphBranchCountAnswer">
         <label>
           How many separate branches does
           the graph have?
