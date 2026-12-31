@@ -701,7 +701,7 @@
 
   </tabular>
 
-  <conditionalContent
+  <conditionalContent name="parentExpCharacteristics"
     condition="
       $growthNegTwo.creditAchieved=1
       and $growthZero.creditAchieved=1
@@ -1800,7 +1800,7 @@
     </p>
 
   </problem>
-    <repeatForSequence
+    <repeatForSequence name="extraExpPractice"
   from="1"
   to="2"
   valueName="extraExpCase"
@@ -2049,7 +2049,7 @@
       </answer>
     </p>
 
-    <conditionalContent
+    <conditionalContent name="extraExpInterceptContent"
       condition="$extraExpZeroAnswer.creditAchieved=1
         and $extraExpHasZero=1">
 
