@@ -1,0 +1,2701 @@
+<document>
+  <title>Exploring Logarithmic Graphs</title>
+<stylePalette palette="okabeIto" />
+<section boxed>
+
+  <title>Learning Target</title>
+
+  <p>
+    I can determine the domain and graph of a
+    logarithmic function by connecting exponential
+    functions, inverse relationships, and transformations.
+  </p>
+
+</section>
+
+<section boxed>
+
+  <title>From Exponential Functions to Logarithmic Functions</title>
+
+  <setup>
+
+    <selectFromSequence name="inverseLogBase"
+      from="2" to="3"/>
+
+    <number name="inverseLogSquared">
+      $inverseLogBase^2
+    </number>
+
+    <math name="inverseLogReciprocal" simplify>
+      1/$inverseLogBase
+    </math>
+
+    <boolean name="hideInverseLogGraph">
+      not ($inverseLogGraphAnswer.creditAchieved=1)
+    </boolean>
+
+  </setup>
+
+  <p>
+    Recall that an inverse function reverses
+    the input-output relationship of the
+    original function.
+  </p>
+
+  <p>
+    Consider the exponential function: <m>f(x)=$inverseLogBase^x</m>.
+  </p>
+
+  <p>
+    Complete the table by finding the corresponding
+    ordered pairs of the inverse function.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor">
+        Exponential function
+      </cell>
+
+      <cell>
+        Inverse function
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>(-1,$inverseLogReciprocal)</m>
+      </cell>
+
+      <cell>
+        <answer name="answer001">
+
+          <shortDescription>
+            Inverse ordered pair for the first point.
+          </shortDescription>
+
+          ($inverseLogReciprocal,-1)
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>(0,1)</m>
+      </cell>
+
+      <cell>
+        <answer name="answer002">
+
+          <shortDescription>
+            Inverse ordered pair for (0,1).
+          </shortDescription>
+
+          (1,0)
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>(1,$inverseLogBase)</m>
+      </cell>
+
+      <cell>
+        <answer name="answer003">
+
+          <shortDescription>
+            Inverse ordered pair for the third point.
+          </shortDescription>
+
+          ($inverseLogBase,1)
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">
+        <m>(2,$inverseLogSquared)</m>
+      </cell>
+
+      <cell>
+        <answer name="answer004">
+
+          <shortDescription>
+            Inverse ordered pair for the fourth point.
+          </shortDescription>
+
+          ($inverseLogSquared,2)
+
+        </answer>
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <p>
+    The graph below represents the exponential
+    function f and the line <m>y=x</m>.
+  </p>
+
+
+  <sideBySide widths="58% 38%">
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-3" xMax="10"
+        yMin="-3" yMax="10"
+        grid="1 1"
+        identicalAxisScales="true"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An exponential function with three fixed
+          points A, B, and C.
+          A dashed line represents y equals x.
+          Points P, Q, and R can be dragged
+          to construct the reflected points.
+        </shortDescription>
+
+        <function styleNumber="1">
+          $inverseLogBase^x
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false">
+          y=x
+        </line>
+
+        <point
+          coords="(0,1)"
+          fixed
+          styleNumber="1">
+
+          <label>A</label>
+
+        </point>
+
+        <point
+          coords="(1,$inverseLogBase)"
+          fixed
+          styleNumber="1">
+
+          <label>B</label>
+
+        </point>
+
+        <point
+          coords="(2,$inverseLogSquared)"
+          fixed
+          styleNumber="1">
+
+          <label>C</label>
+
+        </point>
+
+        <point name="inverseLogP"
+          coords="(1,-1)"
+          draggable="true"
+          styleNumber="2">
+
+          <label>P</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point name="inverseLogQ"
+          coords="(2,-1)"
+          draggable="true"
+          styleNumber="2">
+
+          <label>Q</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point name="inverseLogR"
+          coords="(3,-1)"
+          draggable="true"
+          styleNumber="2">
+
+          <label>R</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <function
+          domain="(0,infinity)"
+          hide="$hideInverseLogGraph"
+          styleNumber="2">
+
+          ln(x)/ln($inverseLogBase)
+
+        </function>
+
+      </graph>
+
+    </stack>
+
+    <stack>
+
+<p>
+    Drag points P, Q, and R to the reflections
+    of points A, B, and C across <m>y=x</m>.
+  </p>     
+
+      <answer name="inverseLogGraphAnswer">
+
+        <shortDescription>
+          Check the three reflected points.
+        </shortDescription>
+
+        <award>
+
+          <when>
+
+            $inverseLogP.coords=(1,0)
+
+            and
+
+            $inverseLogQ.coords=
+            ($inverseLogBase,1)
+
+            and
+
+            $inverseLogR.coords=
+            ($inverseLogSquared,2)
+
+          </when>
+
+        </award>
+
+      </answer>
+
+    </stack>
+
+  </sideBySide>
+
+  <conditionalContent name="inverseLogCharacteristics"
+    condition="$inverseLogGraphAnswer.creditAchieved=1">
+
+    <p>
+      The reflected graph represents the inverse
+      of the exponential function.
+      This inverse is a logarithmic function.
+    </p>
+
+    <md>
+      <mrow>
+        f(x)&amp;=$inverseLogBase^x
+      </mrow>
+
+      <mrow>
+        f^{-1}(x)&amp;=\log_{$inverseLogBase}(x)
+      </mrow>
+    </md>
+
+    <p>
+      Compare the characteristics of the
+      exponential function and its inverse.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">
+          Characteristic
+        </cell>
+
+        <cell endBorder="minor">
+          Exponential
+        </cell>
+
+        <cell>
+          Logarithmic
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Domain
+        </cell>
+
+        <cell endBorder="minor">
+          <m>(-\infty,\infty)</m>
+        </cell>
+
+        <cell>
+
+          <answer name="answer005">
+
+            <shortDescription>
+              Domain of the logarithmic function.
+            </shortDescription>
+
+            <description>
+              Use interval notation.
+            </description>
+
+            (0,infinity)
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Range
+        </cell>
+
+        <cell endBorder="minor">
+          <m>(0,\infty)</m>
+        </cell>
+
+        <cell>
+
+          <answer name="answer006">
+
+            <shortDescription>
+              Range of the logarithmic function.
+            </shortDescription>
+
+            <description>
+              Use interval notation.
+            </description>
+
+            (-infinity,infinity)
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x</m>-intercept
+        </cell>
+
+        <cell endBorder="minor">
+          DNE
+        </cell>
+
+        <cell>
+
+          <answer name="answer007">
+
+            <shortDescription>
+              Logarithmic function x-intercept.
+            </shortDescription>
+
+            <description>
+              Enter an ordered pair.
+            </description>
+
+            (1,0)
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>y</m>-intercept
+        </cell>
+
+        <cell endBorder="minor">
+          <m>(0,1)</m>
+        </cell>
+
+        <cell>
+
+          <answer name="answer008" type="text" caseInsensitiveMatch>
+
+            <shortDescription>
+              Logarithmic function y-intercept.
+            </shortDescription>
+
+            DNE
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          Asymptote
+        </cell>
+
+        <cell endBorder="minor">
+          <m>y=0</m>
+        </cell>
+
+        <cell>
+
+          <answer name="answer009">
+
+            <shortDescription>
+              Equation of the logarithmic asymptote.
+            </shortDescription>
+
+            x=0
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+  </conditionalContent>
+
+</section>
+  <section boxed>
+
+  <title>Comparing Logarithmic Functions</title>
+
+  <setup>
+
+    <selectFromSequence name="compareLogBase"
+      from="2" to="3"/>
+
+    <math name="compareLogReciprocal" simplify>
+      1/$compareLogBase
+    </math>
+
+    <number name="compareLogSquare">
+      $compareLogBase^2
+    </number>
+
+  </setup>
+
+  <p>
+    Consider the following logarithmic functions.
+  </p>
+
+  <md>
+
+    <mrow>
+      f(x)&amp;=\log_{$compareLogBase}(x)
+    </mrow>
+
+    <mrow>
+      g(x)&amp;=
+      \log_{\frac{1}{$compareLogBase}}(x)
+    </mrow>
+
+  </md>
+
+  <p>
+    Complete the table using the definition
+    of a logarithm.
+  </p>
+
+  <tabular
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor"><m>x</m></cell>
+
+      <cell endBorder="minor"><m>f(x)</m></cell>
+
+      <cell><m>g(x)</m></cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>$compareLogReciprocal</m>
+      </cell>
+
+      <cell endBorder="minor">
+        <answer name="compareLogFOne">
+
+          <shortDescription>
+            First output of f.
+          </shortDescription>
+
+          -1
+
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="compareLogGOne">
+
+          <shortDescription>
+            First output of g.
+          </shortDescription>
+
+          1
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">1</cell>
+
+      <cell endBorder="minor">
+        <answer name="compareLogFTwo">
+
+          <shortDescription>f of one.</shortDescription>
+
+          0
+
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="compareLogGTwo">
+
+          <shortDescription>g of one.</shortDescription>
+
+          0
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        $compareLogBase
+      </cell>
+
+      <cell endBorder="minor">
+        <answer name="compareLogFThree">
+
+          <shortDescription>
+            Third output of f.
+          </shortDescription>
+
+          1
+
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="compareLogGThree">
+
+          <shortDescription>
+            Third output of g.
+          </shortDescription>
+
+          -1
+
+        </answer>
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">
+        $compareLogSquare
+      </cell>
+
+      <cell endBorder="minor">
+        <answer name="compareLogFFour">
+
+          <shortDescription>
+            Fourth output of f.
+          </shortDescription>
+
+          2
+
+        </answer>
+      </cell>
+
+      <cell>
+        <answer name="compareLogGFour">
+
+          <shortDescription>
+            Fourth output of g.
+          </shortDescription>
+
+          -2
+
+        </answer>
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <conditionalContent name="compareLogCharacteristics"
+    condition="
+
+      $compareLogFOne.creditAchieved=1
+      and $compareLogGOne.creditAchieved=1
+
+      and $compareLogFTwo.creditAchieved=1
+      and $compareLogGTwo.creditAchieved=1
+
+      and $compareLogFThree.creditAchieved=1
+      and $compareLogGThree.creditAchieved=1
+
+      and $compareLogFFour.creditAchieved=1
+      and $compareLogGFour.creditAchieved=1">
+
+    <sideBySide widths="48% 48%">
+
+      <stack>
+
+        <title>Base Greater Than One</title>
+
+        <graph
+          size="small"
+          xMin="-2" xMax="10"
+          yMin="-5" yMax="5"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            An increasing logarithmic function
+            passing through (1,0).
+            The graph approaches the vertical
+            asymptote x equals zero.
+          </shortDescription>
+
+          <function domain="(0,infinity)"
+            styleNumber="1">
+
+            ln(x)/ln($compareLogBase)
+
+          </function>
+
+          <line
+            styleNumber="3"
+            lineStyle="dashed"
+            draggable="false">
+
+            x=0
+
+          </line>
+
+          <point coords="(1,0)" fixed/>
+
+          <point
+            coords="($compareLogBase,1)"
+            fixed/>
+
+        </graph>
+
+      </stack>
+
+      <stack>
+
+        <title>Base Between Zero and One</title>
+
+        <graph
+          size="small"
+          xMin="-2" xMax="10"
+          yMin="-5" yMax="5"
+          grid="1 1"
+          fixAxes="true"
+          showNavigation="false">
+
+          <shortDescription>
+            A decreasing logarithmic function
+            passing through (1,0).
+            The graph approaches the vertical
+            asymptote x equals zero.
+          </shortDescription>
+
+          <function domain="(0,infinity)"
+            styleNumber="2">
+
+            ln(x)/ln($compareLogReciprocal)
+
+          </function>
+
+          <line
+            styleNumber="3"
+            lineStyle="dashed"
+            draggable="false">
+
+            x=0
+
+          </line>
+
+          <point coords="(1,0)" fixed/>
+
+          <point
+            coords="($compareLogBase,-1)"
+            fixed/>
+
+        </graph>
+
+      </stack>
+
+    </sideBySide>
+
+    <p>
+      <answer name="answer010">
+
+        <choiceInput inline>
+
+          <label>
+            When <m>b>1</m>, the parent
+            logarithmic function is
+          </label>
+
+          <choice credit="1">increasing</choice>
+
+          <choice>decreasing</choice>
+
+        </choiceInput>
+
+      </answer>.
+
+    </p>
+
+    <p>
+      <answer name="answer011">
+
+        <choiceInput inline>
+
+          <label>
+            When <m>0&lt;b&lt;1</m>, the parent
+            logarithmic function is
+          </label>
+
+          <choice>increasing</choice>
+
+          <choice credit="1">decreasing</choice>
+
+        </choiceInput>
+
+      </answer>.
+
+    </p>
+
+    <p>
+      Complete the comparison of their end behavior.
+      Type infinity when appropriate.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">Input behavior</cell>
+
+        <cell endBorder="minor">
+          <m>f(x)\to</m>
+        </cell>
+
+        <cell>
+          <m>g(x)\to</m>
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          <m>x\to0^+</m>
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer012">
+
+            <shortDescription>
+              Left boundary behavior of f.
+            </shortDescription>
+
+            -infinity
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer013">
+
+            <shortDescription>
+              Left boundary behavior of g.
+            </shortDescription>
+
+            infinity
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          <m>x\to\infty</m>
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer014">
+
+            <shortDescription>
+              Right end behavior of f.
+            </shortDescription>
+
+            infinity
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer015">
+
+            <shortDescription>
+              Right end behavior of g.
+            </shortDescription>
+
+            -infinity
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      <answer name="answer016">
+
+        <choiceInput inline>
+
+          <label>
+            These two logarithmic graphs
+            are reflections across the
+          </label>
+
+          <choice credit="1">x-axis</choice>
+
+          <choice>y-axis</choice>
+
+          <choice><m>y=x</m> line</choice>
+
+        </choiceInput>
+
+      </answer>.
+
+    </p>
+
+  </conditionalContent>
+
+</section>
+   <aside>
+
+    <title>The Domain Restriction</title>
+
+    <p>
+      The argument of a real logarithm
+      must be strictly positive.
+    </p>
+
+    <p>
+      For a function of the form
+      <m>f(x)=\log_b(u(x))</m>,
+      find the domain by solving
+    </p>
+
+    <me>u(x)>0</me>
+
+    <p>
+      Also preserve any existing restrictions
+      on the expression <m>u(x)</m>.
+      Zero and negative arguments are not permitted.
+    </p>
+
+  </aside>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+  </ul>
+
+</aside>
+  <problems boxed>
+
+  <title>Determining Logarithmic Domains</title>
+
+ 
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="logDomainOneA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="logDomainOneH"
+        from="-4" to="4" exclude="0"/>
+
+      <math name="logDomainOneArg"
+        expand simplify="numbersPreserveOrder">
+
+        $logDomainOneA*(x-$logDomainOneH)
+
+      </math>
+
+    </setup>
+
+    <p>
+      Determine the domain of the function.
+    </p>
+
+    <me>f(x)=\ln($logDomainOneArg)</me>
+
+    <p>
+      <answer name="answer017">
+
+        <label>
+          Write the inequality that the argument
+          must satisfy.
+        </label>
+
+        $logDomainOneArg > 0
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer018">
+
+        <label>Solution of the inequality:</label>
+
+        x > $logDomainOneH
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer019">
+
+        <label>Domain:</label>
+
+        <description>
+          Enter your answer using interval notation.
+        </description>
+
+        ($logDomainOneH,infinity)
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="logDomainTwoA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="logDomainTwoH"
+        from="-4" to="4" exclude="0"/>
+
+      <math name="logDomainTwoArg"
+        expand simplify="numbersPreserveOrder">
+
+        -$logDomainTwoA*(x-$logDomainTwoH)
+
+      </math>
+
+    </setup>
+
+    <p>
+      Determine the domain of the function.
+    </p>
+
+    <me>g(x)=\log($logDomainTwoArg)</me>
+
+    <p>
+      <answer name="answer020">
+
+        <label>
+          Write the inequality that the argument
+          must satisfy.
+        </label>
+
+        $logDomainTwoArg > 0
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer021">
+
+        <label>Solution of the inequality:</label>
+
+        x &lt; $logDomainTwoH
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer022">
+
+        <label>Domain:</label>
+
+        <description>
+          Use interval notation.
+        </description>
+
+        (-infinity,$logDomainTwoH)
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="logDomainThreeL"
+        from="-5" to="-1"/>
+
+      <selectFromSequence name="logDomainThreeR"
+        from="1" to="5"/>
+
+      <math name="logDomainThreeArg"
+        expand simplify="numbersPreserveOrder">
+
+        (x-$logDomainThreeL)(x-$logDomainThreeR)
+
+      </math>
+
+    </setup>
+
+    <p>
+      Determine the domain of the function.
+    </p>
+
+    <me>h(x)=\ln($logDomainThreeArg)</me>
+
+    <p>
+      Use factoring and sign analysis
+      to determine where the argument
+      is strictly positive.
+    </p>
+
+    <p>
+      <answer name="answer023">
+
+        <label>
+          Boundary values of the inequality:
+        </label>
+
+        <description>
+          Enter all x-values separated by commas.
+        </description>
+
+        <award unorderedCompare>
+          $logDomainThreeL,$logDomainThreeR
+        </award>
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer024">
+
+        <mathInput unionFromU>
+
+          <label>Domain:</label>
+
+          <description>
+            Use interval notation.
+            Type uppercase U for union and
+            infinity for the infinity symbol.
+          </description>
+
+        </mathInput>
+
+        <award>
+
+          (-infinity,$logDomainThreeL)
+          union
+          ($logDomainThreeR,infinity)
+
+        </award>
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="logDomainFourL"
+        from="-5" to="-1"/>
+
+      <selectFromSequence name="logDomainFourR"
+        from="1" to="5"/>
+
+      <math name="logDomainFourNum"
+        simplify="numbersPreserveOrder">
+
+        x-$logDomainFourL
+
+      </math>
+
+      <math name="logDomainFourDen"
+        simplify="numbersPreserveOrder">
+
+        x-$logDomainFourR
+
+      </math>
+
+    </setup>
+
+    <p>
+      Determine the domain of the function.
+    </p>
+
+    <me>
+      p(x)=\ln
+      \left(
+        \frac{$logDomainFourNum}
+        {$logDomainFourDen}
+      \right)
+    </me>
+
+    <p>
+      Consider both the restriction from the
+      denominator and the requirement that
+      the entire logarithmic argument be positive.
+    </p>
+
+    <p>
+      <answer name="answer025">
+
+        <mathInput unionFromU>
+
+          <label>Domain:</label>
+
+          <description>
+            Use interval notation.
+            Type uppercase U for union and
+            infinity for the infinity symbol.
+          </description>
+
+        </mathInput>
+
+        <award>
+
+          (-infinity,$logDomainFourL)
+          union
+          ($logDomainFourR,infinity)
+
+        </award>
+
+      </answer>
+    </p>
+
+  </problem>
+
+</problems>
+  <section boxed>
+
+  <title>Exploring Logarithmic Transformations</title>
+<aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+  </ul>
+
+</aside>
+  <p>
+    Consider the parent function
+    <m>f(x)=\log_2(x)</m> and the transformed function
+  </p>
+
+  <me>g(x)=a\log_2(s(x-h))+k</me>
+
+  <p>
+    Change the parameters below to investigate
+    their effects on the logarithmic graph.
+  </p>
+
+  <sideBySide widths="40% 56%">
+
+    <stack>
+
+      <mathInput name="exploreLogA" prefill="1">
+
+        <label><m>a=</m></label>
+
+        <description>
+          Vertical scaling and reflection.
+          Use a nonzero value.
+        </description>
+
+      </mathInput>
+
+      <mathInput name="exploreLogS" prefill="1">
+
+        <label><m>s=</m></label>
+
+        <description>
+          Use 1 or negative 1.
+        </description>
+
+      </mathInput>
+
+      <mathInput name="exploreLogH" prefill="0">
+
+        <label><m>h=</m></label>
+
+        <description>
+          Horizontal translation.
+        </description>
+
+      </mathInput>
+
+      <mathInput name="exploreLogK" prefill="0">
+
+        <label><m>k=</m></label>
+
+        <description>
+          Vertical translation.
+        </description>
+
+      </mathInput>
+
+      <math name="exploreLogArgument"
+        simplify="numbersPreserveOrder">
+
+        $exploreLogS*(x-$exploreLogH)
+
+      </math>
+
+      <p>Current transformed function:</p>
+
+      <me>
+
+        g(x)=$exploreLogA
+        \log_2($exploreLogArgument)
+        +$exploreLogK
+
+      </me>
+
+    </stack>
+
+    <stack>
+
+      <graph
+        size="small"
+        xMin="-8" xMax="8"
+        yMin="-6" yMax="6"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          The parent logarithmic function
+          and a transformed logarithmic function.
+          Changing the parameters moves or reflects
+          the graph and changes its vertical
+          asymptote.
+        </shortDescription>
+
+        <function
+          domain="(0,infinity)"
+          styleNumber="1">
+
+          ln(x)/ln(2)
+
+        </function>
+
+        <function styleNumber="2">
+
+          $exploreLogA*
+          ln($exploreLogS*(x-$exploreLogH))/
+          ln(2)
+          +$exploreLogK
+
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false">
+
+          x=$exploreLogH
+
+        </line>
+
+        <point
+          coords="($exploreLogH+$exploreLogS,
+            $exploreLogK)"
+          fixed
+          styleNumber="2">
+
+          <label>P</label>
+
+        </point>
+
+      </graph>
+
+    </stack>
+
+  </sideBySide>
+
+  <problems>
+
+    <title>Investigate the Transformations</title>
+
+    <problem>
+
+      <p>
+        Set <m>a=1,\;s=1,\;h=3,\;k=0</m>.
+      </p>
+
+      <p>
+        <answer name="answer026">
+
+          <choiceInput inline>
+
+            <label>The parent graph shifts</label>
+
+            <choice>left</choice>
+
+            <choice credit="1">right</choice>
+
+          </choiceInput>
+
+        </answer>
+
+        by
+
+        <answer name="answer027">
+
+          <shortDescription>
+            Number of units of horizontal translation.
+          </shortDescription>
+
+          3
+
+        </answer>
+
+        units.
+      </p>
+
+      <p>
+        <answer name="answer028">
+
+          <label>New vertical asymptote:</label>
+
+          x=3
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer029">
+
+          <label>New domain:</label>
+
+          <description>Use interval notation.</description>
+
+          (3,infinity)
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <p>
+        Set <m>a=1,\;s=1,\;h=0,\;k=2</m>.
+      </p>
+
+      <p>
+        <answer name="answer030">
+
+          <choiceInput inline>
+
+            <label>The parent graph shifts</label>
+
+            <choice credit="1">up</choice>
+
+            <choice>down</choice>
+
+          </choiceInput>
+
+        </answer>
+
+        by
+
+        <answer name="answer031">
+
+          <shortDescription>
+            Number of units of vertical translation.
+          </shortDescription>
+
+          2
+
+        </answer>
+
+        units.
+
+      </p>
+
+      <p>
+        <answer name="answer032">
+
+          <label>Domain:</label>
+
+          (0,infinity)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer033">
+
+          <label>Range:</label>
+
+          (-infinity,infinity)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer034">
+
+          <label>Vertical asymptote:</label>
+
+          x=0
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <p>
+        Set <m>a=-1,\;s=1,\;h=0,\;k=0</m>.
+      </p>
+
+      <p>
+        <answer name="answer035">
+
+          <choiceInput inline>
+
+            <label>The parent graph is reflected across the</label>
+
+            <choice credit="1">x-axis</choice>
+
+            <choice>y-axis</choice>
+
+          </choiceInput>
+
+        </answer>.
+
+      </p>
+
+      <p>
+        <answer name="answer036">
+
+          <choiceInput inline>
+
+            <label>The reflected function is</label>
+
+            <choice>increasing</choice>
+
+            <choice credit="1">decreasing</choice>
+
+          </choiceInput>
+
+        </answer>.
+
+      </p>
+
+      <p>
+        <answer name="answer037">
+
+          <label>Domain:</label>
+
+          (0,infinity)
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <p>
+        Set <m>a=1,\;s=-1,\;h=0,\;k=0</m>.
+      </p>
+
+      <p>
+        <answer name="answer038">
+
+          <choiceInput inline>
+
+            <label>The parent graph is reflected across the</label>
+
+            <choice>x-axis</choice>
+
+            <choice credit="1">y-axis</choice>
+
+          </choiceInput>
+
+        </answer>.
+
+      </p>
+
+      <p>
+        <answer name="answer039">
+
+          <label>New domain:</label>
+
+          (-infinity,0)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer040">
+
+          <label>New <m>x</m>-intercept:</label>
+
+          <description>
+            Enter an ordered pair.
+          </description>
+
+          (-1,0)
+
+        </answer>
+      </p>
+
+    </problem>
+
+  </problems>
+
+  <aside>
+
+    <title>Connecting Transformations and Domain</title>
+
+    <me>g(x)=a\log_b(s(x-h))+k</me>
+
+    <p>
+      The domain is determined by solving
+    </p>
+
+    <me>s(x-h)>0</me>
+
+    <p>
+      The vertical asymptote is
+    </p>
+
+    <me>x=h</me>
+
+    <p>
+      Horizontal translations and horizontal
+      reflections affect the domain.
+      Vertical translations and vertical
+      scaling do not change the domain.
+    </p>
+
+    <p>
+      The parent point <m>(1,0)</m> becomes
+      <m>(h+s,k)</m> when s is either 1 or -1.
+    </p>
+
+  </aside>
+
+</section>
+  <problems boxed>
+
+  <title>Putting It All Together</title>
+
+  <repeatForSequence name="finalLogPractice"
+    from="1"
+    to="2"
+    valueName="finalLogCase"
+    asList="false">
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="finalLogA"
+          from="1" to="2"/>
+
+        <selectFromSequence name="finalLogB"
+          from="2" to="3"/>
+
+        <selectFromSequence name="finalLogOffset"
+          from="-1" to="2" step="3"/>
+
+        <number name="finalLogS">
+          3-2*$finalLogCase
+        </number>
+
+        <number name="finalLogH">
+          $finalLogS*$finalLogOffset
+        </number>
+
+        <number name="finalLogK">
+          -$finalLogA
+        </number>
+
+        <math name="finalLogGraphArgument"
+          expand simplify="numbersPreserveOrder">
+
+          $finalLogS*(x-$finalLogH)
+
+        </math>
+
+        <math name="finalLogCoefficient"
+          simplify="numbersPreserveOrder">
+
+          $finalLogA
+
+        </math>
+
+        <number name="finalLogRightSide">
+          2-$finalLogCase
+        </number>
+
+        <number name="finalLogLeftSide">
+          $finalLogCase-1
+        </number>
+
+        <number name="finalLogHasYint">
+          (2-$finalLogOffset)/3
+        </number>
+
+        <number name="finalLogNoYint">
+          1-$finalLogHasYint
+        </number>
+
+        <number name="finalLogZero">
+          $finalLogH+
+          $finalLogS*$finalLogB
+        </number>
+
+        <number name="finalLogPointXOne">
+          $finalLogH+$finalLogS
+        </number>
+
+        <number name="finalLogPointYOne">
+          $finalLogK
+        </number>
+
+        <number name="finalLogPointXTwo">
+          $finalLogZero
+        </number>
+
+        <number name="finalLogPointYTwo">
+          0
+        </number>
+
+        <boolean name="finalLogHideCurve">
+
+          $finalLogP.x=$finalLogQ.x
+
+          or
+
+          $finalLogP.y=$finalLogQ.y
+
+          or
+
+          ($finalLogP.x-$finalLogC.x)*
+          ($finalLogQ.x-$finalLogC.x)
+          &lt;=0
+
+        </boolean>
+
+      </setup>
+
+      <p>
+        Consider the logarithmic function.
+      </p>
+
+      <me>
+
+        f(x)=$finalLogCoefficient
+        \log_{$finalLogB}
+        ($finalLogGraphArgument)
+        +($finalLogK)
+
+      </me>
+
+      <p>
+        Analyze the function algebraically
+        before constructing the graph.
+      </p>
+
+      <sideBySide widths="48% 48%">
+
+        <stack>
+
+          <title>Domain and Range</title>
+
+          <p>
+            <answer name="answer041">
+
+              <label>Domain:</label>
+
+              <description>
+                Use interval notation.
+                Type infinity when appropriate.
+              </description>
+
+              <award credit="$finalLogRightSide">
+                ($finalLogH,infinity)
+              </award>
+
+              <award credit="$finalLogLeftSide">
+                (-infinity,$finalLogH)
+              </award>
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="answer042">
+
+              <label>Range:</label>
+
+              <description>
+                Use interval notation.
+              </description>
+
+              (-infinity,infinity)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="answer043">
+
+              <label>Vertical asymptote:</label>
+
+              <description>
+                Enter the complete equation.
+              </description>
+
+              x=$finalLogH
+
+            </answer>
+          </p>
+
+        </stack>
+
+        <stack>
+
+          <title>Zeros and Intercepts</title>
+
+          <p>
+            <answer name="answer044">
+
+              <label>Zero of the function:</label>
+
+              <description>
+                Enter the x-value for which f(x)=0.
+              </description>
+
+              $finalLogZero
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="answer045">
+
+              <label><m>x</m>-intercept:</label>
+
+              <description>
+                Enter an ordered pair.
+              </description>
+
+              ($finalLogZero,0)
+
+            </answer>
+          </p>
+
+          <p>
+            <answer name="finalLogYintCheck">
+
+              <choiceInput inline>
+
+                <label>Does a <m>y</m>-intercept exist?</label>
+
+                <choice credit="$finalLogHasYint">
+                  Yes
+                </choice>
+
+                <choice credit="$finalLogNoYint">
+                  No
+                </choice>
+
+              </choiceInput>
+
+            </answer>
+          </p>
+
+          <conditionalContent name="finalLogYintContent"
+            condition="
+              $finalLogYintCheck.creditAchieved=1
+              and $finalLogHasYint=1">
+
+            <p>
+              <answer name="answer046">
+
+                <label><m>y</m>-intercept:</label>
+
+                <description>
+                  Enter an ordered pair.
+                </description>
+
+                (0,$finalLogK)
+
+              </answer>
+            </p>
+
+          </conditionalContent>
+
+          <conditionalContent
+            condition="
+              $finalLogYintCheck.creditAchieved=1
+              and $finalLogNoYint=1">
+
+            <p>
+              The <m>y</m>-intercept does not exist
+              because zero is outside the domain.
+            </p>
+
+          </conditionalContent>
+
+        </stack>
+
+      </sideBySide>
+
+      <p>
+        <answer name="answer047">
+
+          <choiceInput inline>
+
+            <label>The function is</label>
+
+            <choice credit="$finalLogRightSide">
+              increasing
+            </choice>
+
+            <choice credit="$finalLogLeftSide">
+              decreasing
+            </choice>
+
+          </choiceInput>
+
+        </answer>
+
+        over its entire domain.
+      </p>
+
+      <p>
+        Determine the positive and negative
+        intervals of the function.
+      </p>
+
+      <p>
+        <answer name="answer048">
+
+          <label>
+            Interval where <m>f(x)>0</m>:
+          </label>
+
+          <description>
+            Use interval notation.
+          </description>
+
+          <award credit="$finalLogRightSide">
+            ($finalLogZero,infinity)
+          </award>
+
+          <award credit="$finalLogLeftSide">
+            (-infinity,$finalLogZero)
+          </award>
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer049">
+
+          <label>
+            Interval where <m>f(x)&lt;0</m>:
+          </label>
+
+          <description>
+            Use interval notation.
+          </description>
+
+          <award credit="$finalLogRightSide">
+            ($finalLogH,$finalLogZero)
+          </award>
+
+          <award credit="$finalLogLeftSide">
+            ($finalLogZero,$finalLogH)
+          </award>
+
+        </answer>
+      </p>
+
+      <p>
+        Determine the end behavior of the function.
+      </p>
+
+      <conditionalContent name="finalLogRightEndContent"
+        condition="$finalLogRightSide=1">
+
+        <p>
+          <answer name="answer050">
+
+            <label>
+              As <m>x\to$finalLogH^+</m>,
+              <m>f(x)\to</m>
+            </label>
+
+            <description>
+              Type infinity when appropriate.
+            </description>
+
+            -infinity
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer051">
+
+            <label>
+              As <m>x\to\infty</m>,
+              <m>f(x)\to</m>
+            </label>
+
+            infinity
+
+          </answer>
+        </p>
+
+      </conditionalContent>
+
+      <conditionalContent name="finalLogLeftEndContent"
+        condition="$finalLogLeftSide=1">
+
+        <p>
+          <answer name="answer052">
+
+            <label>
+              As <m>x\to$finalLogH^-</m>,
+              <m>f(x)\to</m>
+            </label>
+
+            <description>
+              Type infinity when appropriate.
+            </description>
+
+            -infinity
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer053">
+
+            <label>
+              As <m>x\to-\infty</m>,
+              <m>f(x)\to</m>
+            </label>
+
+            infinity
+
+          </answer>
+        </p>
+
+      </conditionalContent>
+
+      <p>
+        Calculate two points to construct
+        the logarithmic graph.
+      </p>
+
+      <p>
+        <answer name="answer054">
+
+          <label>
+            <m>f($finalLogPointXOne)=</m>
+          </label>
+
+          $finalLogPointYOne
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer055">
+
+          <label>
+            <m>f($finalLogPointXTwo)=</m>
+          </label>
+
+          $finalLogPointYTwo
+
+        </answer>
+      </p>
+
+      <p>
+        Construct the graph using the
+        information you determined.
+      </p>
+
+      <graph
+        size="medium"
+        xMin="-8" xMax="8"
+        yMin="-7" yMax="7"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An interactive logarithmic graph
+          constructed using three movable points.
+          Point C determines the vertical asymptote.
+          Points P and Q determine the position
+          and shape of the logarithmic curve.
+        </shortDescription>
+
+        <point name="finalLogC"
+          coords="(0,-5)"
+          draggable="true"
+          styleNumber="3"
+          showCoordsWhenDragging="true">
+
+          <label>C</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false">
+
+          x=$finalLogC.x
+
+        </line>
+
+        <point name="finalLogP"
+          coords="(1,1)"
+          draggable="true"
+          styleNumber="2"
+          showCoordsWhenDragging="true">
+
+          <label>P</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <point name="finalLogQ"
+          coords="(2,2)"
+          draggable="true"
+          styleNumber="2"
+          showCoordsWhenDragging="true">
+
+          <label>Q</label>
+
+          <constrainToGrid/>
+
+        </point>
+
+        <function
+          hide="$finalLogHideCurve"
+          styleNumber="1">
+
+          $finalLogP.y
+
+          +
+
+          ($finalLogQ.y-$finalLogP.y)
+
+          *
+
+          ln(
+            (x-$finalLogC.x)/
+            ($finalLogP.x-$finalLogC.x)
+          )
+
+          /
+
+          ln(
+            ($finalLogQ.x-$finalLogC.x)/
+            ($finalLogP.x-$finalLogC.x)
+          )
+
+        </function>
+
+      </graph>
+
+      <conditionalContent
+        condition="$finalLogHideCurve">
+
+        <p>
+          Points P and Q must have different
+          x-values and different y-values.
+          Both points must lie on the same
+          side of the vertical asymptote.
+        </p>
+
+      </conditionalContent>
+
+      <answer name="finalLogConstruction">
+
+        <shortDescription>
+          Check the position of the vertical
+          asymptote and both points on the
+          logarithmic curve.
+        </shortDescription>
+
+        <award>
+
+          <when>
+
+            $finalLogC.x=$finalLogH
+
+            and
+
+            $finalLogP.x=$finalLogPointXOne
+
+            and
+
+            $finalLogP.y=$finalLogPointYOne
+
+            and
+
+            $finalLogQ.x=$finalLogPointXTwo
+
+            and
+
+            $finalLogQ.y=$finalLogPointYTwo
+
+          </when>
+
+        </award>
+
+      </answer>
+
+    </problem>
+
+  </repeatForSequence>
+<problem>
+
+  <setup>
+
+    <!-- Graph A parameters -->
+
+    <selectFromSequence name="identifyLogABase"
+      from="2" to="3"/>
+
+    <selectFromSequence name="identifyLogAH"
+      from="-3" to="3" exclude="0"/>
+
+    <selectFromSequence name="identifyLogAK"
+      from="-2" to="2" exclude="0"/>
+
+    <math name="identifyLogAArgument"
+      simplify="numbersPreserveOrder">
+
+      x-$identifyLogAH
+
+    </math>
+
+    <number name="identifyLogAPX">
+      $identifyLogAH+1
+    </number>
+
+    <number name="identifyLogAQX">
+      $identifyLogAH+$identifyLogABase
+    </number>
+
+    <number name="identifyLogAQY">
+      $identifyLogAK+1
+    </number>
+
+    <!-- Graph B parameters -->
+
+    <selectFromSequence name="identifyLogBBase"
+      from="2" to="3"/>
+
+    <selectFromSequence name="identifyLogBH"
+      from="-3" to="3" exclude="0"/>
+
+    <selectFromSequence name="identifyLogBK"
+      from="-2" to="2" exclude="0"/>
+
+    <math name="identifyLogBArgument"
+      simplify="numbersPreserveOrder">
+
+      $identifyLogBH-x
+
+    </math>
+
+    <number name="identifyLogBPX">
+      $identifyLogBH-1
+    </number>
+
+    <number name="identifyLogBQX">
+      $identifyLogBH-$identifyLogBBase
+    </number>
+
+    <number name="identifyLogBQY">
+      $identifyLogBK+1
+    </number>
+
+  </setup>
+
+  <p>
+    Use the given logarithmic graphs to write
+    the corresponding function equations.
+    Examine the vertical asymptote and the
+    marked points on each graph.
+  </p>
+
+  <p>
+    Express each function in the form
+  </p>
+
+  <me>
+    f(x)=\log_b(u(x))+k
+  </me>
+
+  <sideBySide widths="48% 48%">
+
+    <stack>
+
+      <title>Graph A</title>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-5" yMax="5"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          An increasing logarithmic function.
+          Its vertical asymptote is
+          x equals $identifyLogAH.
+          Point P is located at
+          ($identifyLogAPX,$identifyLogAK).
+          Point Q is located at
+          ($identifyLogAQX,$identifyLogAQY).
+        </shortDescription>
+
+        <function
+          domain="($identifyLogAH,infinity)"
+          styleNumber="1">
+
+          ln(x-$identifyLogAH)/
+          ln($identifyLogABase)
+          +$identifyLogAK
+
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false">
+
+          x=$identifyLogAH
+
+        </line>
+
+        <point
+          coords="($identifyLogAPX,$identifyLogAK)"
+          fixed
+          styleNumber="2">
+
+          <label>P</label>
+
+        </point>
+
+        <point
+          coords="($identifyLogAQX,$identifyLogAQY)"
+          fixed
+          styleNumber="2">
+
+          <label>Q</label>
+
+        </point>
+
+      </graph>
+
+      <p>
+        <m>P=($identifyLogAPX,$identifyLogAK)</m>
+      </p>
+
+      <p>
+        <m>Q=($identifyLogAQX,$identifyLogAQY)</m>
+      </p>
+
+      <answer name="identifyLogAAnswer">
+
+        <mathInput name="identifyLogAUserBase">
+
+          <label>Base:</label>
+
+        </mathInput>
+
+        <mathInput name="identifyLogAUserArgument">
+
+          <label>Argument:</label>
+
+          <description>
+            Enter an expression involving x.
+          </description>
+
+        </mathInput>
+
+        <mathInput name="identifyLogAUserK">
+
+          <label>Vertical translation:</label>
+
+        </mathInput>
+
+        <award>
+
+          <when>
+
+            $identifyLogAUserBase=$identifyLogABase
+
+            and
+
+            $identifyLogAUserArgument=
+            $identifyLogAArgument
+
+            and
+
+            $identifyLogAUserK=$identifyLogAK
+
+          </when>
+
+        </award>
+
+      </answer>
+
+      <p>Your function:</p>
+
+      <me>
+
+        f(x)=
+        \log_{$identifyLogAUserBase}
+        \left($identifyLogAUserArgument\right)
+        +($identifyLogAUserK)
+
+      </me>
+
+    </stack>
+
+
+    <stack>
+
+      <title>Graph B</title>
+
+      <graph
+        size="small"
+        xMin="-7" xMax="7"
+        yMin="-5" yMax="5"
+        grid="1 1"
+        fixAxes="true"
+        showNavigation="false">
+
+        <shortDescription>
+          A decreasing logarithmic function.
+          Its vertical asymptote is
+          x equals $identifyLogBH.
+          Point P is located at
+          ($identifyLogBPX,$identifyLogBK).
+          Point Q is located at
+          ($identifyLogBQX,$identifyLogBQY).
+        </shortDescription>
+
+        <function
+          domain="(-infinity,$identifyLogBH)"
+          styleNumber="1">
+
+          ln($identifyLogBH-x)/
+          ln($identifyLogBBase)
+          +$identifyLogBK
+
+        </function>
+
+        <line
+          lineStyle="dashed"
+          styleNumber="3"
+          draggable="false">
+
+          x=$identifyLogBH
+
+        </line>
+
+        <point
+          coords="($identifyLogBPX,$identifyLogBK)"
+          fixed
+          styleNumber="2">
+
+          <label>P</label>
+
+        </point>
+
+        <point
+          coords="($identifyLogBQX,$identifyLogBQY)"
+          fixed
+          styleNumber="2">
+
+          <label>Q</label>
+
+        </point>
+
+      </graph>
+
+      <p>
+        <m>P=($identifyLogBPX,$identifyLogBK)</m>
+      </p>
+
+      <p>
+        <m>Q=($identifyLogBQX,$identifyLogBQY)</m>
+      </p>
+
+      <answer name="identifyLogBAnswer">
+
+        <mathInput name="identifyLogBUserBase">
+
+          <label>Base:</label>
+
+        </mathInput>
+
+        <mathInput name="identifyLogBUserArgument">
+
+          <label>Argument:</label>
+
+          <description>
+            Enter an expression involving x.
+          </description>
+
+        </mathInput>
+
+        <mathInput name="identifyLogBUserK">
+
+          <label>Vertical translation:</label>
+
+        </mathInput>
+
+        <award>
+
+          <when>
+
+            $identifyLogBUserBase=$identifyLogBBase
+
+            and
+
+            $identifyLogBUserArgument=
+            $identifyLogBArgument
+
+            and
+
+            $identifyLogBUserK=$identifyLogBK
+
+          </when>
+
+        </award>
+
+      </answer>
+
+      <p>Your function:</p>
+
+      <me>
+
+        g(x)=
+        \log_{$identifyLogBUserBase}
+        \left($identifyLogBUserArgument\right)
+        +($identifyLogBUserK)
+
+      </me>
+
+    </stack>
+
+  </sideBySide>
+
+
+</problem>
+</problems>
+</document>

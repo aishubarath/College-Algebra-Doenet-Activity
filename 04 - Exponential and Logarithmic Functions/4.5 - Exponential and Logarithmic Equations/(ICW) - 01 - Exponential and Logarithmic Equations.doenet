@@ -1,0 +1,2181 @@
+<document>
+  <title>Exponential and Logarithmic Equations</title>
+<stylePalette palette="okabeIto" />
+<section boxed>
+  <title>Learning Target</title>
+
+  <p>
+    I can solve exponential and logarithmic equations
+    using equivalent bases, logarithmic properties,
+    and inverse relationships, and apply these equations
+    to real-world growth and decay situations.
+  </p>
+</section>
+<aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+    <li>
+      To enter an exponent, type <c>^</c>.
+      For example, to enter <m>2^x</m>,
+      type <c>2^x</c>.
+    </li>
+
+    <li>
+      For an exponent containing multiple terms,
+      enter the entire expression in the exponent.
+      Example: <m>3^{x-2}</m>.
+      Use the right arrow key to exit the exponent.
+    </li>
+
+    <li>
+      To enter a logarithm with a specified base,
+      type <c>log</c> followed by an underscore
+      (<c>_</c>) and the base.
+      Use the right arrow key to exit the base
+      before entering the argument.
+      Example: <m>\log_2(x)</m>.
+    </li>
+
+    <li>
+      Give exact answers unless the problem
+      specifically requests a decimal approximation.
+    </li>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+  </ul>
+
+</aside>
+
+  <problem boxed>
+<title>Solving Exponential Equations Using Like Bases</title>
+    <setup>
+
+      <selectFromSequence name="likeBase"
+        from="2" to="3"/>
+
+      <selectFromSequence name="likeShift"
+        from="1" to="3"/>
+
+      <number name="likeLeft">
+        $likeBase^2
+      </number>
+
+      <number name="likeRight">
+        $likeBase^3
+      </number>
+
+      <number name="likeSolution">
+        3*$likeShift
+      </number>
+
+    </setup>
+
+    <p>Consider the exponential equation: <m>
+      $likeLeft^x=$likeRight^{x-$likeShift}
+    </m>.</p>
+
+    <p>
+      Express both numerical bases as powers
+      of the same smallest integer base greater than one.
+    </p>
+
+    <p>
+      <answer name="answer001">
+        <label>Common base:</label>
+        $likeBase
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer002">
+        <label>
+          <m>$likeLeft=$likeBase^{\square}</m>
+          Exponent:
+        </label>
+        2
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer003">
+        <label>
+          <m>$likeRight=$likeBase^{\square}</m>
+          Exponent:
+        </label>
+        3
+      </answer>
+    </p>
+
+    <p>
+      Rewrite the original equation using
+      the common base.
+    </p>
+
+    <me>
+      ($likeBase^2)^x
+      =
+      ($likeBase^3)^{x-$likeShift}
+    </me>
+
+    <p>
+      Apply the power rule for exponents.
+      Since the bases are equal, write an equation
+      involving only the exponents.
+    </p>
+
+    <p>
+      <answer name="likeExponentEquation"
+        symbolicEquality simplifyOnCompare="full" expandOnCompare>
+
+        <label>Equation of the exponents:</label>
+        <award>
+        2x=3(x-$likeShift)
+        </award>
+         <award>
+          3(x-$likeShift)=2x
+          </award>
+      </answer>
+    </p>
+
+    <conditionalContent name="likeExponentSolutionContent"
+      condition="$likeExponentEquation.creditAchieved = 1">
+
+      <p>Solve the resulting linear equation.</p>
+
+      <p>
+        <answer name="answer004">
+          <label><m>x=</m></label>
+          $likeSolution
+        </answer>
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+  <problem boxed>
+<title>Solving Exponential Equations Using Logarithms</title>
+    <setup>
+
+      <selectFromSequence name="expCoefficient"
+        from="2" to="6"/>
+
+      <selectFromSequence name="expBase"
+        from="2" to="5"/>
+
+      <selectFromSequence name="expTarget"
+        from="31" to="47"
+        exclude="32 36"/>
+
+      <math name="expIsolated" simplify>
+        $expTarget/$expCoefficient
+      </math>
+
+      <number name="expSolution">
+        ln($expTarget/$expCoefficient)/ln($expBase)
+      </number>
+
+    </setup>
+
+    <p>Consider the equation:  <m>
+      $expCoefficient($expBase)^x=$expTarget
+    </m>.</p>
+
+    <p>
+      First isolate the exponential expression.
+    </p>
+
+    <p>
+      <answer name="expIsolateAnswer">
+
+        <label><m>$expBase^x=</m></label>
+
+        $expIsolated
+
+      </answer>
+    </p>
+
+    <conditionalContent name="expIsolatedContent"
+      condition="$expIsolateAnswer.creditAchieved = 1">
+
+      <p>
+        When rewriting both sides using a common
+        base is not convenient, we can apply
+        logarithms to both sides.
+      </p>
+
+      <me>
+        \ln($expBase^x)=\ln($expIsolated)
+      </me>
+
+      <p>
+        Apply the power rule of logarithms.
+      </p>
+
+      <p>
+        <answer name="expPowerAnswer"
+          symbolicEquality>
+
+          <label><m>\ln($expBase^x)=</m></label>
+
+          x*ln($expBase)
+
+        </answer>
+      </p>
+
+      <conditionalContent name="expLogarithmSolutionContent"
+        condition="$expPowerAnswer.creditAchieved = 1">
+
+        <me>
+          x\ln($expBase)=\ln($expIsolated)
+        </me>
+
+        <p>
+          Solve for <m>x</m> and express your answer
+          using natural logarithms.
+        </p>
+
+        <p>
+          <answer name="answer005" symbolicEquality>
+
+            <label>Exact solution:</label>
+
+            ln($expTarget/$expCoefficient)/ln($expBase)
+
+          </answer>
+        </p>
+
+        <p>
+          <answer name="answer006"
+            allowedErrorInNumbers="0.0005"
+            allowedErrorIsAbsolute>
+
+            <label>Approximate solution:</label>
+
+            <description>
+              Round to three decimal places.
+            </description>
+
+            $expSolution
+
+          </answer>
+        </p>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+
+  <problem boxed>
+
+    <title>Equations Involving the Natural Base</title>
+
+    <setup>
+
+      <selectFromSequence name="naturalA"
+        from="2" to="5"/>
+
+      <selectFromSequence name="naturalB"
+        from="1" to="4"/>
+
+      <selectFromSequence name="naturalC"
+        from="2" to="6"/>
+
+      <selectFromSequence name="naturalD"
+        from="10" to="25"/>
+
+      <math name="naturalExponent"
+        simplify="numbersPreserveOrder">
+        $naturalA*x-$naturalB
+      </math>
+
+      <number name="naturalSolution">
+        (ln($naturalD/$naturalC)+$naturalB)/$naturalA
+      </number>
+
+    </setup>
+
+    <p>Solve the following equation: <m>
+      $naturalC e^{$naturalExponent}=$naturalD
+    </m>.</p>
+
+    <p>
+      <answer name="answer007">
+
+        <label>
+          <m>e^{$naturalExponent}=</m>
+        </label>
+
+        $naturalD/$naturalC
+
+      </answer>
+    </p>
+
+    <p>
+      Apply the natural logarithm to both sides
+      and use the inverse relationship
+      <m>\ln(e^u)=u</m>.
+    </p>
+
+    <p>
+      <answer name="answer008" symbolicEquality>
+
+        <label>Resulting equation:</label>
+        <award>
+        $naturalA*x-$naturalB
+        =ln($naturalD/$naturalC)
+        </award>
+        <award>
+       ln($naturalD/$naturalC)
+       =$naturalA*x-$naturalB
+      </award>
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer009" symbolicEquality>
+
+        <label>Exact solution:</label>
+
+        (ln($naturalD/$naturalC)+$naturalB)/$naturalA
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer010"
+        allowedErrorInNumbers="0.0005"
+        allowedErrorIsAbsolute>
+
+        <label>Approximate solution:</label>
+
+        <description>
+          Round to three decimal places.
+        </description>
+
+        $naturalSolution
+
+      </answer>
+    </p>
+
+  </problem>
+
+ <problem boxed>
+
+   <title>Solving Logarithmic Equations Using the Definition</title>
+
+    <setup>
+
+      <selectFromSequence name="definitionBase"
+        from="2" to="4"/>
+
+      <selectFromSequence name="definitionH"
+        from="1" to="5"/>
+
+      <selectFromSequence name="definitionPower"
+        from="1" to="3"/>
+
+      <math name="definitionArgument"
+        simplify="numbersPreserveOrder">
+        x-$definitionH
+      </math>
+
+      <math name="definitionSolution" simplify>
+        $definitionH+1/$definitionBase^$definitionPower
+      </math>
+
+    </setup>
+
+    <p>Consider the logarithmic equation.</p>
+
+    <me>
+      \log_{$definitionBase}($definitionArgument)
+      =-$definitionPower
+    </me>
+
+    <p>
+      Before solving, determine the permissible
+      <m>x</m>-values for the logarithmic expression.
+    </p>
+
+    <p>
+      <answer name="answer011">
+
+        <label>Domain:</label>
+
+        <description>
+          Enter your answer using interval notation.
+        </description>
+
+        ($definitionH,infinity)
+
+      </answer>
+    </p>
+
+    <p>
+      Rewrite the equation in exponential form.
+    </p>
+
+    <p>
+      <answer name="definitionConversion"
+        symbolicEquality>
+
+        <label>Exponential equation:</label>
+
+        $definitionBase^(-$definitionPower)
+        =x-$definitionH
+
+      </answer>
+    </p>
+
+    <conditionalContent name="definitionConvertedContent"
+      condition="$definitionConversion.creditAchieved = 1">
+
+      <p>
+        Solve the resulting equation.
+      </p>
+
+      <p>
+        <answer name="answer012">
+
+          <label><m>x=</m></label>
+
+          <description>
+            Enter an exact answer.
+          </description>
+
+          $definitionSolution
+
+        </answer>
+      </p>
+
+
+    </conditionalContent>
+
+  </problem>
+
+
+  <problems boxed>
+<title>Using the One-to-One Property of Logarithms</title>
+    <setup>
+
+      <selectFromSequence name="logRootA"
+        from="1" to="3"/>
+
+      <selectFromSequence name="logDifference"
+        from="2" to="4"/>
+
+      <selectFromSequence name="logDistance"
+        from="2" to="4"/>
+
+      <number name="logRootB">
+        $logRootA+$logDifference
+      </number>
+
+      <number name="logConstant">
+        $logDistance*($logDifference+$logDistance)
+      </number>
+
+      <number name="logCandidateOne">
+        $logRootA-$logDistance
+      </number>
+
+      <number name="logCandidateTwo">
+        $logRootB+$logDistance
+      </number>
+
+      <math name="logArgOne"
+        simplify="numbersPreserveOrder">
+        x-$logRootA
+      </math>
+
+      <math name="logArgTwo"
+        simplify="numbersPreserveOrder">
+        x-$logRootB
+      </math>
+
+      <math name="logQuadratic"
+        expand simplify="numbersPreserveOrder">
+        (x-$logRootA)(x-$logRootB)-$logConstant
+      </math>
+
+    </setup>
+<problem>
+    <p>Consider the logarithmic equation.</p>
+
+    <me>
+      \ln($logArgOne)+\ln($logArgTwo)
+      =\ln($logConstant)
+    </me>
+
+    <p>
+      Determine the domain restrictions
+      imposed by both logarithmic expressions
+      before solving the equation.
+    </p>
+
+    <p>
+      <answer name="answer013">
+
+        <label>Domain:</label>
+
+        <description>
+          Use interval notation.
+        </description>
+
+        ($logRootB,infinity)
+
+      </answer>
+    </p>
+
+    <p>
+      Apply the product rule of logarithms
+      to combine the expressions on the left.
+    </p>
+
+    <p>
+      <answer name="answer014" symbolicEquality>
+
+        <label>
+          Argument of the combined logarithm:
+        </label>
+
+        (x-$logRootA)(x-$logRootB)
+
+      </answer>
+    </p>
+
+    <p>
+      Apply the one-to-one property to
+      eliminate the logarithms.
+    </p>
+
+    <p>
+      <answer name="answer015" symbolicEquality>
+
+        <label>Resulting equation:</label>
+
+        (x-$logRootA)(x-$logRootB)=$logConstant
+
+      </answer>
+    </p>
+
+    <p>
+      Rewrite the equation in standard
+      quadratic form.
+    </p>
+
+    <p>
+      <answer name="answer016" symbolicEquality
+        simplifyOnCompare="full"
+        expandOnCompare>
+
+        <label>Quadratic equation:</label>
+
+        $logQuadratic=0
+
+      </answer>
+    </p>
+
+    <p>
+      Solve the quadratic equation.
+    </p>
+
+    <p>
+      <answer name="answer017" unorderedCompare>
+
+        <label>Algebraic candidates:</label>
+
+        <description>
+          Enter all x-values separated by commas.
+        </description>
+
+        $logCandidateOne,$logCandidateTwo
+
+      </answer>
+    </p>
+
+    <p>
+      Use the original domain restrictions
+      to determine which candidate actually
+      satisfies the logarithmic equation.
+    </p>
+
+    <p>
+      <answer name="answer018">
+
+        <label>Valid solution:</label>
+
+        $logCandidateTwo
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer019">
+
+        <label>Extraneous solution:</label>
+
+        $logCandidateOne
+
+      </answer>
+    </p>
+
+  </problem>
+
+  <problem>
+
+    <setup>
+
+      <selectFromSequence name="noLogA"
+        from="1" to="4"/>
+
+      <selectFromSequence name="noLogD"
+        from="5" to="8"/>
+
+      <number name="noLogB">
+        $noLogA+$noLogD
+      </number>
+
+      <number name="noLogDomain">
+        -$noLogA
+      </number>
+
+      <number name="noLogCandidate">
+        -$noLogD
+      </number>
+
+    </setup>
+
+    <p>Solve the following logarithmic equation.</p>
+
+    <me>
+      \ln(x+$noLogA)=\ln(2x+$noLogB)
+    </me>
+
+    <p>
+      <answer name="answer020">
+
+        <label>Domain of both sides:</label>
+
+        <description>
+          Enter the common domain using
+          interval notation.
+        </description>
+
+        ($noLogDomain,infinity)
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer021" symbolicEquality>
+
+        <label>
+          Equation obtained using the
+          one-to-one property:
+        </label>
+
+        x+$noLogA=2x+$noLogB
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer022">
+
+        <label>Algebraic candidate:</label>
+
+        $noLogCandidate
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer023" type="text" caseInsensitiveMatch>
+
+        <label>Solution of the original equation:</label>
+
+        <description>
+          Enter DNE if there is no real solution.
+        </description>
+
+        DNE
+
+      </answer>
+    </p>
+
+  </problem>
+</problems>
+   <aside>
+
+  <title>Recognizing the Structure of an Equation</title>
+
+  <tabular
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor">
+
+    <row header bottomBorder="medium">
+
+      <cell endBorder="minor">
+        Structure of the equation
+      </cell>
+
+      <cell>Solving strategy</cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>b^{u(x)}=b^{v(x)}</m>
+      </cell>
+
+      <cell>
+        Use the one-to-one property of
+        exponential functions.
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>b^{u(x)}=M</m>
+      </cell>
+
+      <cell>
+        Apply logarithms to both sides.
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>\log_b(u(x))=c</m>
+      </cell>
+
+      <cell>
+        Convert to exponential form.
+      </cell>
+
+    </row>
+
+    <row bottomBorder="minor">
+
+      <cell endBorder="minor">
+        <m>\log_b(u(x))=\log_b(v(x))</m>
+      </cell>
+
+      <cell>
+        Use the one-to-one property of
+        logarithmic functions.
+      </cell>
+
+    </row>
+
+    <row>
+
+      <cell endBorder="minor">
+        Multiple logarithmic expressions
+      </cell>
+
+      <cell>
+        Apply logarithmic properties,
+        simplify, and then solve.
+      </cell>
+
+    </row>
+
+  </tabular>
+
+  <p>
+    Exponential and logarithmic functions are inverses.
+    We use logarithms to isolate an unknown exponent
+    and exponential expressions to eliminate logarithms.
+  </p>
+
+  <p>
+    Always check solutions in the original equation,
+    particularly when logarithmic domain restrictions
+    are involved.
+  </p>
+
+</aside>
+  <section boxed>
+
+  <title>Modeling Growth and Decay</title>
+
+  
+     <problem boxed>
+
+    <title>Connecting Growth and Decay</title>
+
+    <setup>
+
+      <selectFromSequence name="modelGymScale"
+        from="2" to="5"/>
+
+      <selectFromSequence name="modelGrowthPercent"
+        from="5" to="9"/>
+
+      <selectFromSequence name="modelCarScale"
+        from="20" to="30"/>
+
+      <selectFromSequence name="modelDecayPercent"
+        from="10" to="18"/>
+
+      <number name="modelGymInitial">
+        100*$modelGymScale
+      </number>
+
+      <number name="modelCarInitial">
+        1000*$modelCarScale
+      </number>
+
+      <number name="modelGrowthRate">
+        $modelGrowthPercent/100
+      </number>
+
+      <number name="modelDecayRate">
+        $modelDecayPercent/100
+      </number>
+
+      <number name="modelGrowthFactor">
+        1+$modelGrowthRate
+      </number>
+
+      <number name="modelDecayFactor">
+        1-$modelDecayRate
+      </number>
+
+    </setup>
+
+    <p>
+      A gym initially has $modelGymInitial members.
+      Its membership is projected to increase by
+      <m>$modelGrowthPercent\%</m> annually.
+    </p>
+
+    <p>
+      A car initially costs $modelCarInitial dollars.
+      Its value decreases by
+      <m>$modelDecayPercent\%</m> annually.
+    </p>
+
+    <p>
+      Compare the two situations by completing
+      the following table.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">Quantity</cell>
+
+        <cell endBorder="minor">Gym Membership</cell>
+
+        <cell>Car Value</cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">Initial amount</cell>
+
+        <cell endBorder="minor">
+          $modelGymInitial
+        </cell>
+
+        <cell>$modelCarInitial</cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Rate as a decimal
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer024">
+
+            <shortDescription>
+              Annual growth rate as a decimal.
+            </shortDescription>
+
+            $modelGrowthRate
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer025">
+
+            <shortDescription>
+              Annual depreciation rate as a positive decimal.
+            </shortDescription>
+
+            $modelDecayRate
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Amount gained or lost in the first year
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer026">
+
+            <shortDescription>
+              Number of members gained.
+            </shortDescription>
+
+            $modelGymInitial*$modelGrowthRate
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer027">
+
+            <shortDescription>
+              Positive amount of value lost.
+            </shortDescription>
+
+            $modelCarInitial*$modelDecayRate
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          Amount after one year
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer028">
+
+            <shortDescription>
+              Gym membership after one year.
+            </shortDescription>
+
+            $modelGymInitial*$modelGrowthFactor
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer029">
+
+            <shortDescription>
+              Car value after one year.
+            </shortDescription>
+
+            $modelCarInitial*$modelDecayFactor
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          Multiplying factor
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer030">
+
+            <shortDescription>
+              Annual growth factor.
+            </shortDescription>
+
+            $modelGrowthFactor
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer031">
+
+            <shortDescription>
+              Annual decay factor.
+            </shortDescription>
+
+            $modelDecayFactor
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      Let a represent the initial amount and
+      r represent the positive rate of change
+      expressed as a decimal.
+    </p>
+
+    <md>
+      <mrow>\text{Growth:}\quad a+ar
+        &amp;=a(1+r)</mrow>
+
+      <mrow>\text{Decay:}\quad a-ar
+        &amp;=a(1-r)</mrow>
+    </md>
+
+    <p>
+      Repeated multiplication by the same factor
+      produces an exponential model.
+    </p>
+
+    <p>
+      Write the exponential model for each
+      situation, where t represents time in years.
+    </p>
+
+    <p>
+      <answer name="answer032" symbolicEquality>
+
+        <label>
+          Gym membership: <m>M(t)=</m>
+        </label>
+
+        $modelGymInitial*$modelGrowthFactor^t
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer033" symbolicEquality>
+
+        <label>
+          Car value: <m>V(t)=</m>
+        </label>
+
+        $modelCarInitial*$modelDecayFactor^t
+
+      </answer>
+    </p>
+
+  </problem>
+
+
+  <problem boxed>
+
+    <title>From Exponential Growth to Compound Interest</title>
+
+    <setup>
+
+      <selectFromSequence name="modelInterestScale"
+        from="8" to="15"/>
+
+      <selectFromSequence name="modelInterestPercent"
+        from="4" to="8"/>
+
+      <selectFromSequence name="modelInterestYears"
+        from="3" to="5"/>
+
+      <number name="modelPrincipal">
+        100*$modelInterestScale
+      </number>
+
+      <number name="modelInterestRate">
+        $modelInterestPercent/100
+      </number>
+
+      <number name="modelAnnualAmount">
+        $modelPrincipal*
+        (1+$modelInterestRate)^$modelInterestYears
+      </number>
+
+      <number name="modelMonthlyAmount">
+        $modelPrincipal*
+        (1+$modelInterestRate/12)^(12*$modelInterestYears)
+      </number>
+
+      <number name="modelContinuousAmount">
+        $modelPrincipal*
+        e^($modelInterestRate*$modelInterestYears)
+      </number>
+
+    </setup>
+
+    <p>
+      Suppose a student deposits $modelPrincipal
+      dollars into an account that earns
+      <m>$modelInterestPercent\%</m> annual interest.
+    </p>
+
+    <p>
+      If interest is compounded once per year,
+      the balance follows the exponential growth model
+    </p>
+
+    <me>A(t)=P(1+r)^t</me>
+
+    <p>
+      However, if interest is compounded monthly,
+      the annual interest rate must be divided
+      among 12 compounding periods.
+    </p>
+
+    <p>
+      <answer name="answer034">
+
+        <label>Interest rate per month as a decimal:</label>
+
+        $modelInterestRate/12
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer035">
+
+        <label>Growth factor per month:</label>
+
+        1+$modelInterestRate/12
+
+      </answer>
+    </p>
+
+    <p>
+      <answer name="answer036" symbolicEquality>
+
+        <label>
+          Number of compounding periods
+          after t years:
+        </label>
+
+        12t
+
+      </answer>
+    </p>
+
+    <p>
+      Combining the monthly growth factor
+      and the number of compounding periods,
+      construct the exponential model.
+    </p>
+
+    <p>
+      <answer name="modelMonthlyExpression"
+        symbolicEquality>
+
+        <label><m>A(t)=</m></label>
+
+        $modelPrincipal*
+        (1+$modelInterestRate/12)^(12t)
+
+      </answer>
+    </p>
+
+    <conditionalContent name="modelMonthlyContent"
+      condition="$modelMonthlyExpression.creditAchieved=1">
+
+
+      <p>
+        Compare the account balance after
+        $modelInterestYears years under three
+        different compounding methods.
+        Round each amount to the nearest cent.
+      </p>
+
+      <tabular
+        hAlign="center"
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor">
+
+        <row header bottomBorder="medium">
+
+          <cell endBorder="minor">
+            Compounding method
+          </cell>
+
+          <cell endBorder="minor">
+            Model
+          </cell>
+
+          <cell>Account balance</cell>
+
+        </row>
+
+        <row bottomBorder="minor">
+
+          <cell endBorder="minor">Annually</cell>
+
+          <cell endBorder="minor">
+            <m>P(1+r)^t</m>
+          </cell>
+
+          <cell>
+
+            <answer name="answer037"
+              allowedErrorInNumbers="0.005"
+              allowedErrorIsAbsolute>
+
+              <shortDescription>
+                Balance with annual compounding,
+                rounded to the nearest cent.
+              </shortDescription>
+
+              $modelAnnualAmount
+
+            </answer>
+
+          </cell>
+
+        </row>
+
+        <row bottomBorder="minor">
+
+          <cell endBorder="minor">Monthly</cell>
+
+          <cell endBorder="minor">
+            <m>P(1+\frac{r}{12})^{12t}</m>
+          </cell>
+
+          <cell>
+
+            <answer name="answer038"
+              allowedErrorInNumbers="0.005"
+              allowedErrorIsAbsolute>
+
+              <shortDescription>
+                Balance with monthly compounding,
+                rounded to the nearest cent.
+              </shortDescription>
+
+              $modelMonthlyAmount
+
+            </answer>
+
+          </cell>
+
+        </row>
+
+        <row>
+
+          <cell endBorder="minor">Continuously</cell>
+
+          <cell endBorder="minor">
+            <m>Pe^{rt}</m>
+          </cell>
+
+          <cell>
+
+            <answer name="answer039"
+              allowedErrorInNumbers="0.005"
+              allowedErrorIsAbsolute>
+
+              <shortDescription>
+                Balance with continuous compounding,
+                rounded to the nearest cent.
+              </shortDescription>
+
+              $modelContinuousAmount
+
+            </answer>
+
+          </cell>
+
+        </row>
+
+      </tabular>
+
+      <p>
+        <answer name="answer040">
+
+          <choiceInput inline>
+
+            <label>
+              For the same positive interest rate
+              and elapsed time, increasing the
+              compounding frequency causes the balance to
+            </label>
+
+            <choice credit="1">increase</choice>
+
+            <choice>decrease</choice>
+
+            <choice>remain unchanged</choice>
+
+          </choiceInput>
+
+        </answer>.
+      </p>
+
+    </conditionalContent>
+
+  </problem>
+
+ 
+
+  <problem boxed>
+     
+    <title>Radioactive Decay and Half-Life</title>
+
+    <setup>
+
+      <selectFromSequence name="modelHalfLife"
+        from="2" to="6"/>
+
+      <selectFromSequence name="modelDecayScale"
+        from="3" to="8"/>
+
+      <number name="modelDecayInitial">
+        100*$modelDecayScale
+      </number>
+
+      <number name="modelSecondHalf">
+        2*$modelHalfLife
+      </number>
+
+      <number name="modelThirdHalf">
+        3*$modelHalfLife
+      </number>
+
+      <number name="modelDecayTestTime">
+        1.5*$modelHalfLife
+      </number>
+
+      <number name="modelDecayTestAmount">
+        $modelDecayInitial*
+        (1/2)^($modelDecayTestTime/$modelHalfLife)
+      </number>
+
+    </setup>
+
+    <p>
+      A radioactive substance initially has a mass
+      of $modelDecayInitial grams and a half-life
+      of $modelHalfLife years.
+    </p>
+
+    <p>
+      A half-life is the time required for
+      half of the radioactive substance to remain.
+      Complete the table to explore the relationship
+      between elapsed time, number of half-lives,
+      and the amount remaining.
+    </p>
+
+    <tabular
+      hAlign="center"
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor">
+
+      <row header bottomBorder="medium">
+
+        <cell endBorder="minor">
+          Elapsed time (years)
+        </cell>
+
+        <cell endBorder="minor">
+          Number of half-lives
+        </cell>
+
+        <cell>
+          Amount remaining (grams)
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">0</cell>
+
+        <cell endBorder="minor">0</cell>
+
+        <cell>$modelDecayInitial</cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          $modelHalfLife
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer041">
+
+            <shortDescription>
+              Number of half-lives after
+              $modelHalfLife years.
+            </shortDescription>
+
+            1
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer042">
+
+            <shortDescription>
+              Amount remaining after one half-life.
+            </shortDescription>
+
+            $modelDecayInitial/2
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row bottomBorder="minor">
+
+        <cell endBorder="minor">
+          $modelSecondHalf
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer043">
+
+            <shortDescription>
+              Number of half-lives after
+              $modelSecondHalf years.
+            </shortDescription>
+
+            2
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer044">
+
+            <shortDescription>
+              Amount remaining after two half-lives.
+            </shortDescription>
+
+            $modelDecayInitial/4
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+      <row>
+
+        <cell endBorder="minor">
+          $modelThirdHalf
+        </cell>
+
+        <cell endBorder="minor">
+
+          <answer name="answer045">
+
+            <shortDescription>
+              Number of half-lives after
+              $modelThirdHalf years.
+            </shortDescription>
+
+            3
+
+          </answer>
+
+        </cell>
+
+        <cell>
+
+          <answer name="answer046">
+
+            <shortDescription>
+              Amount remaining after three half-lives.
+            </shortDescription>
+
+            $modelDecayInitial/8
+
+          </answer>
+
+        </cell>
+
+      </row>
+
+    </tabular>
+
+    <p>
+      Let t represent the elapsed time in years.
+    </p>
+
+    <p>
+      <answer name="answer047" symbolicEquality>
+
+        <label>
+          Expression representing the number
+          of half-lives:
+        </label>
+
+        t/$modelHalfLife
+
+      </answer>
+    </p>
+
+    <p>
+      Use the initial amount, decay factor,
+      and the number of half-lives to construct
+      the radioactive decay model.
+    </p>
+
+    <p>
+      <answer name="modelHalfLifeExpression"
+        symbolicEquality>
+
+        <label><m>A(t)=</m></label>
+
+        $modelDecayInitial*
+        (1/2)^(t/$modelHalfLife)
+
+      </answer>
+    </p>
+
+    <conditionalContent name="modelHalfLifeContent"
+      condition="$modelHalfLifeExpression.creditAchieved=1">
+
+      <p>
+        The model can also be used when
+        the elapsed time is not a whole
+        number of half-lives.
+      </p>
+
+      <p>
+        Determine the amount remaining after
+        $modelDecayTestTime years.
+      </p>
+
+      <p>
+        <answer name="answer048"
+          allowedErrorInNumbers="0.005"
+          allowedErrorIsAbsolute>
+
+          <label>Amount remaining in grams:</label>
+
+          <description>
+            Round to two decimal places.
+          </description>
+
+          $modelDecayTestAmount
+
+        </answer>
+      </p>
+
+
+    </conditionalContent>
+
+  </problem>
+<aside>
+
+    <title>Exponential Models</title>
+
+    <tabular
+      topBorder="minor"
+      bottomBorder="minor"
+      startBorder="minor"
+      endBorder="minor"
+      hAlign="center">
+
+      <row header bottomBorder="medium">
+        <cell endBorder="minor">Model</cell>
+        <cell>Equation</cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">Exponential growth</cell>
+        <cell><m>A(t)=A_0(1+r)^t</m></cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">Exponential decay</cell>
+        <cell><m>A(t)=A_0(1-r)^t</m></cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">Continuous growth or decay</cell>
+        <cell><m>A(t)=A_0e^{kt}</m></cell>
+      </row>
+
+      <row bottomBorder="minor">
+        <cell endBorder="minor">Compound interest</cell>
+        <cell>
+          <m>A(t)=P\left(1+\frac{r}{n}\right)^{nt}</m>
+        </cell>
+      </row>
+
+      <row>
+        <cell endBorder="minor">Half-life</cell>
+        <cell>
+          <m>A(t)=A_0\left(\frac12\right)^{t/H}</m>
+        </cell>
+      </row>
+
+    </tabular>
+
+    <p>
+      In these models, time appears in the exponent.
+      When time is unknown, logarithms can help
+      isolate the variable.
+    </p>
+
+  </aside>
+  <problems boxed>
+
+    <title>Solving Applied Problems</title>
+
+    <problem>
+
+      <title>Compound Interest</title>
+
+      <setup>
+
+        <selectFromSequence name="interestScale"
+          from="8" to="20"/>
+
+        <selectFromSequence name="interestPercent"
+          from="4" to="8"/>
+
+        <number name="interestPrincipal">
+          100*$interestScale
+        </number>
+
+        <number name="interestRate">
+          $interestPercent/100
+        </number>
+
+        <number name="interestTarget">
+          2*$interestPrincipal
+        </number>
+
+        <number name="interestTime">
+          ln(2)/(12*ln(1+$interestRate/12))
+        </number>
+
+      </setup>
+
+      <p>
+        A student deposits $interestPrincipal dollars
+        into a savings account earning
+        <m>$interestPercent\%</m> annual interest,
+        compounded monthly. Assuming the interest
+        rate remains unchanged and no additional
+        deposits or withdrawals are made, estimate
+        how long it takes for the balance to reach
+        $interestTarget dollars.
+      </p>
+
+      <p>
+        Let t represent time in years.
+      </p>
+
+      <p>
+        <answer name="answer049" symbolicEquality>
+
+          <label>Account balance model: <m>A(t)=</m></label>
+
+          $interestPrincipal*
+          (1+$interestRate/12)^(12t)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer050" symbolicEquality>
+
+          <label>Equation to solve:</label>
+
+          $interestPrincipal*
+          (1+$interestRate/12)^(12t)
+          =$interestTarget
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer051"
+          allowedErrorInNumbers="0.05"
+          allowedErrorIsAbsolute>
+
+          <label>Estimated time in years:</label>
+
+          <description>
+            Solve the model for t and round
+            to the nearest tenth of a year.
+          </description>
+
+          $interestTime
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <title>Depreciation</title>
+
+      <setup>
+
+        <selectFromSequence name="depreciationScale"
+          from="8" to="16"/>
+
+        <selectFromSequence name="depreciationPercent"
+          from="12" to="20"/>
+
+        <number name="depreciationInitial">
+          100*$depreciationScale
+        </number>
+
+        <number name="depreciationTarget">
+          $depreciationInitial/2
+        </number>
+
+        <number name="depreciationFactor">
+          1-$depreciationPercent/100
+        </number>
+
+        <number name="depreciationTime">
+          ln(0.5)/ln($depreciationFactor)
+        </number>
+
+      </setup>
+
+      <p>
+        A student purchases a laptop for
+        $depreciationInitial dollars.
+        Its estimated resale value decreases by
+        <m>$depreciationPercent\%</m> each year.
+        According to an exponential depreciation
+        model, when will its value reach
+        $depreciationTarget dollars?
+      </p>
+
+      <p>
+        Let t represent time in years.
+      </p>
+
+      <p>
+        <answer name="answer052">
+
+          <label>Annual decay factor:</label>
+
+          $depreciationFactor
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer053" symbolicEquality>
+
+          <label>Value function: <m>V(t)=</m></label>
+
+          $depreciationInitial*$depreciationFactor^t
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer054" symbolicEquality>
+
+          <label>Equation to solve:</label>
+
+          $depreciationInitial*$depreciationFactor^t
+          =$depreciationTarget
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer055"
+          allowedErrorInNumbers="0.05"
+          allowedErrorIsAbsolute>
+
+          <label>Estimated time in years:</label>
+
+          <description>
+            Round to the nearest tenth.
+          </description>
+
+          $depreciationTime
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <title>Exponential Growth</title>
+
+      <setup>
+
+        <selectFromSequence name="growthScale"
+          from="3" to="8"/>
+
+        <selectFromSequence name="growthPercent"
+          from="15" to="30"/>
+
+        <selectFromSequence name="growthMultiple"
+          from="3" to="5"/>
+
+        <number name="growthInitial">
+          100*$growthScale
+        </number>
+
+        <number name="growthFactor">
+          1+$growthPercent/100
+        </number>
+
+        <number name="growthTarget">
+          $growthInitial*$growthMultiple
+        </number>
+
+        <number name="growthTime">
+          ln($growthMultiple)/ln($growthFactor)
+        </number>
+
+      </setup>
+
+      <p>
+        A school club posts a promotional video
+        that initially receives $growthInitial views.
+        During the next several days, the cumulative
+        number of views increases by
+        <m>$growthPercent\%</m> per day.
+        Assuming this exponential pattern continues,
+        estimate when the video will reach
+        $growthTarget views.
+      </p>
+
+      <p>
+        Let t represent time in days.
+      </p>
+
+      <p>
+        <answer name="answer056" symbolicEquality>
+
+          <label>Growth model: <m>V(t)=</m></label>
+
+          $growthInitial*$growthFactor^t
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer057" symbolicEquality>
+
+          <label>Equation to solve:</label>
+
+          $growthInitial*$growthFactor^t
+          =$growthTarget
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer058"
+          allowedErrorInNumbers="0.05"
+          allowedErrorIsAbsolute>
+
+          <label>Estimated time in days:</label>
+
+          <description>
+            Round to the nearest tenth.
+          </description>
+
+          $growthTime
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <title>Continuous Exponential Decay</title>
+
+      <setup>
+
+        <selectFromSequence name="continuousInitial"
+          from="20" to="40"/>
+
+        <selectFromSequence name="continuousPercent"
+          from="8" to="15"/>
+
+        <number name="continuousRate">
+          -$continuousPercent/100
+        </number>
+
+        <number name="continuousTarget">
+          $continuousInitial/4
+        </number>
+
+        <number name="continuousTime">
+          ln(0.25)/$continuousRate
+        </number>
+
+      </setup>
+
+      <p>
+        During a science experiment, the initial
+        concentration of a colored dye in water is
+        $continuousInitial milligrams per liter.
+        A filtration process causes the concentration
+        to decay at a continuous relative rate of
+        <m>$continuousPercent\%</m> per hour.
+        How long will it take for the concentration
+        to decrease to $continuousTarget milligrams
+        per liter?
+      </p>
+
+      <p>
+        Let t represent time in hours.
+        Use the continuous exponential model
+        <m>C(t)=C_0e^{kt}</m>.
+      </p>
+
+      <p>
+        <answer name="answer059">
+
+          <label>Continuous decay constant k:</label>
+
+          $continuousRate
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer060" symbolicEquality>
+
+          <label>
+            Concentration model: <m>C(t)=</m>
+          </label>
+
+          $continuousInitial*e^($continuousRate*t)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer061" symbolicEquality>
+
+          <label>Equation to solve:</label>
+
+          $continuousInitial*e^($continuousRate*t)
+          =$continuousTarget
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer062"
+          allowedErrorInNumbers="0.05"
+          allowedErrorIsAbsolute>
+
+          <label>Estimated time in hours:</label>
+
+          <description>
+            Round to the nearest tenth.
+          </description>
+
+          $continuousTime
+
+        </answer>
+      </p>
+
+    </problem>
+
+
+    <problem>
+
+      <title>Radioactive Decay and Half-Life</title>
+
+      <setup>
+
+        <selectFromSequence name="radioactiveScale"
+          from="3" to="8"/>
+
+        <selectFromSequence name="radioactiveHalfLife"
+          from="12" to="24"/>
+
+        <number name="radioactiveInitial">
+          100*$radioactiveScale
+        </number>
+
+        <number name="radioactiveTarget">
+          0.3*$radioactiveInitial
+        </number>
+
+        <number name="radioactiveTime">
+          $radioactiveHalfLife*ln(0.3)/ln(0.5)
+        </number>
+
+      </setup>
+
+      <p>
+        A radioactive sample initially has a mass
+        of $radioactiveInitial grams and a half-life
+        of $radioactiveHalfLife hours.
+        Determine how long it will take for
+        $radioactiveTarget grams of the radioactive
+        material to remain.
+      </p>
+
+      <p>
+        Let t represent time in hours.
+      </p>
+
+      <p>
+        <answer name="answer063">
+
+          <label>
+            Amount remaining after one half-life:
+          </label>
+
+          <description>
+            Enter the amount in grams.
+          </description>
+
+          $radioactiveInitial/2
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer064" symbolicEquality>
+
+          <label>Decay model: <m>A(t)=</m></label>
+
+          $radioactiveInitial*
+          (1/2)^(t/$radioactiveHalfLife)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer065" symbolicEquality>
+
+          <label>Equation to solve:</label>
+
+          $radioactiveInitial*
+          (1/2)^(t/$radioactiveHalfLife)
+          =$radioactiveTarget
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer066"
+          allowedErrorInNumbers="0.05"
+          allowedErrorIsAbsolute>
+
+          <label>Estimated time in hours:</label>
+
+          <description>
+            Round to the nearest tenth.
+          </description>
+
+          $radioactiveTime
+
+        </answer>
+      </p>
+
+    </problem>
+
+  </problems>
+
+</section>
+ 
+</document>

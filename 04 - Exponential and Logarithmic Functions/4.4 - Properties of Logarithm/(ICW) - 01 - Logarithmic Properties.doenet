@@ -1,0 +1,1705 @@
+<document>
+  <title>Properties of Logarithm</title>
+  <section boxed>
+  <title>Learning Target</title>  
+    <p>I can apply the product, quotient, power, and change-of-base rules to expand, condense, and evaluate logarithmic expressions.</p>
+  </section>
+<cascade revealAll>
+<section boxed>
+  <title>Logarithm Properties Discovery Lab</title>
+
+  <p>
+    In this activity, you will discover the three major logarithm properties:
+    the product property, quotient property, and power property.
+  </p>
+  <p>Logarithms and exponential expressions are inverse forms of the same relationship. A logarithm tells us the exponent needed to get a certain number. Logarithm properties come from exponent properties because logarithms ask for exponents.</p>
+ 
+  <cascade revealAll>
+
+<subsection boxed>
+  <title>Product Property Discovery</title>
+
+  <p>
+    Move the sliders and compare the values. We will use base <m>2</m>.
+  </p>
+
+  <sideBySide widths="50% 50%">
+
+    <div>
+      <slider
+        name="prodA"
+        from="1"
+        to="5"
+        step="1"
+        initialValue="2"
+        showValue
+        width="250"
+      >
+        <label>First exponent</label>
+      </slider>
+    </div>
+
+    <div>
+      <slider
+        name="prodB"
+        from="1"
+        to="5"
+        step="1"
+        initialValue="3"
+        showValue
+        width="250"
+      >
+        <label>Second exponent</label>
+      </slider>
+    </div>
+
+  </sideBySide>
+
+  <setup>
+    <number name="prodM">2^$prodA</number>
+    <number name="prodN">2^$prodB</number>
+    <number name="prodMN">$prodM*$prodN</number>
+    <number name="prodSum">$prodA+$prodB</number>
+  </setup>
+
+  <p>
+    Compare the values in the table and look for a pattern.
+  </p>
+
+  <tabular
+    width="75%"
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor"
+  >
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">Expression</cell>
+      <cell hAlign="center">Value</cell>
+      <cell hAlign="center">Logarithm</cell>
+    </row>
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">
+        <m>2^{$prodA}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$prodM</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_2($prodM)=$prodA</m>
+      </cell>
+    </row>
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">
+        <m>2^{$prodB}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$prodN</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_2($prodN)=$prodB</m>
+      </cell>
+    </row>
+
+    <row>
+      <cell hAlign="center">
+        <m>$prodM\cdot$prodN</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$prodMN</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_2($prodMN)=$prodSum</m>
+      </cell>
+    </row>
+
+  </tabular>
+
+  <p>
+    Compare the three logarithm values in the last column.
+    What relationship do you notice?
+  </p>
+
+  <problem noAutoTitle>
+    <answer name="prodPattern">
+      <label>
+        Which expression is equal to <m>\log_2($prodM\cdot$prodN)</m>?
+      </label>
+
+      <choice>
+        <m>\log_2($prodM)\cdot\log_2($prodN)</m>
+      </choice>
+
+      <choice credit="1">
+        <m>\log_2($prodM)+\log_2($prodN)</m>
+      </choice>
+
+      <choice>
+        <m>\log_2($prodM)-\log_2($prodN)</m>
+      </choice>
+
+      <choice>
+        <m>\frac{\log_2($prodM)}{\log_2($prodN)}</m>
+      </choice>
+    </answer>
+  </problem>
+
+  <conditionalContent name="prodPatternExplanation" condition="$prodPattern.creditAchieved = 1">
+    <p>
+      Correct! Multiplication inside one logarithm becomes addition outside the logarithm.
+    </p>
+
+    <p>
+      Product Property:
+    </p>
+
+    <me>
+      \log_b(MN)=\log_b(M)+\log_b(N)
+    </me>
+  </conditionalContent>
+
+</subsection>
+
+ <subsection boxed>
+  <title>Quotient Property Discovery</title>
+
+  <p>
+    Move the sliders and compare the values. We will use base <m>2</m>.
+  </p>
+
+  <sideBySide widths="50% 50%">
+
+    <div>
+      <slider
+        name="quotA"
+        from="3"
+        to="8"
+        step="1"
+        initialValue="6"
+        showValue
+        width="250"
+      >
+        <label>Larger exponent</label>
+      </slider>
+    </div>
+
+    <div>
+      <slider
+        name="quotB"
+        from="1"
+        to="3"
+        step="1"
+        initialValue="2"
+        showValue
+        width="250"
+      >
+        <label>Smaller exponent</label>
+      </slider>
+    </div>
+
+  </sideBySide>
+
+  <setup>
+    <number name="quotM">2^$quotA</number>
+    <number name="quotN">2^$quotB</number>
+    <number name="quotValue">$quotM/$quotN</number>
+    <number name="quotDiff">$quotA-$quotB</number>
+  </setup>
+
+  <p>
+    Compare the values in the table and look for a pattern.
+  </p>
+
+  <tabular
+    width="75%"
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor"
+  >
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">Expression</cell>
+      <cell hAlign="center">Value</cell>
+      <cell hAlign="center">Logarithm</cell>
+    </row>
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">
+        <m>2^{$quotA}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$quotM</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_2($quotM)=$quotA</m>
+      </cell>
+    </row>
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">
+        <m>2^{$quotB}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$quotN</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_2($quotN)=$quotB</m>
+      </cell>
+    </row>
+
+    <row>
+      <cell hAlign="center">
+        <m>\frac{$quotM}{$quotN}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$quotValue</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_2($quotValue)=$quotDiff</m>
+      </cell>
+    </row>
+
+  </tabular>
+
+  <p>
+    Compare the three logarithm values in the last column.
+    What relationship do you notice?
+  </p>
+
+  <problem noAutoTitle>
+    <answer name="quotPattern">
+      <label>
+        Which expression is equal to
+        <m>\log_2\left(\frac{$quotM}{$quotN}\right)</m>?
+      </label>
+
+      <choice>
+        <m>\log_2($quotM)+\log_2($quotN)</m>
+      </choice>
+
+      <choice credit="1">
+        <m>\log_2($quotM)-\log_2($quotN)</m>
+      </choice>
+
+      <choice>
+        <m>\log_2($quotM)\log_2($quotN)</m>
+      </choice>
+
+      <choice>
+        <m>\frac{\log_2($quotN)}{\log_2($quotM)}</m>
+      </choice>
+    </answer>
+  </problem>
+
+  <conditionalContent name="quotPatternExplanation" condition="$quotPattern.creditAchieved = 1">
+
+    <p>
+      Correct! Division inside one logarithm becomes subtraction outside the logarithm.
+    </p>
+
+    <p>Quotient Property: </p>
+    <me>
+      \log_b\left(\frac{M}{N}\right)
+      =
+      \log_b(M)-\log_b(N)
+    </me>
+
+  </conditionalContent>
+
+</subsection>
+
+  <subsection boxed>
+  <title>Power Property Discovery</title>
+
+  <p>
+    Move the sliders and compare the values. We will use base <m>3</m>.
+  </p>
+
+  <sideBySide widths="50% 50%">
+
+    <div>
+      <slider
+        name="powA"
+        from="1"
+        to="4"
+        step="1"
+        initialValue="2"
+        showValue
+        width="250"
+      >
+        <label>Inside exponent</label>
+      </slider>
+    </div>
+
+    <div>
+      <slider
+        name="powR"
+        from="2"
+        to="5"
+        step="1"
+        initialValue="3"
+        showValue
+        width="250"
+      >
+        <label>Outside power</label>
+      </slider>
+    </div>
+
+  </sideBySide>
+
+  <setup>
+    <number name="powM">3^$powA</number>
+    <number name="powValue">$powM^$powR</number>
+    <number name="powProduct">$powA*$powR</number>
+  </setup>
+
+  <p>
+    Compare the values in the table and look for a pattern.
+  </p>
+
+  <tabular
+    width="75%"
+    hAlign="center"
+    topBorder="minor"
+    bottomBorder="minor"
+    startBorder="minor"
+    endBorder="minor"
+  >
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">Expression</cell>
+      <cell hAlign="center">Value</cell>
+      <cell hAlign="center">Logarithm</cell>
+    </row>
+
+    <row bottomBorder="minor">
+      <cell hAlign="center">
+        <m>3^{$powA}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$powM</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_3($powM)=$powA</m>
+      </cell>
+    </row>
+
+    <row>
+      <cell hAlign="center">
+        <m>($powM)^{$powR}</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>$powValue</m>
+      </cell>
+
+      <cell hAlign="center">
+        <m>\log_3($powValue)=$powProduct</m>
+      </cell>
+    </row>
+
+  </tabular>
+
+  <p>
+    Compare the logarithm values in the last column.
+    What relationship do you notice?
+  </p>
+
+  <problem noAutoTitle>
+    <answer name="powPattern">
+      <label>
+        Which expression is equal to
+        <m>\log_3\left(($powM)^{$powR}\right)</m>?
+      </label>
+
+      <choice>
+        <m>\log_3($powM)+$powR</m>
+      </choice>
+
+      <choice>
+        <m>\log_3($powM)-$powR</m>
+      </choice>
+
+      <choice credit="1">
+        <m>$powR\log_3($powM)</m>
+      </choice>
+
+      <choice>
+        <m>\frac{\log_3($powM)}{$powR}</m>
+      </choice>
+    </answer>
+  </problem>
+
+  <conditionalContent name="powPatternExplanation" condition="$powPattern.creditAchieved = 1">
+
+    <p>
+      Correct! A power inside the logarithm becomes a multiplier outside the logarithm.
+    </p>
+
+    <p>
+      Power Property:
+    </p>
+
+    <me>
+      \log_b(M^r)=r\log_b(M)
+    </me>
+
+  </conditionalContent>
+
+</subsection>
+  
+<subsection boxed>
+  <title>Inverse Property Discovery</title>
+  <p>
+    Compare both directions of the inverse relationship. We will use base <m>2</m>.
+  </p>
+  <sideBySide widths="50% 50%">
+    <div>
+      <p>
+        <m>\log_2(2^x)</m>
+      </p>
+
+      <slider
+        name="invA"
+        from="1"
+        to="6"
+        step="1"
+        initialValue="3"
+        showValue
+        width="220"
+      >
+        <label>Choose an exponent</label>
+      </slider>
+
+      <setup>
+        <number name="invValue">2^$invA</number>
+      </setup>
+
+      <tabular
+        width="90%"
+        hAlign="center"
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor"
+      >
+
+        <row bottomBorder="minor">
+          <cell hAlign="center">Expression</cell>
+          <cell hAlign="center">Value</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell hAlign="center">
+            <m>2^{$invA}</m>
+          </cell>
+          <cell hAlign="center">
+            <m>$invValue</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell hAlign="center">
+            <m>\log_2($invValue)</m>
+          </cell>
+          <cell hAlign="center">
+            <m>?</m>
+          </cell>
+        </row>
+
+      </tabular>
+
+      <problem noAutoTitle>
+        <answer name="inversePattern1" type="math" symbolicEquality>
+          <label>
+            What is <m>\log_2(2^{$invA})</m>?
+          </label>
+          $invA
+        </answer>
+      </problem>
+
+      <conditionalContent name="inverseLogExplanation" condition="$inversePattern1.creditAchieved = 1">
+
+        <p>
+          Correct! The logarithm undoes the exponential.
+        </p>
+
+        <me>
+          \log_b(b^x)=x
+        </me>
+
+      </conditionalContent>
+
+    </div>
+    <div>
+
+      <p>
+        <m>2^{\log_2(x)}</m>
+      </p>
+
+      <slider
+        name="invB"
+        from="1"
+        to="6"
+        step="1"
+        initialValue="4"
+        showValue
+        width="220"
+      >
+        <label>Choose an exponent</label>
+      </slider>
+
+      <setup>
+        <number name="invNumber">2^$invB</number>
+      </setup>
+
+      <tabular
+        width="90%"
+        hAlign="center"
+        topBorder="minor"
+        bottomBorder="minor"
+        startBorder="minor"
+        endBorder="minor"
+      >
+
+        <row bottomBorder="minor">
+          <cell hAlign="center">Expression</cell>
+          <cell hAlign="center">Value</cell>
+        </row>
+
+        <row bottomBorder="minor">
+          <cell hAlign="center">
+            <m>\log_2($invNumber)</m>
+          </cell>
+          <cell hAlign="center">
+            <m>$invB</m>
+          </cell>
+        </row>
+
+        <row>
+          <cell hAlign="center">
+            <m>2^{\log_2($invNumber)}</m>
+          </cell>
+          <cell hAlign="center">
+            <m>?</m>
+          </cell>
+        </row>
+
+      </tabular>
+
+      <problem noAutoTitle>
+        <answer name="inversePattern2" type="math" symbolicEquality>
+          <label>
+            What is <m>2^{\log_2($invNumber)}</m>?
+          </label>
+          $invNumber
+        </answer>
+      </problem>
+
+      <conditionalContent name="inverseExponentialExplanation" condition="$inversePattern2.creditAchieved = 1">
+
+        <p>
+          Correct! The exponential undoes the logarithm.
+        </p>
+
+        <me>
+          b^{\log_b(x)}=x
+        </me>
+
+      </conditionalContent>
+
+    </div>
+
+  </sideBySide>
+
+</subsection>
+     </cascade>
+</section>
+  <aside boxed>
+
+  <title>Directions: Entering Exponential and Logarithmic Expressions</title>
+
+  <ul>
+
+    <li>
+      To enter an exponent, type <c>^</c>.
+      For example, to enter <m>2^x</m>,
+      type <c>2^x</c>.
+    </li>
+
+    <li>
+      For an exponent containing multiple terms,
+      enter the entire expression in the exponent.
+      Example: <m>3^{x-2}</m>.
+      Use the right arrow key to exit the exponent.
+    </li>
+
+    <li>
+      To enter a logarithm with a specified base,
+      type <c>log</c> followed by an underscore
+      (<c>_</c>) and the base.
+      Use the right arrow key to exit the base
+      before entering the argument.
+      Example: <m>\log_2(x)</m>.
+    </li>
+
+    <li>
+      Give exact answers unless the problem
+      specifically requests a decimal approximation.
+    </li>
+  </ul>
+
+</aside>
+   <section boxed>
+      <title>Exploring the Change-of-Base Formula</title>
+
+  <setup>
+
+    <selectFromSequence name="changeBase"
+      from="2" to="5"/>
+
+    <selectFromSequence name="changeArgument"
+      from="11" to="19"
+      exclude="12 14 15 16 18"/>
+
+    <number name="changeValue">
+      ln($changeArgument)/ln($changeBase)
+    </number>
+
+  </setup>
+
+  <p>
+    A scientific calculator has buttons for common
+    logarithms and natural logarithms. How can we use
+    these buttons to evaluate a logarithm with
+    a different base?
+  </p>
+
+  <problem boxed>
+
+    <title>Discovering the Change-of-Base Formula</title>
+
+    <p>Consider the logarithmic equation: <m>x=\log_{$changeBase}($changeArgument)</m>.</p>
+
+    <p>
+      Rewrite the logarithmic equation in exponential form.
+    </p>
+
+    <p>
+      <answer name="changeExponential"
+        symbolicEquality>
+
+        <label>Exponential equation:</label>
+
+        $changeBase^x=$changeArgument
+
+      </answer>
+    </p>
+
+    <conditionalContent name="changeExponentialContent"
+      condition="$changeExponential.creditAchieved = 1">
+
+      <p>
+        Apply the natural logarithm to both sides
+        of the equation.
+      </p>
+
+      <me>
+        \ln($changeBase^x)=\ln($changeArgument)
+      </me>
+
+      <p>
+        Apply the power rule of logarithms
+        to rewrite the left-hand side.
+      </p>
+
+      <p>
+        <answer name="changePowerStep"
+          symbolicEquality>
+
+          <label>
+            <m>\ln($changeBase^x)=</m>
+          </label>
+
+          x*ln($changeBase)
+
+        </answer>
+      </p>
+
+      <conditionalContent name="changePowerContent"
+        condition="$changePowerStep.creditAchieved = 1">
+
+        <me>
+          x\ln($changeBase)=\ln($changeArgument)
+        </me>
+
+        <p>
+          Solve the equation for x.
+          Write your answer as a quotient of natural
+          logarithms without using a calculator.
+        </p>
+
+        <p>
+          <answer name="changeExactAnswer"
+            symbolicEquality simplifyOnCompare="full">
+
+            <label><m>x=</m></label>
+
+            ln($changeArgument)/ln($changeBase)
+
+          </answer>
+        </p>
+
+        <conditionalContent name="changeExactContent"
+          condition="$changeExactAnswer.creditAchieved = 1">
+
+          <p>
+            Now evaluate the original logarithm
+            using your scientific calculator.
+          </p>
+
+          <p>
+            <answer name="answer001"
+              allowedErrorInNumbers="0.0005"
+              allowedErrorIsAbsolute>
+
+              <label>
+                <m>x=\log_{$changeBase}($changeArgument)
+                \approx</m>
+              </label>
+
+              <description>
+                Round your answer to three decimal places.
+              </description>
+
+              $changeValue
+
+            </answer>
+          </p>
+
+          <p>
+            Instead of using natural logarithms,
+            evaluate the same expression using
+            common logarithms.
+          </p>
+
+          <p>
+            <answer name="answer002"
+              allowedErrorInNumbers="0.0005"
+              allowedErrorIsAbsolute>
+
+              <label>Approximate value: <m>
+            \frac{\log($changeArgument)}
+            {\log($changeBase)}
+          </m>=</label>
+
+              <description>
+                Round your answer to three decimal places.
+              </description>
+
+              $changeValue
+
+            </answer>
+          </p>
+
+
+        </conditionalContent>
+
+      </conditionalContent>
+
+    </conditionalContent>
+
+  </problem>
+
+  <aside>
+
+    <title>Connecting the Power Rule and Change of Base</title>
+
+    <p>
+      The change-of-base formula allows us to rewrite
+      a logarithm using another logarithmic base.
+    </p>
+
+    <p>
+      Suppose
+      <m>b &gt; 0</m>,
+      <m>b\ne 1</m>, and
+      <m>M &gt; 0</m>.
+    </p>
+
+    <md>
+      <mrow>x &amp;= \log_b(M)</mrow>
+      <mrow>b^x &amp;= M</mrow>
+      <mrow>\ln(b^x) &amp;= \ln(M)</mrow>
+      <mrow>x\ln(b) &amp;= \ln(M)</mrow>
+      <mrow>x &amp;=
+        \frac{\ln(M)}{\ln(b)}</mrow>
+    </md>
+
+    <p>
+      More generally, we may use any valid
+      logarithmic base c.
+    </p>
+
+    <me>
+      \boxed{
+        \log_b(M)=
+        \frac{\log_c(M)}{\log_c(b)}
+      }
+    </me>
+
+    <p>
+      The most convenient choices are common
+      logarithms and natural logarithms.
+    </p>
+
+    <me>
+      \boxed{
+        \log_b(M)=
+        \frac{\log(M)}{\log(b)}
+        =
+        \frac{\ln(M)}{\ln(b)}
+      }
+    </me>
+
+    <p>
+      Notice that the argument of the original
+      logarithm becomes the argument of the
+      numerator, while the original base becomes
+      the argument of the denominator.
+    </p>
+
+    <p>
+      The change-of-base formula is a consequence
+      of the power rule and the inverse relationship
+      between exponential and logarithmic functions.
+    </p>
+
+  </aside>
+
+  <problems boxed>
+
+    <title>Applying the Change-of-Base Formula</title>
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="practiceBase"
+          from="3" to="6"/>
+
+        <selectFromSequence name="practiceArgument"
+          from="20" to="35"
+          exclude="25 27"/>
+
+        <number name="practiceValue">
+          ln($practiceArgument)/ln($practiceBase)
+        </number>
+
+      </setup>
+
+      <p>
+        Evaluate the following logarithm using
+        the change-of-base formula.
+      </p>
+
+      <me>
+        \log_{$practiceBase}($practiceArgument)
+      </me>
+
+      <p>
+        <answer name="answer003" symbolicEquality simplifyOnCompare="full">
+
+          <label>
+            Rewrite using natural logarithms:
+          </label>
+
+          ln($practiceArgument)/ln($practiceBase)
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer004"
+          allowedErrorInNumbers="0.0005"
+          allowedErrorIsAbsolute>
+
+          <label>Approximate value:</label>
+
+          <description>
+            Round to three decimal places.
+          </description>
+
+          $practiceValue
+
+        </answer>
+      </p>
+
+    </problem>
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="fractionBase"
+          from="2" to="5"/>
+
+        <selectFromSequence name="fractionArgument"
+          from="11" to="19"
+          exclude="12 14 15 16 18"/>
+
+        <number name="fractionValue">
+          ln($fractionArgument)/ln(1/$fractionBase)
+        </number>
+
+      </setup>
+
+      <p>
+        Consider a logarithm whose base is
+        between zero and one.
+      </p>
+
+      <me>
+        \log_{\frac{1}{$fractionBase}}
+        ($fractionArgument)
+      </me>
+
+      <p>
+        Before using a calculator, predict
+        whether the result is positive or negative.
+      </p>
+
+      <p>
+        <answer name="answer005">
+
+          <choiceInput inline>
+
+            <label>The result is</label>
+
+            <choice>positive</choice>
+
+            <choice credit="1">negative</choice>
+
+            <choice>zero</choice>
+
+          </choiceInput>
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer006"
+          allowedErrorInNumbers="0.0005"
+          allowedErrorIsAbsolute>
+
+          <label>Approximate value:</label>
+
+          <description>
+            Use the change-of-base formula
+            and round to three decimal places.
+          </description>
+
+          $fractionValue
+
+        </answer>
+      </p>
+
+    </problem>
+
+    <problem>
+
+      <setup>
+
+        <selectFromSequence name="reverseBase"
+          from="2" to="4"/>
+
+        <selectFromSequence name="reversePower"
+          from="3" to="5"/>
+
+        <number name="reverseArgument">
+          $reverseBase^$reversePower
+        </number>
+
+      </setup>
+
+      <p>
+        Use the change-of-base formula in reverse
+        to express the following quotient as
+        a single logarithm.
+      </p>
+
+      <me>
+        \frac{\ln($reverseArgument)}
+        {\ln($reverseBase)}
+      </me>
+
+      <p>
+        Identify the base and argument of the
+        resulting logarithm.
+      </p>
+
+      <p>
+        <answer name="answer007">
+
+          <label>Base:</label>
+
+          $reverseBase
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer008">
+
+          <label>Argument:</label>
+
+          $reverseArgument
+
+        </answer>
+      </p>
+
+      <p>
+        <answer name="answer009">
+
+          <label>
+            Evaluate the logarithm without a calculator:
+          </label>
+
+          $reversePower
+
+        </answer>
+      </p>
+
+    </problem>
+
+  </problems>
+    </section>
+  <aside boxed>
+
+  <title>Directions: Entering Exponential and Logarithmic Expressions</title>
+
+  <ul>
+
+    <li>
+      To enter an exponent, type <c>^</c>.
+      For example, to enter <m>2^x</m>,
+      type <c>2^x</c>.
+    </li>
+
+    <li>
+      For an exponent containing multiple terms,
+      enter the entire expression in the exponent.
+      Example: <m>3^{x-2}</m>.
+      Use the right arrow key to exit the exponent.
+    </li>
+
+    <li>
+      To enter a logarithm with a specified base,
+      type <c>log</c> followed by an underscore
+      (<c>_</c>) and the base.
+      Use the right arrow key to exit the base
+      before entering the argument.
+      Example: <m>\log_2(x)</m>.
+    </li>
+
+    <li>
+      Give exact answers unless the problem
+      specifically requests a decimal approximation.
+    </li>
+  </ul>
+
+</aside>
+  <section boxed>
+    <title>Log Court Investigation: Case Files</title>
+    <aside><title>From Discovery Lab to Log Court</title>
+  <p>
+    You have completed the Logarithm Properties Discovery Lab. You discovered
+    the legal logarithm moves: product, quotient, power, and inverse properties.
+  </p>
+
+  <p>
+    These laws can be used forward to expand, backward to condense, or to
+    simplify when logarithms and exponential expressions undo each other.
+  </p>
+
+  <p>
+    Use this Log Law Book as evidence in Log Court.
+  </p>
+
+  <p>
+    Product Property:
+    <m>\log_b(MN)=\log_b(M)+\log_b(N)</m>
+  </p>
+
+  <p>
+    Quotient Property:
+    <m>\log_b\left(\frac{M}{N}\right)=\log_b(M)-\log_b(N)</m>
+  </p>
+
+  <p>
+    Power Property:
+    <m>\log_b(M^r)=r\log_b(M)</m>
+  </p>
+
+  <p>
+    Inverse Properties:
+    <m>\log_b(b^x)=x</m>
+    and
+    <m>b^{\log_b(x)}=x</m>
+  </p>
+ <section boxed>
+   <title>Judge's Reminder: Domain Restriction</title>
+   <p>
+    Before a logarithm statement can be declared legal, every logarithm input
+    must be positive. This is called the domain restriction for logarithms.
+  </p>
+
+  <p>
+    A logarithm asks, “What exponent on the base gives this input?”
+  </p>
+
+  <p>
+    For example, <m>\log_2(8)=3</m> because <m>2^3=8</m>.
+  </p>
+
+  <p>
+    But <m>\log_2(-8)</m> is not allowed in the real number system because
+    there is no real exponent that makes <m>2^x=-8</m>. Powers of a positive
+    base, such as <m>2^x</m>, are always positive.
+  </p>
+
+  <p>
+    A logarithm can have a negative value, but it cannot have a negative input.
+    For example, <m>\log_2\left(\frac{1}{8}\right)=-3</m> is allowed because
+    <m>\frac{1}{8}&gt;0</m>.
+  </p>
+
+  <p>
+    In Log Court, always complete a domain check: the logarithm property must
+    be used correctly, and every logarithm input must be positive.
+  </p>
+ </section>
+    </aside>
+     <p> Each logarithm statement is on trial. For each case, choose whether the statement is legal or illegal. </p>
+
+    <p>After you submit your verdict, choose the best evidence from the Courtroom Justification list to explain your decision.</p>
+
+    <p>If the statement is illegal, a repair step will appear after you correctly justify your verdict.</p>
+    <setup>
+      <selectFromSequence name="b1" from="2" to="9" step="1" />
+      <selectFromSequence name="b2" from="2" to="9" step="1" />
+      <selectFromSequence name="b3" from="2" to="9" step="1" />
+      <selectFromSequence name="b4" from="2" to="9" step="1" />
+      <selectFromSequence name="b5" from="2" to="9" step="1" />
+
+      <selectFromSequence name="c1" from="2" to="9" step="1" />
+      <selectFromSequence name="c2" from="3" to="10" step="1" />
+      <selectFromSequence name="c3" from="2" to="8" step="1" />
+      <selectFromSequence name="c4" from="3" to="9" step="1" />
+      <selectFromSequence name="c5" from="2" to="7" step="1" />
+      <selectFromSequence name="c6" from="4" to="10" step="1" />
+      <selectFromSequence name="c7" from="2" to="9" step="1" />
+
+      <selectFromSequence name="pow1" from="2" to="6" step="1" />
+      <selectFromSequence name="pow2" from="3" to="7" step="1" />
+      <selectFromSequence name="pow3" from="2" to="5" step="1" />
+      <selectFromSequence name="pow4" from="2" to="6" step="1" />
+      <selectFromSequence name="pow5" from="3" to="7" step="1" />
+    </setup>
+
+      <problem noAutoTitle>
+        <p>
+          Case 1:
+          <m>\log_{$b1}($c1 x+$c2 y)=\log_{$b1}($c1 x)+\log_{$b1}($c2 y)</m>
+        </p>
+
+        <answer name="v1">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+
+          <answer name="why1" hide="$v1.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice credit="1">Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+        
+          <answer name="repair1" type="text" caseInsensitiveMatch hide="$why1.creditAchieved!=1">
+            <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+            not possible
+          </answer>
+        
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 2:
+          <m>\log_{$b2}($c3 p-$c4 q)=\log_{$b2}($c3 p)-\log_{$b2}($c4 q)</m>
+        </p>
+
+        <answer name="v2">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+          <answer name="why2" hide="$v2.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Logarithms do not split across addition.</choice>
+<choice credit="1">Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+        
+          <answer name="repair2" type="text" caseInsensitiveMatch hide="$why2.creditAchieved!=1">
+            <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+            not possible
+          </answer>
+        
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 3:
+          <m>\log_{$b3}($c5+$b3 t)=\log_{$b3}($c5)\cdot\log_{$b3}($b3 t)</m>
+        </p>
+
+        <answer name="v3">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+          <answer name="why3" hide="$v3.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice credit="1">Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+
+          <answer name="repair3" type="text" caseInsensitiveMatch hide="$why3.creditAchieved!=1">
+            <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+            not possible
+          </answer>
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 4:
+          <m>\log($c1 rw)=\log($c1)+\log(r)+\log(w)</m>
+        </p>
+
+        <answer name="v4">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice credit="1">legal</choice>
+    <choice>illegal</choice>
+  </choiceInput>
+</answer>
+
+        <conditionalContent name="validity4Explanation" condition="$v4.creditAchieved = 1">
+          <answer name="why4">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice credit="1">Product Property</choice>
+<choice>Quotient Property</choice>
+<choice>Power Property</choice>
+<choice>Inverse Property</choice>
+<choice>Power Property and Inverse Property</choice>
+ </choiceInput></answer>
+           <p hide="$why4.creditAchieved != 1">
+      <answer name="domain4">
+        <choiceInput inline shuffleOrder>
+          <label>What must be true for the rewritten logarithms to be allowed?</label>
+
+          <choice credit="1"><m>r&gt;0</m> and <m>w&gt;0</m></choice>
+          <choice><m>rw&gt;0</m> only</choice>
+          <choice><m>r\neq 0</m> and <m>w\neq 0</m></choice>
+          <choice>No domain condition is needed.</choice>
+        </choiceInput>
+      </answer>
+    </p>
+
+    <p hide="$domain4.creditAchieved != 1">
+      Correct. Since the rewritten expression contains <m>\log(r)</m> and
+      <m>\log(w)</m>, each input must be positive.
+    </p>
+
+  </conditionalContent>
+      </problem>
+
+      <problem noAutoTitle>
+  <p>
+    Case 5:
+    <m>\log($c2 pq)=\log($c2)\cdot\log(p)\cdot\log(q)</m>
+  </p>
+
+  <answer name="v5">
+    <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+
+  <answer name="why5" hide="$v5.creditAchieved != 1">
+    <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice credit="1">Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+<setup><boolean name="repair5ConstantIsTen">
+  $c2=10
+</boolean></setup>
+  <answer name="repair5" type="math" symbolicEquality simplifyOnCompare="full" hide="$why5.creditAchieved!= 1">
+    <label>Repair the statement by rewriting the entire equation correctly. Completely expand the
+    logarithm on the right-hand side. If no repair is possible, type not possible.</label>
+    <award>
+    log($c2 pq)=log($c2)+log(p)+log(q)
+  </award>
+
+  <award credit="$repair5ConstantIsTen">
+    log($c2 pq)=1+log(p)+log(q)
+  </award>
+  </answer>
+        <p hide="$repair5.creditAchieved != 1">
+  <answer name="domain6">
+    <choiceInput inline shuffleOrder>
+      <label>What must be true for the repaired logarithms to be allowed?</label>
+
+      <choice credit="1"><m>p&gt;0</m> and <m>q&gt;0</m></choice>
+      <choice><m>pq&gt;0</m> only</choice>
+      <choice><m>p\neq 0</m> and <m>q\neq 0</m></choice>
+      <choice>No domain check is needed.</choice>
+    </choiceInput>
+  </answer>
+</p>
+
+<p hide="$domain6.creditAchieved != 1">
+  Correct. After the repair, the expression contains <m>\log(p)</m> and
+  <m>\log(q)</m>, so both inputs must be positive.
+</p>
+</problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 6:
+          <m>\log_3\left(\frac{$c4 a}{b}\right)=\log_3($c4 a)-\log_3(b)</m>
+        </p>
+
+        <answer name="v6">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice credit="1">legal</choice>
+    <choice>illegal</choice>
+  </choiceInput>
+</answer>
+
+          <answer name="why6" hide="$v6.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Product Property</choice>
+<choice credit="1">Quotient Property</choice>
+<choice>Power Property</choice>
+<choice>Inverse Property</choice>
+<choice>Power Property and Inverse Property</choice>
+ </choiceInput></answer>
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 7:
+          <m>\ln\left(\frac{$c5 x}{y}\right)=\frac{\ln($c5 x)}{\ln(y)}</m>
+        </p>
+
+        <answer name="v7">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+          <answer name="why7" hide="$v7.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice credit="1">Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+      
+          <answer name="repair7" type="math" symbolicEquality simplifyOnCompare hide="$why7.creditAchieved!=1">
+            <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+           <award>
+           ln(($c5 x)/y)= ln($c5 x)-ln(y)
+           </award>
+           <award>
+            ln(($c5 x)/y)=ln($c5)+ln(x)-ln(y)
+            </award>
+          </answer>
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 8:
+          <m>\log_{$b5}(x^{$pow1})=$pow1\log_{$b5}(x)</m>
+        </p>
+
+        <answer name="v8">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice credit="1">legal</choice>
+    <choice>illegal</choice>
+  </choiceInput>
+</answer>
+
+        <conditionalContent name="validity8Explanation" condition="$v8.creditAchieved = 1">
+          <answer name="why8">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Product Property</choice>
+<choice>Quotient Property</choice>
+<choice credit="1">Power Property</choice>
+<choice>Inverse Property</choice>
+<choice>Power Property and Inverse Property</choice>
+ </choiceInput></answer>
+           <p hide="$why8.creditAchieved != 1">
+    <answer name="domain8">
+      <choiceInput inline shuffleOrder>
+        <label>What must be true for the rewritten logarithms to be allowed?</label>
+
+        <choice credit="1"><m>x&gt;0</m></choice>
+        <choice><m>x\neq 0</m></choice>
+        <choice><m>x&lt;0</m></choice>
+        <choice>No domain check is needed.</choice>
+      </choiceInput>
+    </answer>
+  </p>
+
+  <p hide="$domain8.creditAchieved != 1">
+  Correct. The rewritten expression contains
+  <m>\log_{$b5}(x)</m>, so the input
+  <m>x</m> must be positive.
+</p>
+        </conditionalContent>
+      </problem>
+
+    <problem noAutoTitle>
+        <p>
+          Case 9:
+          <m>(\log_{$b2} x)^{$pow3}=$pow3\log_{$b2}(x)</m>
+        </p>
+
+        <answer name="v9">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+
+        
+          <answer name="why9" hide="$v9.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice credit="1">The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+        
+          <answer name="repair9" type="text" caseInsensitiveMatch hide="$why9.creditAchieved!=1">
+            <label>
+              <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+            </label>
+            not possible
+          </answer>
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 10:
+          <m>\log_{$b3}($b3^{$pow4})=$pow4</m>
+        </p>
+
+        <answer name="v10">
+         <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice credit="1">legal</choice>
+    <choice>illegal</choice>
+  </choiceInput>
+</answer>
+
+        <conditionalContent name="validity10Explanation" condition="$v10.creditAchieved = 1">
+          <answer name="why10">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Product Property</choice>
+<choice>Quotient Property</choice>
+<choice>Power Property</choice>
+<choice credit="1">Inverse Property</choice>
+<choice>Power Property and Inverse Property</choice>
+ </choiceInput></answer>
+        </conditionalContent>
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 11:
+          <m>\log_{$b4}(y^{$pow5})=y</m>
+        </p>
+
+        <answer name="v11">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+        
+          <answer name="why11" hide="$v11.creditAchieved!=1">
+           <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice credit="1">The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice>The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+      
+          <answer name="repair11" type="math" symbolicEquality simplifyOnCompare hide="$why11.creditAchieved!=1">
+              <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+            <description>
+  To enter a logarithm with a base, type <c>log</c>, press the underscore key,
+  and enter the base. Press the Tab key to move out of the base, and then enter
+  the logarithm’s input. For example, to enter <m>\log_6(5)</m>, type
+  <c>log_6</c>, press Tab, and then type <c>5</c>.
+
+  To enter an exponent, type the base or expression first, and then press
+  Shift + 6 to type the caret symbol <c>^</c>. Enter the exponent, and press
+  Tab to move out of the exponent. For example, to enter <m>y^7</m>, type
+  <c>y^7</c>.
+</description>
+           log_$b4(y^($pow5))=($pow5)*(log_$b4(y))
+            
+            </answer>
+
+      </problem>
+
+      <problem noAutoTitle>
+        <p>
+          Case 12:
+          <m>a^{$pow1\log_a(x)}=$pow1 x</m>
+        </p>
+
+        <answer name="v12">
+          <choiceInput inline shuffleOrder>
+            <label>Choose legal or illegal.</label>
+    <choice>legal</choice>
+    <choice credit="1">illegal</choice>
+  </choiceInput>
+</answer>
+
+          <answer name="why12" hide="$v12.creditAchieved!=1">
+            <choiceInput inline shuffleOrder>
+            <label>Choose the best evidence for your decision.</label>
+<choice>Logarithms do not split across addition.</choice>
+<choice>Logarithms do not split across subtraction.</choice>
+<choice>Multiplication inside a logarithm becomes addition outside, not multiplication outside.</choice>
+<choice>Division inside a logarithm becomes subtraction outside, not division outside.</choice>
+<choice>The exponent is on the whole logarithm, not on the input.</choice>
+<choice>The power property gives the exponent times the logarithm, not the variable alone.</choice>
+<choice credit="1">The coefficient on the logarithm becomes an exponent, not a coefficient outside.</choice>
+ </choiceInput> </answer>
+       
+          <answer name="repair12" type="math" symbolicEquality simplifyOnCompare hide="$why12.creditAchieved!=1">
+            <label>Repair the statement by rewriting the entire equation correctly. If no repair is possible, type not possible.</label>
+            <description>
+  To enter a logarithm with a base, type <c>log</c>, press the underscore key,
+  and enter the base. Press the Tab key to move out of the base, and then enter
+  the logarithm’s input. For example, to enter <m>\log_6(5)</m>, type
+  <c>log_6</c>, press Tab, and then type <c>5</c>.
+
+  To enter an exponent, type the base or expression first, and then press
+  Shift + 6 to type the caret symbol <c>^</c>. Enter the exponent, and press
+  Tab to move out of the exponent. For example, to enter <m>y^7</m>, type
+  <c>y^7</c>.
+</description>
+            a^($pow1*log_a(x))=x^$pow1
+          </answer>
+
+      </problem>
+
+ <aside>
+    <title>Final Court Ruling</title>
+
+    <p>
+      Products become sums, quotients become differences, powers move to the
+      front, and matching exponential-logarithm forms undo each other. Sums and
+      differences inside a logarithm do not split.
+    </p>
+  </aside>
+    
+  </section>
+
+
+ </cascade>
+ 
+  </document>
+ 
+  
+
+ 
