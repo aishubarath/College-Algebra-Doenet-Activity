@@ -193,7 +193,7 @@
             $tableOutputOne
           </cell>
           <cell bottomBorder="minor" endBorder="minor">
-            <answer>
+            <answer name="tableInverseRowOne">
               <shortDescription>
                 Inverse output in row one
               </shortDescription>
@@ -207,7 +207,7 @@
             $tableOutputTwo
           </cell>
           <cell bottomBorder="minor" endBorder="minor">
-            <answer>
+            <answer name="tableInverseRowTwo">
               <shortDescription>
                 Inverse output in row two
               </shortDescription>
@@ -221,7 +221,7 @@
             $tableOutputThree
           </cell>
           <cell bottomBorder="minor" endBorder="minor">
-            <answer>
+            <answer name="tableInverseRowThree">
               <shortDescription>
                 Inverse output in row three
               </shortDescription>
@@ -235,7 +235,7 @@
             $tableOutputFour
           </cell>
           <cell bottomBorder="minor" endBorder="minor">
-            <answer>
+            <answer name="tableInverseRowFour">
               <shortDescription>
                 Inverse output in row four
               </shortDescription>
@@ -253,7 +253,7 @@
   <p>Use the tables to evaluate the following.</p>
 
   <p>
-    <answer>
+    <answer name="tableEvaluateFOfTwo">
       <label>
         <m>f(2)=</m>
       </label>
@@ -262,7 +262,7 @@
   </p>
 
   <p>
-    <answer>
+    <answer name="tableEvaluateInverseAtFour">
       <label>
         <m>f^{-1}($tableOutputFour)=</m>
       </label>
@@ -271,7 +271,7 @@
   </p>
 
   <p>
-    <answer>
+    <answer name="tableEvaluateInverseComposition">
       <label>
         <m>f^{-1}(f(2))=</m>
       </label>
@@ -280,7 +280,7 @@
   </p>
 
   <p>
-    <answer>
+    <answer name="tableEvaluateFunctionComposition">
       <label>
         <m>f(f^{-1}($tableOutputFour))=</m>
       </label>
@@ -295,7 +295,7 @@
 
     <p>
 
-      <answer>
+      <answer name="inverseDomainCorrespondence">
         <choiceInput inline>
           <label>
             The domain of an inverse function
@@ -314,7 +314,7 @@
 
     <p>
 
-      <answer>
+      <answer name="inverseRangeCorrespondence">
         <choiceInput inline>
           <label>
             The range of an inverse function
@@ -422,7 +422,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="linearHorizontalLineIntersections">
           <label>
             Greatest possible number of
             intersections:
@@ -433,7 +433,7 @@
 
       <p>
 
-        <answer>
+        <answer name="linearOneToOneChoice">
           <choiceInput inline>
             <label>The function is</label>
 
@@ -502,7 +502,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="quadraticHorizontalLineIntersections">
           <label>
             Greatest possible number of
             intersections:
@@ -513,7 +513,7 @@
 
       <p>
 
-        <answer>
+        <answer name="quadraticOneToOneChoice">
           <choiceInput inline>
             <label>The function is</label>
 
@@ -563,7 +563,7 @@
 
       <p>
 
-        <answer>
+        <answer name="reversedRelationshipChoice">
           <choiceInput inline>
             <label>
               The reversed relationship
@@ -749,42 +749,42 @@
       <p>Analyze the relationship between the graphs.</p>
 
       <p>
-        <answer>
+        <answer name="graphCoordinatesA">
           <label>Coordinates of A:</label>
           (-2,-3)
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="graphInversePointA">
           <label>Corresponding inverse point:</label>
           (-3,-2)
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="graphCoordinatesB">
           <label>Coordinates of B:</label>
           (2,5)
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="graphInversePointB">
           <label>Corresponding inverse point:</label>
           (5,2)
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="graphSlopeF">
           <label>Slope of<m>f</m>:</label>
           2
         </answer>
       </p>
 
       <p>
-        <answer>
+        <answer name="graphSlopeInverse">
           <label>
             Slope of the inverse function:
           </label>
@@ -794,7 +794,7 @@
 
       <p>
 
-        <answer>
+        <answer name="graphReflectionLineChoice">
           <choiceInput inline>
             <label>
               The inverse graph is a reflection
@@ -939,7 +939,7 @@
 
   <p>
 
-    <answer>
+    <answer name="reflectedRelationVerticalLineChoice">
       <choiceInput inline>
 
         <label>
@@ -1024,14 +1024,14 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="rightBranchDomain">
             <label>Restricted domain of <m>f</m>:</label>
             [0,infinity)
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="rightBranchRange">
             <label>Range of <m>f</m>:</label>
             [0,infinity)
           </answer>
@@ -1053,14 +1053,14 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="rightBranchInverseDomain">
             <label>Domain of the inverse:</label>
             [0,infinity)
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="rightBranchInverseRange">
             <label>Range of the inverse:</label>
             [0,infinity)
           </answer>
@@ -1141,14 +1141,14 @@
       <stack>
 
         <p>
-          <answer>
+          <answer name="leftBranchDomain">
             <label>Restricted domain of <m>f</m>:</label>
             (-infinity,0]
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="leftBranchRange">
             <label>Range of <m>f</m>:</label>
             [0,infinity)
           </answer>
@@ -1170,14 +1170,14 @@
         </p>
 
         <p>
-          <answer>
+          <answer name="leftBranchInverseDomain">
             <label>Domain of the inverse:</label>
             [0,infinity)
           </answer>
         </p>
 
         <p>
-          <answer>
+          <answer name="leftBranchInverseRange">
             <label>Range of the inverse:</label>
             (-infinity,0]
           </answer>
@@ -1324,35 +1324,35 @@
                 <stack>
 
                   <p>
-                    <answer>
+                    <answer name="linearFunctionDomain">
                       <label>Domain of <m>f</m>:</label>
                       (-infinity,infinity)
                     </answer>
                   </p>
 
                   <p>
-                    <answer>
+                    <answer name="linearFunctionRange">
                       <label>Range of <m>f</m>:</label>
                       (-infinity,infinity)
                     </answer>
                   </p>
 
                   <p>
-                    <answer>
+                    <answer name="linearInverseDomain">
                       <label>Domain of the inverse:</label>
                       (-infinity,infinity)
                     </answer>
                   </p>
 
                   <p>
-                    <answer>
+                    <answer name="linearInverseRange">
                       <label>Range of the inverse:</label>
                       (-infinity,infinity)
                     </answer>
                   </p>
 
                   <p>
-                    <answer>
+                    <answer name="linearEvaluateAtInput">
                       <label>
                         <m>f($linearInput)=</m>
                       </label>
@@ -1363,7 +1363,7 @@
                   </p>
 
                   <p>
-                    <answer>
+                    <answer name="linearInverseEvaluateAtOutput">
                       <label>
                         <m>f^{-1}($linearOutput)=</m>
                       </label>
@@ -1437,7 +1437,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="rationalInverseOne">
 
         <label><m>f^{-1}(x)=</m></label>
 
@@ -1499,7 +1499,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="rationalInverseTwo">
 
         <label><m>g^{-1}(x)=</m></label>
 
@@ -1564,7 +1564,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="rationalInverseThree">
 
         <label><m>h^{-1}(x)=</m></label>
 
@@ -1621,7 +1621,7 @@
 
       <p>
 
-        <answer>
+        <answer name="verifyLinearInverseChoice">
           <choiceInput inline>
 
             <label>The functions are</label>
@@ -1659,7 +1659,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="compositionPOfQ">
         <label>
           <m>p(q(x))=</m>
         </label>
@@ -1668,7 +1668,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="compositionQOfP">
         <label>
           <m>q(p(x))=</m>
         </label>
@@ -1677,7 +1677,7 @@
     </p>
 
     <p>
-      <answer>
+      <answer name="compositionQOfPAtNegativeThree">
         <label>
           <m>q(p(-3))=</m>
         </label>
@@ -1687,7 +1687,7 @@
 
     <p>
 
-      <answer>
+      <answer name="compositionDomainChoice">
         <choiceInput inline>
 
           <label>
@@ -1708,7 +1708,7 @@
    
 
     <p>
-      <answer>
+      <answer name="compositionRestrictedDomainP">
         <label>Restricted domain of p:</label>
         [0,infinity)
       </answer>
@@ -1874,7 +1874,7 @@
       </p>
 
       <p>
-        <answer>
+        <answer name="independentQuadraticInverseEvaluation">
 
           <label>
             <m>f^{-1}($quadTarget)=</m>
@@ -1897,7 +1897,7 @@
     </m></p>
 
     <p>
-      <answer>
+      <answer name="applicationRationalInverseFormula">
 
         <label><m>f^{-1}(x)=</m></label>
 
@@ -2016,7 +2016,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality unorderedCompare>
+            <answer name="discreteFunctionDomain" symbolicEquality unorderedCompare>
               <label>Domain of <m>f</m>:</label>
               <math>$disDomain</math>
             </answer>
@@ -2025,7 +2025,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality unorderedCompare>
+            <answer name="discreteFunctionRange" symbolicEquality unorderedCompare>
               <label>Range of <m>f</m>:</label>
               <math>$disRange</math>
             </answer>
@@ -2034,7 +2034,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="discreteEvaluateF">
               <label><m>f($disEvalX)=</m></label>
               $disEvalY
             </answer>
@@ -2043,7 +2043,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="discreteOneToOneChoice">
               <label>
                 Is<m>f</m>one-to-one? Use the Horizontal Line Test.
               </label>
@@ -2057,7 +2057,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality unorderedCompare>
+            <answer name="discreteInversePairs" symbolicEquality unorderedCompare>
 
               <label>
                 Ordered pairs for <m>f^{-1}</m>:
@@ -2076,7 +2076,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality unorderedCompare>
+            <answer name="discreteInverseDomain" symbolicEquality unorderedCompare>
               <label>Domain of the inverse:</label>
               <math>$disRange</math>
             </answer>
@@ -2085,7 +2085,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality unorderedCompare>
+            <answer name="discreteInverseRange" symbolicEquality unorderedCompare>
               <label>Range of the inverse:</label>
               <math>$disDomain</math>
             </answer>
@@ -2094,7 +2094,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="discreteInverseEvaluation">
               <label>
                 <m>f^{-1}($disEvalY)=</m>
               </label>
@@ -2197,7 +2197,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationDomain">
               <label>Domain of <m>f</m>:</label>
               (-infinity,infinity)
             </answer>
@@ -2206,7 +2206,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationRange">
               <label>Range of <m>f</m>:</label>
               (-infinity,infinity)
             </answer>
@@ -2215,7 +2215,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationEvaluateF">
               <label><m>f(0)=</m></label>
               $invLinYIntercept
             </answer>
@@ -2224,7 +2224,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality>
+            <answer name="linearApplicationXIntercept" symbolicEquality>
 
               <label><m>x</m>-intercept of<m>f</m>:</label>
 
@@ -2241,7 +2241,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality>
+            <answer name="linearApplicationYIntercept" symbolicEquality>
 
               <label><m>y</m>-intercept of<m>f</m>:</label>
 
@@ -2258,7 +2258,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationOneToOneChoice">
 
               <label>
                 Is<m>f</m>one-to-one? Use the Horizontal Line Test.
@@ -2273,7 +2273,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationInverseDomain">
               <label>Domain of the inverse:</label>
               (-infinity,infinity)
             </answer>
@@ -2282,7 +2282,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationInverseRange">
               <label>Range of the inverse:</label>
               (-infinity,infinity)
             </answer>
@@ -2291,7 +2291,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="linearApplicationInverseEvaluation">
 
               <label>
                 <m>f^{-1}($invLinYIntercept)=</m>
@@ -2411,7 +2411,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationDomain">
               <label>Domain of <m>f</m>:</label>
               [$invRadEndpoint,infinity)
             </answer>
@@ -2420,7 +2420,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationRange">
               <label>Range of <m>f</m>:</label>
               [0,infinity)
             </answer>
@@ -2429,7 +2429,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationEvaluateF">
               <label><m>f($invRadEvalX)=</m></label>
               $invRadEvalY
             </answer>
@@ -2438,7 +2438,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality>
+            <answer name="radicalApplicationXIntercept" symbolicEquality>
 
               <label><m>x</m>-intercept of<m>f</m>:</label>
 
@@ -2455,7 +2455,7 @@
 
         <li>
           <p>
-            <answer symbolicEquality>
+            <answer name="radicalApplicationYIntercept" symbolicEquality>
 
               <label><m>y</m>-intercept of<m>f</m>:</label>
 
@@ -2472,7 +2472,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationOneToOneChoice">
 
               <label>
                 Is<m>f</m>one-to-one? Use the Horizontal Line Test.
@@ -2487,7 +2487,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationInverseDomain">
               <label>Domain of the inverse:</label>
               [0,infinity)
             </answer>
@@ -2496,7 +2496,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationInverseRange">
               <label>Range of the inverse:</label>
               [$invRadEndpoint,infinity)
             </answer>
@@ -2505,7 +2505,7 @@
 
         <li>
           <p>
-            <answer>
+            <answer name="radicalApplicationInverseEvaluation">
 
               <label>
                 <m>f^{-1}($invRadEvalY)=</m>
