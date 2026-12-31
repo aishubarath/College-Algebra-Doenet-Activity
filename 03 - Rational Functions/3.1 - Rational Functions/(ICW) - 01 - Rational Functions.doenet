@@ -523,7 +523,65 @@
 
   </aside>
 
+<aside boxed>
 
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
  <subsection boxed>
 
   <title>Finding the Domain of Rational Functions</title>
@@ -1219,6 +1277,65 @@
 <section>
 
   <title>Domain and Vertical Asymptotes</title>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices and intercepts as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
 
   <problem boxed><title>Consider the rational function.</title>
 
@@ -1546,6 +1663,65 @@
 <section>
 
   <title>Distinguishing Holes and Vertical Asymptotes</title>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices, intercepts, and holes as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts or holes, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
 
   <problem boxed><title>Consider the rational function.</title>
 
@@ -1829,7 +2005,7 @@
 
   <aside>
 
-    <title>Connecting Algebraic Structures</title>
+    <title>Connecting Factors, Restrictions, and Discontinuities</title>
 
     <p>
       Factoring identifies the restrictions on
@@ -1856,6 +2032,65 @@
     </p>
 
   </aside>
+  <aside boxed>
+
+  <title>Directions: Answer Formatting Guidelines</title>
+
+  <ul>
+
+    <li>
+      Express all domain and range answers
+      using interval notation.
+    </li>
+
+    <li>
+      Express intervals of increasing, decreasing,
+      and constant behavior using interval notation.
+      By convention, use parentheses for these intervals.
+    </li>
+
+    <li>
+      To enter the infinity symbol
+      (<m>\infty</m>), type <c>infinity</c>.
+    </li>
+
+    <li>
+      To enter the union symbol
+      (<m>\cup</m>), type <c>\union</c>.
+    </li>
+
+    <li>
+      Enter vertices, intercepts, and holes as
+      ordered pairs in the form <m>(x,y)</m>.
+    </li>
+
+    <li>
+      If there are multiple intercepts or holes, enter
+      the ordered pairs separated by commas.
+      Example: <m>(-2,0),(3,0)</m>.
+    </li>
+
+    <li>
+      Express vertical asymptotes as equations
+      in the form <m>x=a</m>.
+      Example: <m>x=3</m>.
+    </li>
+
+    <li>
+      Express horizontal asymptotes as equations
+      in the form <m>y=b</m>.
+      Example: <m>y=-2</m>.
+    </li>
+
+    <li>
+      If there are multiple vertical asymptotes,
+      enter the equations separated by commas.
+      Example: <m>x=-2,x=4</m>.
+    </li>
+
+  </ul>
+
+</aside>
 
 </section>
 
